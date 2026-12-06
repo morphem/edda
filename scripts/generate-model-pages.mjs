@@ -46,7 +46,8 @@ ${themeBlock}
 <a class="skip-link" href="#model-page-root">Skip to content</a>
 <header class="masthead page-width">
   <div class="wordmark-row">
-    <!-- BlinkNeuron sibling bar: bidirectional links across the AI trilogy. -->
+    <!-- Sibling bar: a static copy of the table in xreal/brand-blinkneuron.md, "Sibling bar".
+         tests/siblings.test.ts compares the two. Never fetch this list at run time. -->
     <nav class="siblings" aria-label="BlinkNeuron services">
       <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home"><span>blink</span><b>neuron</b></a>
       <span class="sep" aria-hidden="true">·</span>
@@ -54,7 +55,7 @@ ${themeBlock}
       <span class="sep" aria-hidden="true">·</span>
       <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
       <span class="sep" aria-hidden="true">·</span>
-      <a href="../../" title="Official AI Model Cards and System Cards" aria-current="page">Edda</a>
+      <a href="https://edda.blinkneuron.eu" title="Official AI Model Cards and System Cards" aria-current="page">Edda</a>
     </nav>
     <button class="theme-button" id="theme" type="button" aria-label="Switch theme" hidden>
       <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">

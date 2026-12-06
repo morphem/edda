@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.2.1',
+    date: '2026-12-06',
+    items: [
+      {
+        where: 'BlinkNeuron Header',
+        text: 'Aligned the header, sibling bar, page width, and light theme colors with Kvasir and Bifrost. The page does not move when you change between services.',
+      },
+      {
+        where: 'Kvasir Bridge',
+        text: 'Model pages link directly to Kvasir benchmarks, and Kvasir role cards, map details, and model rows link back to Edda model cards.',
+      },
+    ],
+  },
+  {
     version: '0.2.0',
     date: '2026-12-06',
     items: [

@@ -19,31 +19,31 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) {
-    --ink: #f7f9fc;
+    --ink: #fbfbfd;
     --raise: #ffffff;
-    --edge: #dfe4ee;
+    --edge: #e1e5ee;
     --cyan: #12b394;
     --cyan-text: #0b8a72;
     --violet: #6b48f5;
     --sky: #2563d6;
     --amber: #b7791f;
     --text: #0b0e14;
-    --dim: #526074;
+    --dim: #5a6675;
   }
 }
 
 :root[data-theme="light"],
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
-  --ink: #f7f9fc;
+  --ink: #fbfbfd;
   --raise: #ffffff;
-  --edge: #dfe4ee;
+  --edge: #e1e5ee;
   --cyan: #12b394;
   --cyan-text: #0b8a72;
   --violet: #6b48f5;
   --sky: #2563d6;
   --amber: #b7791f;
   --text: #0b0e14;
-  --dim: #526074;
+  --dim: #5a6675;
   color-scheme: light;
 }
 
@@ -59,6 +59,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html { scrollbar-gutter: stable; }
 
 body {
   margin: 0;
@@ -86,7 +88,7 @@ code { font-family: var(--mono); font-size: 0.88em; }
 }
 
 .page-width {
-  width: min(92rem, calc(100% - clamp(1.5rem, 5vw, 4.5rem)));
+  width: min(97.5rem, calc(100% - clamp(2rem, 5vw, 5rem)));
   margin-inline: auto;
 }
 
@@ -136,13 +138,13 @@ code { font-family: var(--mono); font-size: 0.88em; }
 
 /* Masthead & BlinkNeuron sibling bar */
 .masthead {
-  min-height: 4.2rem;
+  min-height: 4.4rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
   align-items: center;
   justify-content: space-between;
-  padding-block: 0.75rem;
+  padding-block: 0.6rem;
   border-bottom: 1px solid var(--edge);
 }
 
@@ -150,11 +152,11 @@ code { font-family: var(--mono); font-size: 0.88em; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.9rem;
+  gap: 0.4rem 0.9rem;
 }
 
 .wordmark {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1;
   letter-spacing: -0.03em;
   text-decoration: none;
@@ -167,13 +169,14 @@ code { font-family: var(--mono); font-size: 0.88em; }
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.15rem 0.5rem;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   letter-spacing: -0.03em;
 }
 .siblings a { color: var(--dim); font-weight: 500; text-decoration: none; border-radius: 3px; }
 .siblings a:hover { color: var(--text); text-decoration: none; }
+.siblings a.wordmark:hover span { color: var(--text); }
 .siblings a[aria-current="page"] { color: var(--text); font-weight: 700; }
-.siblings .sep { color: var(--dim); opacity: 0.55; }
+.siblings .sep { color: var(--dim); font-weight: 300; user-select: none; }
 
 @media (forced-colors: active) {
   .siblings a { text-decoration: underline; }
