@@ -1,0 +1,10 @@
+node_modules/
+dist/
+publish/
+/models/
+/archive/
+nginx.generated.conf
+.DS_Store
+*.log
+.env
+.env.*

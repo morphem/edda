@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+dist
+publish
+models/
+archive/
+docs
+.env*
+nginx.generated.conf
+*.log

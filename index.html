@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edda — AI Model Cards &amp; System Cards Archive</title>
+<meta name="description" content="Explore official AI Model Cards and System Cards across labs and generations. Track technical specs, capability jumps on an evolution timeline, and side-by-side diffs.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://edda.blinkneuron.eu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Edda · BlinkNeuron">
+<meta property="og:url" content="https://edda.blinkneuron.eu/">
+<meta property="og:title" content="Edda — AI Model Cards &amp; System Cards Archive">
+<meta property="og:description" content="Explore official AI Model Cards and System Cards across labs and generations on a shared evolutionary timeline.">
+<meta property="og:image" content="https://edda.blinkneuron.eu/og/edda.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Edda — AI Model Cards &amp; System Cards Archive">
+<meta name="twitter:description" content="Explore official AI Model Cards and System Cards across labs and generations on a shared evolutionary timeline.">
+<meta name="twitter:image" content="https://edda.blinkneuron.eu/og/edda.jpg">
+<script id="theme-init">
+try {
+  const theme = localStorage.getItem('bn.theme');
+  if (theme === 'dark' || theme === 'light') {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="color-scheme"]').content = theme;
+  }
+} catch {
+  // Keep the system theme if browser storage is unavailable.
+}
+</script>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/styles/main.css">
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead page-width">
+  <div class="wordmark-row">
+    <!-- BlinkNeuron sibling bar: bidirectional links across the AI trilogy. -->
+    <nav class="siblings" aria-label="BlinkNeuron services">
+      <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home"><span>blink</span><b>neuron</b></a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="./" title="Official AI Model Cards and System Cards" aria-current="page">Edda</a>
+    </nav>
+    <button class="theme-button" id="theme" type="button" aria-label="Switch theme" hidden>
+      <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
+      </svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+      </svg>
+    </button>
+  </div>
+  <nav class="masthead-nav" aria-label="Edda sections">
+    <a href="#featured">Latest cards</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#compare">Generation Diff</a>
+    <a href="#catalog">All models</a>
+  </nav>
+</header>
+
+<div class="jump-strip-shell">
+  <div class="page-width jump-strip" id="home-jump-strip" aria-label="Quick family and model navigation"></div>
+</div>
+
+<main id="main" class="page-width" tabindex="-1">
+  <section class="hero hero-with-art" aria-labelledby="hero-title">
+    <img class="hero-art hero-art-dark" src="./src/assets/edda-hero-dark.webp" alt="" width="1280" height="704" loading="lazy" fetchpriority="high">
+    <img class="hero-art hero-art-light" src="./src/assets/edda-hero-light.webp" alt="" width="1280" height="704" loading="lazy" fetchpriority="high">
+    <div class="hero-content">
+      <p class="eyebrow">BlinkNeuron AI canon · Primary source archive</p>
+      <div class="hero-title">
+        <h1 id="hero-title">Edda</h1>
+        <span class="myth">
+          <button
+            class="myth-trigger"
+            id="myth-trigger"
+            type="button"
+            interestfor="edda-myth"
+            popovertarget="edda-myth"
+            popovertargetaction="show"
+            aria-label="Why Edda?"
+            aria-expanded="false"
+          >?</button>
+          <div class="myth-card" id="edda-myth" popover="hint" role="tooltip">
+            <strong>Edda</strong> is the Old Norse written canon of poems and lore. Here Edda preserves official AI Model Cards and System Cards so you can inspect technical disclosures and measure capability leaps across time.
+          </div>
+        </span>
+        <button class="version-link" id="version-link" type="button" hidden></button>
+      </div>
+      <p class="hero-description">
+        The written canon of LLM Model Cards and System Cards. Inspect architecture, parameters, training notes, safety posture, and generational capability jumps before older cards vanish from vendor sites.
+      </p>
+      <div class="hero-metrics" id="hero-metrics" aria-label="Archive summary"></div>
+      <div class="hero-actions-row">
+        <a class="button primary-button" href="#timeline">Explore timeline</a>
+        <a class="button" href="#compare">Compare generations</a>
+        <a class="button" href="https://kvasir.blinkneuron.eu/#map" target="_blank" rel="noopener noreferrer">Live benchmarks on Kvasir ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" class="page-section" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Recent &amp; notable releases</p>
+        <h2 id="featured-title">Featured model cards</h2>
+        <p class="muted">Open a full technical dossier in one click, or compare against any model across families.</p>
+      </div>
+    </div>
+    <div class="featured-grid" id="featured-grid"></div>
+  </section>
+
+  <section id="timeline" class="page-section" aria-labelledby="timeline-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Evolutionary benchmark</p>
+        <h2 id="timeline-title">Chronological release timeline</h2>
+        <p class="muted">Switch between lab swimlanes or one unified axis, highlight any lineage, and click any release to inspect or compare.</p>
+      </div>
+    </div>
+    <div id="timeline-root" class="stage-panel"></div>
+  </section>
+
+  <section id="compare" class="page-section" aria-labelledby="compare-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Side-by-side evolution</p>
+        <h2 id="compare-title">Generation Diff</h2>
+        <p class="muted">Pick any two releases—within one family or across different labs—to inspect elapsed time, technical spec changes, capability unlocks, and official benchmark shifts.</p>
+      </div>
+    </div>
+    <div id="comparator-root" class="stage-panel"></div>
+    <p class="toast" id="status" role="status" aria-atomic="true"></p>
+  </section>
+
+  <section id="catalog" class="page-section" aria-labelledby="catalog-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Full library</p>
+        <h2 id="catalog-title">Browse all model cards</h2>
+        <p class="muted" id="catalog-count" aria-live="polite"></p>
+      </div>
+      <button class="button" id="reset-filters" type="button">Reset filters</button>
+    </div>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+    <noscript><p>Enable JavaScript to search, plot the timeline, and compare model cards interactively.</p></noscript>
+  </section>
+</main>
+
+<footer class="site-footer page-width">
+  <div class="wordmark"><span>blink</span><b>neuron</b></div>
+  <p>Krzysztof Prawdzik · BlinkNeuron · All figures cite official vendor cards; live independent benchmarks live on Kvasir.</p>
+  <nav aria-label="BlinkNeuron ecosystem">
+    <button class="text-button footer-changelog" id="changelog-link" type="button">Changelog</button>
+    <a href="https://kvasir.blinkneuron.eu">Kvasir</a>
+    <a href="https://bifrost.blinkneuron.eu">Bifrost</a>
+    <a href="https://blinkneuron.eu">blinkneuron.eu</a>
+  </nav>
+</footer>
+
+<dialog class="news-dialog" id="changelog-dialog" closedby="any" aria-labelledby="changelog-title">
+  <div class="news-head">
+    <div>
+      <p class="eyebrow" id="changelog-kicker">Edda</p>
+      <h1 id="changelog-title">What's new</h1>
+    </div>
+    <button class="icon-button" id="changelog-close" type="button" aria-label="Close changelog">×</button>
+  </div>
+  <div class="news-body" id="changelog-body"></div>
+  <div class="news-foot">
+    <button class="button primary-button" id="changelog-ok" type="button" autofocus>Got it</button>
+  </div>
+</dialog>
+
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

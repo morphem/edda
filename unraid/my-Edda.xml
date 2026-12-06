@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>edda</Name>
+  <Repository>ghcr.io/morphem/edda:latest</Repository>
+  <Registry>https://github.com/morphem/edda/pkgs/container/edda</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/morphem/edda/issues</Support>
+  <Project>https://github.com/morphem/edda</Project>
+  <Overview>Archive and evolutionary comparator of official AI Model Cards and System Cards.</Overview>
+  <Category>Tools: Productivity: Other:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/morphem/edda/main/unraid/my-Edda.xml</TemplateURL>
+  <ExtraParams>--read-only --cap-drop=ALL --security-opt=no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,mode=1777,size=16m</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Config Name="WebUI port" Target="8080" Default="8694" Mode="tcp" Description="Host HTTP port for SWAG." Type="Port" Display="always" Required="true" Mask="false">8694</Config>
+</Container>

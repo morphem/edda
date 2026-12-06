@@ -1,0 +1,46 @@
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  items: { where: string; text: string }[];
+}
+
+export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    version: '0.2.0',
+    date: '2026-12-06',
+    items: [
+      {
+        where: 'Catalog & Frontier Coverage',
+        text: 'Expanded catalog with current Artificial Analysis / Kvasir frontier cards including GLM-5.4, Kimi K3.1 Pro, DeepSeek-V4-Pro, Qwen4-Max, MiniMax M4, Meta Muse, Grok 4, Claude Fable 5.2, Haiku 5.5, GPT-6.2 Sol, gpt-oss-120b, and Gemini 4 Carbon/Hydrogen.',
+      },
+      {
+        where: 'Navigation & Kvasir Bridge',
+        text: 'Added a global cross-family quick-jump and compare bar on every page, unified BlinkNeuron sibling links, and bidirectional Kvasir links with static /kvasir-map.json lookup.',
+      },
+      {
+        where: 'Timeline & Visuals',
+        text: 'Added a Swimlanes vs Unified Axis timeline switch plus theme-aware BlinkNeuron dark/light hardware-macro visuals for the hero and every vendor group.',
+      },
+    ],
+  },
+  {
+    version: '0.1.0',
+    date: '2026-12-06',
+    items: [
+      {
+        where: 'Catalog & Timeline',
+        text: 'Launched Edda with verified Model Cards and System Cards across six vendor groups on a shared chronological evolution timeline.',
+      },
+      {
+        where: 'Evolutionary Diff',
+        text: 'Added side-by-side Generation Diff comparing elapsed time, technical specs, capability unlocks, safety posture, and vendor-reported benchmarks.',
+      },
+      {
+        where: 'Model Pages & Archive',
+        text: 'Generated dedicated presentation pages (/models/<id>/) with interactive SVG visuals, explicit Undisclosed spec markers, and SHA-256 local source archive verification.',
+      },
+    ],
+  },
+];
+
+export const VERSION = CHANGELOG[0].version;

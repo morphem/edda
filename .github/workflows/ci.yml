@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Where to run. github = ubuntu-latest, for when X1-255 is off.
+        type: choice
+        options: [x1-255, github]
+        default: x1-255
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ${{ fromJSON(((inputs.runner || vars.EDDA_CI_RUNNER || 'github') == 'github' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && '"ubuntu-latest"' || '["self-hosted", "x1-255"]') }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run validate:data
+      - run: npm run build
+      - run: npm run check:links
+      - run: node scripts/render-nginx.mjs
+
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker-publish.yml
+    with:
+      runner: ${{ inputs.runner || vars.EDDA_CI_RUNNER || 'github' }}

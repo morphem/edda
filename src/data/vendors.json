@@ -1,0 +1,92 @@
+[
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "shortName": "Anthropic",
+    "region": "us",
+    "website": "https://www.anthropic.com",
+    "docsUrl": "https://docs.anthropic.com",
+    "description": "Publishes full Responsible Scaling Policy (RSP) System Cards with detailed behavioral evaluations, ASL classifications, and alignment red-teaming."
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "shortName": "OpenAI",
+    "region": "us",
+    "website": "https://openai.com",
+    "docsUrl": "https://platform.openai.com/docs/models",
+    "description": "Publishes Preparedness Framework System Cards covering frontier risk domains, reasoning safety, and tool-use evaluations."
+  },
+  {
+    "id": "google",
+    "name": "Google DeepMind",
+    "shortName": "Google",
+    "region": "us",
+    "website": "https://deepmind.google",
+    "docsUrl": "https://ai.google.dev/gemini-api/docs/models",
+    "description": "Publishes Gemini Model Cards and Frontier Safety Framework reports with native multimodal coverage and long-context evaluations."
+  },
+  {
+    "id": "meta",
+    "name": "Meta",
+    "shortName": "Meta",
+    "region": "us",
+    "website": "https://ai.meta.com",
+    "docsUrl": "https://github.com/meta-llama",
+    "description": "Publishes open-weights Llama Model Cards disclosing parameter counts, MoE routing, pre-training data scale, and community license terms."
+  },
+  {
+    "id": "xai",
+    "name": "xAI",
+    "shortName": "xAI",
+    "region": "us",
+    "website": "https://x.ai",
+    "docsUrl": "https://docs.x.ai/docs/models",
+    "description": "Publishes Grok Model Cards and Risk Management Framework reports covering reasoning variants and real-time search tooling."
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "shortName": "DeepSeek",
+    "region": "cn",
+    "website": "https://www.deepseek.com",
+    "docsUrl": "https://github.com/deepseek-ai",
+    "description": "Publishes open-weights technical reports with exact MoE parameter counts, reinforcement learning recipes, and training compute disclosures."
+  },
+  {
+    "id": "qwen",
+    "name": "Alibaba Qwen",
+    "shortName": "Qwen",
+    "region": "cn",
+    "website": "https://qwenlm.github.io",
+    "docsUrl": "https://huggingface.co/Qwen",
+    "description": "Publishes Apache-2.0 open-weights Qwen technical reports covering dense and MoE families, hybrid thinking modes, and multilingual coverage."
+  },
+  {
+    "id": "zhipu",
+    "name": "Zhipu AI (Z.ai)",
+    "shortName": "GLM",
+    "region": "cn",
+    "website": "https://z.ai",
+    "docsUrl": "https://huggingface.co/zai-org",
+    "description": "Publishes open-weights GLM technical reports focused on agentic coding, tool use, and hybrid reasoning efficiency."
+  },
+  {
+    "id": "moonshot",
+    "name": "Moonshot AI",
+    "shortName": "Kimi",
+    "region": "cn",
+    "website": "https://www.moonshot.ai",
+    "docsUrl": "https://github.com/MoonshotAI",
+    "description": "Publishes open-weights Kimi technical reports covering trillion-scale MoE architectures, Muon optimization, and agentic tool synthesis."
+  },
+  {
+    "id": "minimax",
+    "name": "MiniMax",
+    "shortName": "MiniMax",
+    "region": "cn",
+    "website": "https://www.minimax.io",
+    "docsUrl": "https://platform.minimax.io/docs",
+    "description": "Publishes MiniMax M-series model releases and technical specifications focused on long-context efficiency, coding, and agentic workflows."
+  }
+]

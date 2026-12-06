@@ -1,0 +1,25 @@
+{
+  "name": "edda",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive archive and evolutionary comparator of official AI Model Cards and System Cards.",
+  "scripts": {
+    "dev": "npm run generate:pages && vite --host",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "validate:data": "node --experimental-strip-types scripts/validate-data.mjs",
+    "archive:sources": "node scripts/archive-sources.mjs",
+    "generate:pages": "node scripts/generate-model-pages.mjs",
+    "build": "node scripts/generate-model-pages.mjs && tsc --noEmit && vite build",
+    "check:links": "node scripts/check-links.mjs",
+    "render:nginx": "node scripts/render-nginx.mjs",
+    "build:preview": "npm run build && mkdir -p publish && rsync -r --checksum --delay-updates --delete-delay dist/ publish/ && diff -qr dist/ publish/",
+    "preview": "vite preview --host"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.0",
+    "vite": "^6.3.0"
+  }
+}
