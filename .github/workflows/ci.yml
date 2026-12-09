@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ${{ fromJSON(((inputs.runner || vars.EDDA_CI_RUNNER || 'github') == 'github' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && '"ubuntu-latest"' || '["self-hosted", "x1-255"]') }}
+    runs-on: ${{ fromJSON(((inputs.runner || vars.EDDA_CI_RUNNER || 'x1-255') == 'github' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && '"ubuntu-latest"' || '["self-hosted", "x1-255"]') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -41,4 +41,4 @@ jobs:
       packages: write
     uses: ./.github/workflows/docker-publish.yml
     with:
-      runner: ${{ inputs.runner || vars.EDDA_CI_RUNNER || 'github' }}
+      runner: ${{ inputs.runner || vars.EDDA_CI_RUNNER || 'x1-255' }}
