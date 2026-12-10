@@ -139,13 +139,28 @@
         "mode": "simple-evals"
       }
     ],
-    "lifecycle": {
-      "note": "OpenAI shuts down the API snapshots gpt-4o-2024-08-06 and gpt-4o-2024-11-20 on this date. The recommended replacement is GPT-6 Luna, which is not in this catalog.",
-      "effectiveDate": "2027-01-14",
-      "sourceLabel": "OpenAI API deprecations",
-      "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
-      "verifiedAt": "2026-12-10"
-    },
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-14",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "OpenAI announced the API shutdown of the snapshots gpt-4o-2024-08-06 and gpt-4o-2024-11-20.",
+        "replacementName": "GPT-6 Luna",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2027-01-14",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "OpenAI shuts down the API snapshots gpt-4o-2024-08-06 and gpt-4o-2024-11-20.",
+        "replacementName": "GPT-6 Luna",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-10"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://cdn.openai.com/gpt-4o-system-card.pdf",
@@ -1117,14 +1132,28 @@
         "mode": "One-million-token pointwise result"
       }
     ],
-    "lifecycle": {
-      "note": "Google deprecated gemini-2.5-pro. From this date, API requests to gemini-2.5-pro route automatically to Gemini 3.8 Flash.",
-      "effectiveDate": "2026-12-01",
-      "replacementId": "gemini-3-8-flash",
-      "sourceLabel": "Gemini API changelog",
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
-      "verifiedAt": "2026-12-10"
-    },
+    "lifecycleEvents": [
+      {
+        "date": "2026-11-02",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Google deprecated gemini-2.5-pro and removed it from the Google AI Studio model selector.",
+        "replacementId": "gemini-3-8-flash",
+        "sourceLabel": "Gemini API changelog, 2026-11-02",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2026-12-01",
+        "kind": "routed",
+        "surface": "api",
+        "note": "API requests to gemini-2.5-pro route automatically to Gemini 3.8 Flash.",
+        "replacementId": "gemini-3-8-flash",
+        "sourceLabel": "Gemini API changelog",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-10"
+      }
+    ],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf",
@@ -1652,14 +1681,28 @@
         "mode": "High effort"
       }
     ],
-    "lifecycle": {
-      "note": "OpenAI shuts down the API models o3 and o3-2025-04-16 on this date. The recommended replacement is GPT-6.2 Sol.",
-      "effectiveDate": "2026-12-11",
-      "replacementId": "gpt-6-2-sol",
-      "sourceLabel": "OpenAI API deprecations",
-      "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
-      "verifiedAt": "2026-12-10"
-    },
+    "lifecycleEvents": [
+      {
+        "date": "2026-06-11",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "OpenAI announced the API shutdown of o3 and o3-2025-04-16.",
+        "replacementId": "gpt-6-2-sol",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "OpenAI shuts down the API models o3 and o3-2025-04-16.",
+        "replacementId": "gpt-6-2-sol",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-10"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf",
@@ -2489,14 +2532,28 @@
         "note": "GPT-5 pro uses parallel test-time compute"
       }
     ],
-    "lifecycle": {
-      "note": "OpenAI shuts down the API models gpt-5 and gpt-5-2025-08-07 on this date. The recommended replacement is GPT-6.2 Sol.",
-      "effectiveDate": "2026-12-11",
-      "replacementId": "gpt-6-2-sol",
-      "sourceLabel": "OpenAI API deprecations",
-      "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
-      "verifiedAt": "2026-12-10"
-    },
+    "lifecycleEvents": [
+      {
+        "date": "2026-06-11",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "OpenAI announced the API shutdown of gpt-5 and gpt-5-2025-08-07.",
+        "replacementId": "gpt-6-2-sol",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2026-12-11",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "OpenAI shuts down the API models gpt-5 and gpt-5-2025-08-07.",
+        "replacementId": "gpt-6-2-sol",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-10"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://cdn.openai.com/gpt-5-system-card.pdf",
@@ -4902,14 +4959,28 @@
         "mode": "high, one frame per second, tools disabled"
       }
     ],
-    "lifecycle": {
-      "note": "Google deprecated gemini-4-argon on 2026-12-01. From this date, API requests to gemini-4-argon route automatically to Gemini 4 Carbon at Carbon rates.",
-      "effectiveDate": "2026-12-15",
-      "replacementId": "gemini-4-carbon",
-      "sourceLabel": "Gemini API changelog, 2026-12-01",
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
-      "verifiedAt": "2026-12-10"
-    },
+    "lifecycleEvents": [
+      {
+        "date": "2026-12-01",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Google deprecated gemini-4-argon and announced automatic routing to Gemini 4 Carbon at Carbon rates.",
+        "replacementId": "gemini-4-carbon",
+        "sourceLabel": "Gemini API changelog, 2026-12-01",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "routed",
+        "surface": "api",
+        "note": "API requests to gemini-4-argon route automatically to Gemini 4 Carbon.",
+        "replacementId": "gemini-4-carbon",
+        "sourceLabel": "Gemini API deprecations",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "verifiedAt": "2026-12-10"
+      }
+    ],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf",

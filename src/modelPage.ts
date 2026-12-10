@@ -1,5 +1,5 @@
 import { formatElapsedSpan, formatTokens, sortNewestFirst } from './core/evolution.ts';
-import type { ModelCard, ModelLifecycle } from './core/types.ts';
+import type { LifecycleEventKind, LifecycleSurface, ModelCard, ModelLifecycleEvent } from './core/types.ts';
 import { ARCHIVE_MANIFEST, MODEL_BY_ID, MODELS, VENDOR_BY_ID } from './data/index.ts';
 import { labArtImage, refreshLabArt } from './ui/art.ts';
 import {
@@ -14,19 +14,84 @@ import { initChrome } from './ui/theme.ts';
 import { TIMELINE_LANES } from './ui/timeline.ts';
 
 
-function renderLifecycleNotice(lifecycle: ModelLifecycle): HTMLElement {
-  const replacement = lifecycle.replacementId ? MODEL_BY_ID.get(lifecycle.replacementId) : undefined;
+const LIFECYCLE_KIND_LABEL: Record<LifecycleEventKind, string> = {
+  'announced-deprecation': 'Deprecation Announced',
+  deprecated: 'Deprecated',
+  removed: 'Removed',
+  shutdown: 'Shut Down',
+  routed: 'Routed to Replacement',
+  restored: 'Restored',
+};
+
+const LIFECYCLE_SURFACE_LABEL: Record<LifecycleSurface, string> = {
+  api: 'API',
+  'consumer-app': 'Consumer App',
+  cloud: 'Cloud',
+  'open-weights': 'Open Weights',
+};
+
+const TODAY_ISO = new Date().toISOString().slice(0, 10);
+
+function lifecycleTone(event: ModelLifecycleEvent): 'cyan' | 'amber' {
+  return event.kind === 'restored' ? 'cyan' : 'amber';
+}
+
+function replacementNode(event: ModelLifecycleEvent): Node | string | null {
+  const replacement = event.replacementId ? MODEL_BY_ID.get(event.replacementId) : undefined;
+  if (replacement) return el('a', { href: `../${replacement.id}/` }, replacement.name);
+  return event.replacementName ?? null;
+}
+
+/** One-line hero summary: the next scheduled event, else the latest past event. */
+function renderLifecycleSummary(events: readonly ModelLifecycleEvent[]): HTMLElement {
+  const upcoming = events.find((e) => e.date > TODAY_ISO);
+  const event = upcoming ?? events[events.length - 1];
   return el(
     'p',
     { class: 'lifecycle-callout' },
-    el('strong', {}, 'Lifecycle notice, effective '),
-    el('time', { datetime: lifecycle.effectiveDate }, lifecycle.effectiveDate),
-    el('strong', {}, ': '),
-    `${lifecycle.note} `,
-    replacement ? el('a', { href: `../${replacement.id}/` }, `Open ${replacement.name}`) : null,
-    replacement ? ' · ' : null,
-    extLink(`${lifecycle.sourceLabel} ↗`, lifecycle.sourceUrl),
-    ` · Verified ${lifecycle.verifiedAt}`,
+    el('strong', {}, upcoming ? 'Scheduled ' : 'Latest change '),
+    el('time', { datetime: event.date }, event.date),
+    el('strong', {}, `: ${LIFECYCLE_KIND_LABEL[event.kind]} (${LIFECYCLE_SURFACE_LABEL[event.surface]}). `),
+    `${event.note} `,
+    el('a', { href: '#availability-heading' }, 'Full availability history'),
+  );
+}
+
+function renderLifecycleHistory(events: readonly ModelLifecycleEvent[]): HTMLElement {
+  return el(
+    'section',
+    { class: 'page-section', 'aria-labelledby': 'availability-heading' },
+    el('p', { class: 'eyebrow' }, 'Lifecycle'),
+    el('h2', { id: 'availability-heading' }, 'Availability history'),
+    el(
+      'ol',
+      { class: 'lifecycle-list' },
+      ...events.map((event) => {
+        const replacement = replacementNode(event);
+        return el(
+          'li',
+          { class: 'lifecycle-item', 'data-tone': lifecycleTone(event) },
+          el(
+            'div',
+            { class: 'card-badges' },
+            el('time', { class: 'lifecycle-date', datetime: event.date }, event.date),
+            badge(LIFECYCLE_KIND_LABEL[event.kind], lifecycleTone(event)),
+            badge(LIFECYCLE_SURFACE_LABEL[event.surface], 'dim'),
+            event.date > TODAY_ISO ? badge('Scheduled', 'amber') : null,
+          ),
+          el('p', {}, event.note),
+          el(
+            'p',
+            { class: 'muted' },
+            replacement ? 'Replacement: ' : null,
+            replacement,
+            replacement ? ' · ' : null,
+            extLink(`${event.sourceLabel} ↗`, event.sourceUrl),
+            ` · Verified ${event.verifiedAt}`,
+          ),
+        );
+      }),
+    ),
   );
 }
 
@@ -170,7 +235,7 @@ function renderModelPage(): void {
       el('h1', { id: 'model-title' }, model.name),
       el('p', { class: 'hero-description' }, model.summary),
       el('p', { class: 'release-callout' }, el('strong', {}, 'Release milestone: '), model.releaseHighlight),
-      model.lifecycle ? renderLifecycleNotice(model.lifecycle) : null,
+      model.lifecycleEvents?.length ? renderLifecycleSummary(model.lifecycleEvents) : null,
       el(
         'div',
         { class: 'hero-actions-row' },
@@ -204,6 +269,8 @@ function renderModelPage(): void {
 
   // Lineage evolution rail
   root.appendChild(renderLineageStrip(model, MODELS));
+
+  if (model.lifecycleEvents?.length) root.appendChild(renderLifecycleHistory(model.lifecycleEvents));
 
   // Technical specification dossier
   const specRows: ReadonlyArray<readonly [string, string | Node]> = [

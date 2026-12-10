@@ -19,6 +19,9 @@ const VALID_VENDORS = new Set([
   'minimax',
 ]);
 const VALID_STATUS = new Set(['current', 'legacy', 'deprecated']);
+const VALID_LIFECYCLE_KINDS = new Set(['announced-deprecation', 'deprecated', 'removed', 'shutdown', 'routed', 'restored']);
+const VALID_LIFECYCLE_SURFACES = new Set(['api', 'consumer-app', 'cloud', 'open-weights']);
+const TODAY = new Date().toISOString().slice(0, 10);
 const VALID_ARCH = new Set(['dense', 'moe', 'hybrid', 'undisclosed']);
 const VALID_WEIGHTS = new Set(['proprietary', 'open-weights']);
 const VALID_REASONING = new Set(['none', 'fixed-cot', 'adaptive-effort', 'hybrid-toggle']);
@@ -169,17 +172,28 @@ function validate() {
       assert(['%', 'elo', 'score'].includes(bench.unit), `${tag}: benchmark ${bench.name} has invalid unit "${bench.unit}".`, errors);
     }
 
-    // Lifecycle notice (optional)
-    if (model.lifecycle !== undefined) {
-      const lc = model.lifecycle || {};
-      assert(model.status !== 'current', `${tag}: lifecycle notice requires status legacy or deprecated.`, errors);
-      assert(typeof lc.note === 'string' && lc.note.length >= 20, `${tag}: lifecycle.note is too short.`, errors);
-      assert(ISO_DATE.test(lc.effectiveDate || ''), `${tag}: lifecycle.effectiveDate must be YYYY-MM-DD.`, errors);
-      assert(ISO_DATE.test(lc.verifiedAt || ''), `${tag}: lifecycle.verifiedAt must be YYYY-MM-DD.`, errors);
-      assert(typeof lc.sourceLabel === 'string' && lc.sourceLabel.length >= 4, `${tag}: lifecycle.sourceLabel required.`, errors);
-      assert(isHttpsUrl(lc.sourceUrl), `${tag}: lifecycle.sourceUrl must be HTTPS.`, errors);
-      if (lc.replacementId !== undefined) {
-        assert(models.some((m) => m.id === lc.replacementId), `${tag}: lifecycle.replacementId "${lc.replacementId}" is not in the catalog.`, errors);
+    // Availability history (optional)
+    if (model.lifecycleEvents !== undefined) {
+      assert(Array.isArray(model.lifecycleEvents), `${tag}: lifecycleEvents must be an array.`, errors);
+      let previous = '';
+      for (const [i, ev] of (model.lifecycleEvents || []).entries()) {
+        const at = `${tag}: lifecycleEvents[${i}]`;
+        assert(ISO_DATE.test(ev.date || ''), `${at}.date must be YYYY-MM-DD.`, errors);
+        assert((ev.date || '') >= previous, `${at}: events must be in chronological order.`, errors);
+        previous = ev.date || previous;
+        assert(VALID_LIFECYCLE_KINDS.has(ev.kind), `${at}: invalid kind "${ev.kind}".`, errors);
+        assert(VALID_LIFECYCLE_SURFACES.has(ev.surface), `${at}: invalid surface "${ev.surface}".`, errors);
+        assert(typeof ev.note === 'string' && ev.note.length >= 20, `${at}.note is too short.`, errors);
+        assert(ISO_DATE.test(ev.verifiedAt || ''), `${at}.verifiedAt must be YYYY-MM-DD.`, errors);
+        assert(typeof ev.sourceLabel === 'string' && ev.sourceLabel.length >= 4, `${at}.sourceLabel required.`, errors);
+        assert(isHttpsUrl(ev.sourceUrl), `${at}.sourceUrl must be HTTPS.`, errors);
+        assert(!(ev.replacementId && ev.replacementName), `${at}: set replacementId or replacementName, not both.`, errors);
+        if (ev.replacementId !== undefined) {
+          assert(models.some((m) => m.id === ev.replacementId), `${at}: replacementId "${ev.replacementId}" is not in the catalog.`, errors);
+        }
+        if (model.status === 'current' && ev.surface === 'api' && (ev.kind === 'shutdown' || ev.kind === 'removed')) {
+          assert(ev.date > TODAY, `${at}: a current model cannot have a past API ${ev.kind}.`, errors);
+        }
       }
     }
 

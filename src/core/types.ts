@@ -112,11 +112,24 @@ export interface ModelSafety {
   limitations: string[];
 }
 
-/** Dated vendor notice about deprecation, shutdown, or API routing. */
-export interface ModelLifecycle {
+export type LifecycleEventKind =
+  | 'announced-deprecation'
+  | 'deprecated'
+  | 'removed'
+  | 'shutdown'
+  | 'routed'
+  | 'restored';
+
+export type LifecycleSurface = 'api' | 'consumer-app' | 'cloud' | 'open-weights';
+
+/** One dated, sourced change in where a model is available. */
+export interface ModelLifecycleEvent {
+  date: string;
+  kind: LifecycleEventKind;
+  surface: LifecycleSurface;
   note: string;
-  effectiveDate: string;
   replacementId?: string;
+  replacementName?: string;
   sourceLabel: string;
   sourceUrl: string;
   verifiedAt: string;
@@ -145,7 +158,7 @@ export interface ModelCard {
   benchmarks: VendorBenchmark[];
   kvasirKey?: string;
   kvasirNote?: string;
-  lifecycle?: ModelLifecycle;
+  lifecycleEvents?: ModelLifecycleEvent[];
   source: ModelSource;
 }
 

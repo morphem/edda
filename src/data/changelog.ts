@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.2.3',
+    date: '2026-12-10',
+    items: [
+      {
+        where: 'Availability History',
+        text: 'Model pages show an ordered, sourced history of deprecations, shutdowns, routing, and restorations for each surface (API, Consumer App, Cloud, Open Weights). Scheduled events are marked as Scheduled.',
+      },
+    ],
+  },
+  {
     version: '0.2.2',
     date: '2026-12-10',
     items: [

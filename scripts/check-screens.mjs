@@ -52,6 +52,7 @@ const PAGES = [
   { name: 'opus-5-5', path: '/models/claude-opus-5-5/' },
   { name: 'gemini-4-neon', path: '/models/gemini-4-neon/' },
   { name: 'qwen4-35b-a3b', path: '/models/qwen4-35b-a3b/' },
+  { name: 'gemini-4-argon', path: '/models/gemini-4-argon/#availability-heading' },
 ];
 
 const failures = [];
