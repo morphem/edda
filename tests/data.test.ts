@@ -74,3 +74,21 @@ test('OpenAI, Gemini, Grok, GLM, and Kimi lineages stay chronological', () => {
   const kimiChain = getLineageChain(models, 'kimi-k3-1-pro');
   assert.deepEqual(kimiChain.map((m) => m.id), ['kimi-k2-5', 'kimi-k3-1-pro']);
 });
+
+test('lifecycle notices are dated, sourced, and point to cataloged replacements', () => {
+  const withNotice = models.filter((m) => m.lifecycle);
+  assert.ok(withNotice.length >= 5);
+  for (const model of withNotice) {
+    const lc = model.lifecycle!;
+    assert.notEqual(model.status, 'current', `${model.id} has a lifecycle notice but status current`);
+    assert.match(lc.effectiveDate, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(lc.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(lc.sourceUrl.startsWith('https://'), `${model.id} lifecycle source must be HTTPS`);
+    if (lc.replacementId) {
+      const replacement = models.find((m) => m.id === lc.replacementId);
+      assert.ok(replacement, `${model.id} replacement ${lc.replacementId} missing`);
+      assert.ok(replacement.releaseDate > model.releaseDate, `${model.id} replacement must be newer`);
+    }
+  }
+  assert.equal(models.find((m) => m.id === 'gemini-4-argon')?.lifecycle?.replacementId, 'gemini-4-carbon');
+});

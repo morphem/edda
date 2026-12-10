@@ -112,6 +112,16 @@ export interface ModelSafety {
   limitations: string[];
 }
 
+/** Dated vendor notice about deprecation, shutdown, or API routing. */
+export interface ModelLifecycle {
+  note: string;
+  effectiveDate: string;
+  replacementId?: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  verifiedAt: string;
+}
+
 export interface ModelCard {
   id: string;
   name: string;
@@ -135,6 +145,7 @@ export interface ModelCard {
   benchmarks: VendorBenchmark[];
   kvasirKey?: string;
   kvasirNote?: string;
+  lifecycle?: ModelLifecycle;
   source: ModelSource;
 }
 

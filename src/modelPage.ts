@@ -1,5 +1,5 @@
 import { formatElapsedSpan, formatTokens, sortNewestFirst } from './core/evolution.ts';
-import type { ModelCard } from './core/types.ts';
+import type { ModelCard, ModelLifecycle } from './core/types.ts';
 import { ARCHIVE_MANIFEST, MODEL_BY_ID, MODELS, VENDOR_BY_ID } from './data/index.ts';
 import { labArtImage, refreshLabArt } from './ui/art.ts';
 import {
@@ -12,6 +12,23 @@ import {
 import { badge, byId, clear, el, extLink } from './ui/dom.ts';
 import { initChrome } from './ui/theme.ts';
 import { TIMELINE_LANES } from './ui/timeline.ts';
+
+
+function renderLifecycleNotice(lifecycle: ModelLifecycle): HTMLElement {
+  const replacement = lifecycle.replacementId ? MODEL_BY_ID.get(lifecycle.replacementId) : undefined;
+  return el(
+    'p',
+    { class: 'lifecycle-callout' },
+    el('strong', {}, 'Lifecycle notice, effective '),
+    el('time', { datetime: lifecycle.effectiveDate }, lifecycle.effectiveDate),
+    el('strong', {}, ': '),
+    `${lifecycle.note} `,
+    replacement ? el('a', { href: `../${replacement.id}/` }, `Open ${replacement.name}`) : null,
+    replacement ? ' · ' : null,
+    extLink(`${lifecycle.sourceLabel} ↗`, lifecycle.sourceUrl),
+    ` · Verified ${lifecycle.verifiedAt}`,
+  );
+}
 
 function buildModelSelectGrouped(
   id: string,
@@ -153,6 +170,7 @@ function renderModelPage(): void {
       el('h1', { id: 'model-title' }, model.name),
       el('p', { class: 'hero-description' }, model.summary),
       el('p', { class: 'release-callout' }, el('strong', {}, 'Release milestone: '), model.releaseHighlight),
+      model.lifecycle ? renderLifecycleNotice(model.lifecycle) : null,
       el(
         'div',
         { class: 'hero-actions-row' },

@@ -169,6 +169,20 @@ function validate() {
       assert(['%', 'elo', 'score'].includes(bench.unit), `${tag}: benchmark ${bench.name} has invalid unit "${bench.unit}".`, errors);
     }
 
+    // Lifecycle notice (optional)
+    if (model.lifecycle !== undefined) {
+      const lc = model.lifecycle || {};
+      assert(model.status !== 'current', `${tag}: lifecycle notice requires status legacy or deprecated.`, errors);
+      assert(typeof lc.note === 'string' && lc.note.length >= 20, `${tag}: lifecycle.note is too short.`, errors);
+      assert(ISO_DATE.test(lc.effectiveDate || ''), `${tag}: lifecycle.effectiveDate must be YYYY-MM-DD.`, errors);
+      assert(ISO_DATE.test(lc.verifiedAt || ''), `${tag}: lifecycle.verifiedAt must be YYYY-MM-DD.`, errors);
+      assert(typeof lc.sourceLabel === 'string' && lc.sourceLabel.length >= 4, `${tag}: lifecycle.sourceLabel required.`, errors);
+      assert(isHttpsUrl(lc.sourceUrl), `${tag}: lifecycle.sourceUrl must be HTTPS.`, errors);
+      if (lc.replacementId !== undefined) {
+        assert(models.some((m) => m.id === lc.replacementId), `${tag}: lifecycle.replacementId "${lc.replacementId}" is not in the catalog.`, errors);
+      }
+    }
+
     // Primary sources
     const src = model.source || {};
     assert(VALID_CARD_TYPES.has(src.cardType), `${tag}: invalid source.cardType "${src.cardType}".`, errors);

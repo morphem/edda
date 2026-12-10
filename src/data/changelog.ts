@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.2.2',
+    date: '2026-12-10',
+    items: [
+      {
+        where: 'Lifecycle Notices',
+        text: 'Model pages show dated vendor notices for shutdowns and API routing, with the official source: GPT-5 and o3 (shut down 2026-12-11), GPT-4o (2027-01-14), Gemini 4 Argon (routes to Gemini 4 Carbon from 2026-12-15), and Gemini 2.5 Pro (routes to Gemini 3.8 Flash since 2026-12-01).',
+      },
+    ],
+  },
+  {
     version: '0.2.1',
     date: '2026-12-06',
     items: [
