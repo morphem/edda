@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-10",
   "entries": {
     "gpt-4o": {
       "modelId": "gpt-4o",
@@ -514,6 +514,78 @@
       "bytes": 15312019,
       "sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
       "fetchedAt": "2026-12-06",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "muse-ember-1-1": {
+      "modelId": "muse-ember-1-1",
+      "url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "finalUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+      "filename": "muse-ember-1-1.html",
+      "contentType": "text/html",
+      "bytes": 549995,
+      "sha256": "4d692f1fac4f97bd42bc924ca70bb4b99a899cf02f59178c901cefbdedbd17fe",
+      "fetchedAt": "2026-12-10",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "claude-fable-5-1": {
+      "modelId": "claude-fable-5-1",
+      "url": "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf",
+      "finalUrl": "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf",
+      "filename": "claude-fable-5-1.pdf",
+      "contentType": "application/pdf",
+      "bytes": 16397488,
+      "sha256": "b0d59edc7a60eef32a879c13d713cce60c3fefd7e6b5183afdc8b835af3c8c39",
+      "fetchedAt": "2026-12-10",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "gpt-6-1-sol": {
+      "modelId": "gpt-6-1-sol",
+      "url": "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf",
+      "finalUrl": "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf",
+      "filename": "gpt-6-1-sol.pdf",
+      "contentType": "application/pdf",
+      "bytes": 8020508,
+      "sha256": "1ae4ad6f0e2425a0f85623d3ccfc2a747c13611432a504ef0a7b5f4228789884",
+      "fetchedAt": "2026-12-10",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "claude-haiku-4-5": {
+      "modelId": "claude-haiku-4-5",
+      "url": "https://assets.claude.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf",
+      "finalUrl": "https://assets.claude.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf",
+      "filename": "claude-haiku-4-5.pdf",
+      "contentType": "application/pdf",
+      "bytes": 1765218,
+      "sha256": "1b9ae5f4f66a65c1b37a031179af3dba35959471a3a5d195e4fe700b87558141",
+      "fetchedAt": "2026-12-10",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "gpt-6-luna": {
+      "modelId": "gpt-6-luna",
+      "url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf",
+      "finalUrl": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf",
+      "filename": "gpt-6-luna.pdf",
+      "contentType": "application/pdf",
+      "bytes": 1526445,
+      "sha256": "766262a78fcaeae31534174554bae5b259a418eaffbf9f23a9460343943b9d8e",
+      "fetchedAt": "2026-12-10",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "gpt-5-6-luna": {
+      "modelId": "gpt-5-6-luna",
+      "url": "https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf",
+      "finalUrl": "https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf",
+      "filename": "gpt-5-6-luna.pdf",
+      "contentType": "application/pdf",
+      "bytes": 4430565,
+      "sha256": "aa8073bcfa15449167c64aab7c520c2d0c71e33220f64dff62baa0f2118e7e8b",
+      "fetchedAt": "2026-12-10",
       "status": "archived",
       "httpStatus": 200
     }

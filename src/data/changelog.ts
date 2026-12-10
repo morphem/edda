@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.3.0',
+    date: '2026-12-10',
+    items: [
+      {
+        where: 'Catalog',
+        text: 'Added six verified cards: Muse Ember 1.1, Claude Fable 5.1, GPT-6.1 Sol, Claude Haiku 4.5, GPT-6 Luna, and GPT-5.6 Luna. The catalog now has 49 models, and all 49 primary sources are archived.',
+      },
+      {
+        where: 'Lineage',
+        text: 'Claude Fable 5.2, GPT-6.2 Sol, and Claude Haiku 5.5 now link to their documented predecessors, with sourced generation deltas. GPT-6 Luna follows GPT-5.6 Luna and is the linked replacement for the GPT-4o API shutdown.',
+      },
+    ],
+  },
+  {
     version: '0.2.3',
     date: '2026-12-10',
     items: [

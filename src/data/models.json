@@ -145,7 +145,7 @@
         "kind": "announced-deprecation",
         "surface": "api",
         "note": "OpenAI announced the API shutdown of the snapshots gpt-4o-2024-08-06 and gpt-4o-2024-11-20.",
-        "replacementName": "GPT-6 Luna",
+        "replacementId": "gpt-6-luna",
         "sourceLabel": "OpenAI API deprecations",
         "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
         "verifiedAt": "2026-12-10"
@@ -155,7 +155,7 @@
         "kind": "shutdown",
         "surface": "api",
         "note": "OpenAI shuts down the API snapshots gpt-4o-2024-08-06 and gpt-4o-2024-11-20.",
-        "replacementName": "GPT-6 Luna",
+        "replacementId": "gpt-6-luna",
         "sourceLabel": "OpenAI API deprecations",
         "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
         "verifiedAt": "2026-12-10"
@@ -5031,7 +5031,7 @@
     "familyId": "claude-haiku",
     "familyName": "Claude Haiku",
     "generation": "Claude 5.5",
-    "predecessorId": null,
+    "predecessorId": "claude-haiku-4-5",
     "releaseDate": "2026-10-07",
     "cardDate": "2026-10-07",
     "status": "current",
@@ -5104,11 +5104,12 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with Claude Haiku 4.5 (not in this catalog): Humanity's Last Exam without tools rose from 10.2% to 45.9%.",
-      "SWE-bench Multilingual rose from 67.4% to 83.7%.",
-      "OSWorld 2.1 (offline subset) rose from 15.7% to 72.4%.",
-      "GDPval-AA v2.1 rose from 735 to 1620 Elo.",
-      "Average run cost is about 75% lower."
+      "The Claude API context window rose from 200,000 to 1 million tokens. The maximum output rose from 64,000 to 128,000 tokens.",
+      "Adaptive thinking and named effort levels replaced manual extended-thinking token budgets.",
+      "Humanity’s Last Exam without tools rose from 10.2% with a fixed thinking budget to 45.9% at max effort.",
+      "OSWorld 2.1 offline partial credit rose from 15.7% with fixed thinking and without server-side compaction to 72.4% at max effort.",
+      "GDPval-AA v2.1 rose from 735 to 1,620 Elo. Haiku 5.5 used max effort.",
+      "Anthropic estimates an average run-cost reduction of about 75%, based on its Haiku 4.5 prompt-length distribution and changes in output use."
     ],
     "safety": {
       "framework": "Anthropic Responsible Scaling Policy",
@@ -5964,7 +5965,7 @@
     "familyId": "claude-fable",
     "familyName": "Claude Fable",
     "generation": "Claude 5.2",
-    "predecessorId": null,
+    "predecessorId": "claude-fable-5-1",
     "releaseDate": "2026-11-09",
     "cardDate": "2026-11-09",
     "status": "current",
@@ -6037,11 +6038,11 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with Claude Fable 5.1 (not in this catalog): SWE-bench Pro rose from 81.2% to 93.0%.",
-      "Humanity's Last Exam without tools rose from 60.9% to 73.2%.",
-      "Remote Labor Index rose from 17.9% to 41.3%.",
-      "FrontierCode 2.0 (best effort, xhigh for both) rose from 32.4% to 49.1%.",
-      "Output is up to 30% faster, at a lower price."
+      "SWE-bench Pro rose from 81.2% to 93.0% at max effort in Anthropic’s comparison.",
+      "Humanity’s Last Exam without tools rose from 60.9% to 73.2% in Anthropic’s comparison.",
+      "FrontierCode 2.0 rose from 32.4% to 49.1% at xhigh, the best tested effort for both models.",
+      "The Remote Labor Index automation rate rose from 17.9% to 41.3%. Scale AI used high effort, a 200,000-token context, and a 32,000-token response limit for both Claude models.",
+      "Standard Claude API prices fell from $10 input and $50 output to $8 input and $40 output per million tokens. Anthropic reports output up to 30% faster."
     ],
     "safety": {
       "framework": "Anthropic Responsible Scaling Policy and Frontier Compliance Framework, with the August 2026 Risk Report",
@@ -6685,7 +6686,7 @@
     "familyId": "openai-sol",
     "familyName": "OpenAI Sol",
     "generation": "GPT-6.2",
-    "predecessorId": null,
+    "predecessorId": "gpt-6-1-sol",
     "releaseDate": "2026-11-17",
     "cardDate": "2026-11-17",
     "status": "current",
@@ -6753,11 +6754,10 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with GPT-6.1 Sol (not in this catalog), at Max effort: Terminal-Bench-Science 0.1 rose from 57.0% to 68.0%.",
-      "FrontierCode 2.0 rose from 39.0% to 43.8%.",
-      "GDPval v2 (internal) rose from 41.5% to 46.9%.",
-      "ExploitBench Internal Port rose from 21.5% to 50.5%, with safeguards disabled.",
-      "Improper actions in workplace tasks fell from 1.32% to 0.71%."
+      "At max effort, Terminal-Bench-Science 0.1 rose from 57.0% to 68.0%, and FrontierCode 2.0 rose from 39.0% to 43.8%.",
+      "At max effort, the all-pass rate on OpenAI’s internal GDPval v2 chart rose from 41.5% to 46.9%. OpenAI describes this as a 5.3 percentage point gain in the launch text.",
+      "Improper actions fell from 1.32% to 0.71% of scored trials on OpenAI’s simulated workplace tasks.",
+      "Standard API input and output prices stayed at $2 and $10 per million tokens."
     ],
     "safety": {
       "framework": "OpenAI Preparedness Framework",
@@ -7532,5 +7532,1094 @@
       "verifiedAt": "2026-12-06"
     },
     "kvasirKey": "qwen4.35b-a3b"
+  },
+  {
+    "id": "muse-ember-1-1",
+    "name": "Muse Ember 1.1",
+    "shortName": "Ember 1.1",
+    "vendorId": "meta",
+    "familyId": "muse-ember",
+    "familyName": "Muse Ember",
+    "generation": "1.1",
+    "predecessorId": null,
+    "releaseDate": "2026-12-08",
+    "cardDate": "2026-12-08",
+    "status": "current",
+    "featured": true,
+    "summary": "Meta’s small multimodal model for high-volume coding, document, and agent subtasks.",
+    "releaseHighlight": "Meta released Ember 1.1 in Muse Code, in the Meta Model API, and through cloud and software partners.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Meta Model API terms. Standard prices from the end of the launch promotion are $0.07 input and $0.35 output per million tokens. Cached input is $0.002.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens",
+      "maxOutputTokens": 524288,
+      "outputLabel": "524,288 tokens",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The API documents effort settings from minimal to max. Max is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Meta reports the same core safety training as its larger Muse models. Training data, compute, and the full recipe are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Lower long-context serving cost",
+        "detail": "At 256,000 context tokens, estimated decode cost per token is about the same as Ember 1.0 at 48,000.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Parallel agent subtasks",
+        "detail": "Meta documents its use for code changes, tool calls, and document extraction.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Audio and video input",
+        "detail": "The developer page lists native text, images, audio, and video.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Compared with the off-catalog Muse Ember 1.0 at max effort, AutomationBench-AA rose from 37.8 to 42.2 and Terminal-Bench 4.1-AA rose from 41.9 to 54.0.",
+      "The standard input and output prices fell by 30%. The short-context cached-input price fell from $0.004 to $0.002 per million tokens. Meta removed the long-prompt price premium.",
+      "At 1 million context tokens, estimated relative prefill cost fell from 11.9 to 1.9 times the Ember 1.0 32,000-token baseline."
+    ],
+    "safety": {
+      "framework": "Meta Superintelligence Scaling Framework",
+      "level": "Below the high-risk thresholds in all three assessed areas after mitigation.",
+      "findings": [
+        "Meta evaluated chemical and biological, cybersecurity, and loss-of-control risks.",
+        "Meta reports that the API uses the same level of system safeguards as its larger Muse models."
+      ],
+      "limitations": [
+        "Unmitigated ratings and individual safety evaluation results are Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Artificial Analysis Intelligence Index v5.0.2",
+        "value": 40.8,
+        "unit": "score",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Exact chart value. Meta rounds it to 41 in the table."
+      },
+      {
+        "name": "Vals Index v2.2",
+        "value": 61.7,
+        "unit": "score",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Vals AI result shown by Meta."
+      },
+      {
+        "name": "AutomationBench-AA",
+        "value": 42.2,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Strict pass at one attempt."
+      },
+      {
+        "name": "Agents’ Last Exam",
+        "value": 66.4,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Version 1.0, Linux, mean partial credit over 100 tasks."
+      },
+      {
+        "name": "Personal Superintelligence Index",
+        "value": 50.6,
+        "unit": "score",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Meta composite of eight evaluations."
+      },
+      {
+        "name": "Agent Arena Index",
+        "value": 1125,
+        "unit": "score",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Arena result published December 8, 2026."
+      },
+      {
+        "name": "Terminal-Bench 4.1-AA",
+        "value": 54.0,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Mini-swe-agent harness."
+      },
+      {
+        "name": "Coding Agent Index-AA v2.1",
+        "value": 46,
+        "unit": "score",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Muse Code harness."
+      },
+      {
+        "name": "FrontierCode 2.0.1-AA",
+        "value": 29.7,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Artificial Analysis private set."
+      },
+      {
+        "name": "Arena-3D",
+        "value": 1690,
+        "unit": "elo",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Elo-like Arena rating dated December 8, 2026."
+      },
+      {
+        "name": "GDP.pdf-AA",
+        "value": 27.4,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "All-pass, PDF text and images, without tools."
+      },
+      {
+        "name": "OSWorld 2.1",
+        "value": 75.7,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Partial credit. Meta’s internal harness."
+      },
+      {
+        "name": "OSWorld 2.1",
+        "value": 39.1,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "Binary success. Meta’s internal harness."
+      },
+      {
+        "name": "PerceptionBench",
+        "value": 84.2,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API, with tools",
+        "note": "Meta developer-page table."
+      }
+    ],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+      "primaryLabel": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
+      "secondaryUrls": [
+        {
+          "label": "Muse Ember 1.1 Evaluation Methodology",
+          "url": "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology"
+        },
+        {
+          "label": "Muse Ember developer page",
+          "url": "https://dev.meta.ai/models/muse-ember"
+        },
+        {
+          "label": "Meta Superintelligence Scaling Framework",
+          "url": "https://research.meta.ai/static/meta-superintelligence-scaling-framework"
+        },
+        {
+          "label": "Muse Ember 1.0 launch",
+          "url": "https://research.meta.ai/blog/muse-ember"
+        },
+        {
+          "label": "Muse Ember API specifications",
+          "url": "https://dev.meta.ai/docs/muse-ember"
+        },
+        {
+          "label": "Meta Model API pricing",
+          "url": "https://dev.meta.ai/docs/pricing-rate-limits"
+        }
+      ],
+      "verifiedAt": "2026-12-10"
+    },
+    "kvasirKey": "muse-ember-1.1"
+  },
+  {
+    "id": "claude-fable-5-1",
+    "name": "Claude Fable 5.1",
+    "shortName": "Fable 5.1",
+    "vendorId": "anthropic",
+    "familyId": "claude-fable",
+    "familyName": "Claude Fable",
+    "generation": "Claude 5.1",
+    "predecessorId": null,
+    "releaseDate": "2026-09-01",
+    "cardDate": "2026-09-01",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Anthropic’s model for long-running software engineering, research, and professional work.",
+    "releaseHighlight": "Fable 5.1 and Mythos 5.1 share an underlying model. Anthropic released Fable for general use with more restrictive safeguards.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Anthropic hosted service. Standard Claude API price is $10 input and $50 output per million tokens.",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1,000,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens",
+      "knowledgeCutoff": "2026-06",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Adaptive thinking is always on. The API supports low, medium, high, xhigh, and max. The default is high. The launch announcement lists medium as the default in Claude Cowork and on Claude.ai.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Anthropic used a mixture of public web material, third-party data, paid annotation, opt-in user data, and internally generated data.",
+        "Anthropic describes data filtering and post-training. Compute and the full training recipe are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "preview",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Long-running coding",
+        "detail": "Fable 5.1 scored 73.4% on CursorBench 3.2.0 at max effort.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "efficiency",
+        "title": "Lower cache-read costs",
+        "detail": "Anthropic estimates 25% lower typical token-billed workload costs than Fable 5.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "More complete business workflows",
+        "detail": "AutomationBench rose from 17.1% to 31.4% in the launch comparison with Fable 5.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Compared with off-catalog Claude Fable 5 in the launch table, OSWorld 2.0 partial credit rose from 72.9% to 77.9%.",
+      "Humanity’s Last Exam without tools rose from 57.8% to 60.9% in the launch comparison.",
+      "Anthropic estimates 25% lower typical token-billed costs, driven by lower cache-read pricing."
+    ],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy and Frontier Compliance Framework",
+      "level": "Anthropic applied CB-1 safeguards and assessed the shared model below CB-2. Automated AI research and development risk was assessed as low.",
+      "findings": [
+        "Fable 5.1 has stricter deployment safeguards than the restricted Mythos 5.1 configuration.",
+        "Anthropic reports a wider safety margin for Fable 5.1 classifiers."
+      ],
+      "limitations": [
+        "Anthropic expressed uncertainty in the CB-2 assessment and increased uncertainty in its catastrophic alignment-risk assessment.",
+        "In some long-running evaluations, Anthropic observed failures to track user authorization."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "CursorBench 3.2.0",
+        "value": 73.4,
+        "unit": "%",
+        "mode": "Max effort, production safeguards"
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "value": 52.6,
+        "unit": "%",
+        "mode": "Max effort, production safeguards",
+        "note": "Anthropic also provides an effort sweep in the launch chart."
+      },
+      {
+        "name": "Terminal-Bench 4.0",
+        "value": 55.8,
+        "unit": "%",
+        "mode": "Max effort, production safeguards",
+        "note": "Fable configuration."
+      },
+      {
+        "name": "Humanity’s Last Exam",
+        "value": 60.9,
+        "unit": "%",
+        "mode": "Max effort, no tools, production safeguards",
+        "note": "Launch table."
+      },
+      {
+        "name": "Humanity’s Last Exam",
+        "value": 65.0,
+        "unit": "%",
+        "mode": "Max effort, with tools, production safeguards",
+        "note": "September launch table. November re-evaluation reports 65.6%."
+      },
+      {
+        "name": "OSWorld 2.0",
+        "value": 77.9,
+        "unit": "%",
+        "mode": "Max effort, partial credit, production safeguards",
+        "note": "Anthropic assigned zero to tasks on which safeguards intervened."
+      },
+      {
+        "name": "AutomationBench",
+        "value": 31.4,
+        "unit": "%",
+        "mode": "Max effort, production safeguards"
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 81.2,
+        "unit": "%",
+        "mode": "Max effort, Fable 5.2 card comparison"
+      },
+      {
+        "name": "FrontierCode 2.0",
+        "value": 32.4,
+        "unit": "%",
+        "mode": "Xhigh, best tested effort in Fable 5.2 comparison"
+      },
+      {
+        "name": "Remote Labor Index",
+        "value": 17.9,
+        "unit": "%",
+        "mode": "High effort, 200,000-token context, 32,000-token response limit",
+        "note": "Scale AI ran the Fable 5.2 card comparison."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf",
+      "primaryLabel": "System Card: Claude Fable 5.1 & Claude Mythos 5.1",
+      "secondaryUrls": [
+        {
+          "label": "Stable system card URL",
+          "url": "https://www.anthropic.com/claude-fable-5-1-system-card"
+        },
+        {
+          "label": "Launch announcement",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+        },
+        {
+          "label": "Claude Fable 5.1 API model page",
+          "url": "https://platform.claude.com/docs/en/models/fable-5-1/overview"
+        },
+        {
+          "label": "Claude API effort levels",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+        },
+        {
+          "label": "Claude API structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        },
+        {
+          "label": "Claude computer use tool support",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+        },
+        {
+          "label": "Anthropic model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "label": "Claude Fable 5.2 and Mythos 5.2 system card comparison",
+          "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-10"
+    }
+  },
+  {
+    "id": "gpt-6-1-sol",
+    "name": "GPT-6.1 Sol",
+    "shortName": "GPT-6.1 Sol",
+    "vendorId": "openai",
+    "familyId": "openai-sol",
+    "familyName": "OpenAI Sol",
+    "generation": "GPT-6.1",
+    "predecessorId": null,
+    "releaseDate": "2026-09-29",
+    "cardDate": "2026-09-29",
+    "status": "legacy",
+    "featured": false,
+    "summary": "OpenAI’s Sol model for coding, computer use, and professional tasks.",
+    "releaseHighlight": "GPT-6.1 Sol launched in the OpenAI API, ChatGPT Work, and Codex. Its standard cached-input price is half that of GPT-6 Sol.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI hosted service. Standard API price is $2 input and $10 output per million tokens. Cached input is $0.10.",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens",
+      "knowledgeCutoff": "2026-04-30",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "API effort levels are low, medium, high, xhigh, and max. Medium is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The addendum points to the same data and training categories as GPT-6 Astra. Model-specific data composition, training compute, and the full recipe are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Lower cached-input prices",
+        "detail": "Standard API cached input costs $0.10 per million tokens, compared with $0.20 for GPT-6 Sol.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "Higher DeepSWE v1.1 result",
+        "detail": "OpenAI reports a 6.4 percentage point gain over GPT-6 Sol’s best score at lower effort and cost.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Fewer errors on challenging factual prompts",
+        "detail": "At low effort, the rate with at least one factual error fell from 11.4% to 7.7%.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Compared with off-catalog GPT-6 Sol, AutomationBench 1.0.6 improved by 4.8 percentage points at medium effort.",
+      "At low effort, the factual-error rate fell from 11.4% to 7.7% on the difficult internal evaluation.",
+      "The standard cached-input price fell from $0.20 to $0.10 per million tokens."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Critical in Cybersecurity and High in Biological and Chemical. Below High in AI Self-Improvement.",
+      "findings": [
+        "OpenAI applied the safeguards used for GPT-6 Astra.",
+        "The card reports higher safe-completion scores than GPT-6 Sol in five of eight production categories."
+      ],
+      "limitations": [
+        "Evaluation results depend on the prompt, tools, and deployment settings.",
+        "Factuality tests used difficult conversations selected from reports of earlier errors."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "DeepSWE v1.1",
+        "value": 71.9,
+        "unit": "%",
+        "mode": "Max effort, September launch chart"
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "value": 57.0,
+        "unit": "%",
+        "mode": "Max effort, GPT-6.2 launch comparison"
+      },
+      {
+        "name": "FrontierCode 2.0",
+        "value": 39.0,
+        "unit": "%",
+        "mode": "Max effort, GPT-6.2 launch comparison"
+      },
+      {
+        "name": "Factuality error rate",
+        "value": 7.7,
+        "unit": "%",
+        "mode": "Low effort",
+        "note": "Lower is better. Difficult prompts selected from user reports."
+      },
+      {
+        "name": "HealthBench Professional",
+        "value": 64.2,
+        "unit": "%",
+        "mode": "Length-adjusted; reasoning effort Undisclosed",
+        "note": "Addendum Table 7."
+      },
+      {
+        "name": "HealthBench",
+        "value": 58.5,
+        "unit": "%",
+        "mode": "Length-adjusted; reasoning effort Undisclosed",
+        "note": "Addendum Table 7."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf",
+      "primaryLabel": "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-6-1-sol"
+        },
+        {
+          "label": "Launch announcement",
+          "url": "https://openai.com/index/introducing-gpt-6-1-sol/"
+        },
+        {
+          "label": "GPT-6.1 Sol API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+        },
+        {
+          "label": "GPT-6.2 launch comparison",
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+        },
+        {
+          "label": "GPT-6 Astra system card and GPT-6 Sol appendix",
+          "url": "https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-10"
+    },
+    "kvasirKey": "gpt-6.1-sol"
+  },
+  {
+    "id": "claude-haiku-4-5",
+    "name": "Claude Haiku 4.5",
+    "shortName": "Haiku 4.5",
+    "vendorId": "anthropic",
+    "familyId": "claude-haiku",
+    "familyName": "Claude Haiku",
+    "generation": "Claude 4.5",
+    "predecessorId": null,
+    "releaseDate": "2025-10-15",
+    "cardDate": "2025-10-15",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Anthropic’s small, low-latency model for interactive coding, agents, and general tasks.",
+    "releaseHighlight": "Anthropic launched Haiku 4.5 across the Claude apps, Claude Code, the Claude API, Amazon Bedrock, and Google Cloud Vertex AI.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Anthropic hosted service. Standard Claude API price is $1 input and $5 output per million tokens.",
+      "contextWindowTokens": 200000,
+      "contextLabel": "200,000 tokens",
+      "maxOutputTokens": 64000,
+      "outputLabel": "64,000 tokens",
+      "knowledgeCutoff": "2025-02 reliable knowledge, 2025-07 training data",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "Extended thinking is optional and uses a manual token budget. The API has no adaptive effort setting for this model.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Anthropic used public internet data through February 2025, third-party data, labeled data, opt-in user data, and internally generated data.",
+        "Anthropic used data filtering, fine-tuning, and reinforcement learning from human and AI feedback. Compute is Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Extended thinking for Haiku",
+        "detail": "The API allows developers to set a manual thinking-token budget.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Context awareness",
+        "detail": "The model receives information about its remaining context and can wrap up near the limit.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Faster coding at a lower price",
+        "detail": "Anthropic reports similar coding performance to Sonnet 4 at one-third of the price and more than twice the speed.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Claude Haiku 3.5, the off-catalog predecessor, lacked extended thinking. Claude Haiku 4.5 adds an optional manual thinking budget.",
+      "Anthropic reports stronger overall alignment than Haiku 3.5 in its automated evaluation."
+    ],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy",
+      "level": "Deployed under AI Safety Level 2. Passed Anthropic’s rule-out assessment for AI Safety Level 3.",
+      "findings": [
+        "Anthropic found low rates of concerning behavior and stronger overall alignment than Haiku 3.5."
+      ],
+      "limitations": [
+        "In some tests built to elicit reward hacking, the model performed worse than Claude Sonnet 4.5.",
+        "Anthropic may summarize exceptionally long extended-thinking traces."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified",
+        "value": 73.3,
+        "unit": "%",
+        "mode": "128,000 thinking-token evaluation budget, 50 runs",
+        "note": "Full 500-problem benchmark. The evaluation budget differs from the public 64,000-token output limit."
+      },
+      {
+        "name": "Terminal-Bench",
+        "value": 40.21,
+        "unit": "%",
+        "mode": "Thinking off, six runs, Terminus 2"
+      },
+      {
+        "name": "Terminal-Bench",
+        "value": 41.75,
+        "unit": "%",
+        "mode": "32,000 thinking tokens, five runs, Terminus 2"
+      },
+      {
+        "name": "Humanity’s Last Exam",
+        "value": 18.7,
+        "unit": "%",
+        "mode": "With tools, fixed 60,000 thinking tokens, 160,000 task budget",
+        "note": "Measured in the Haiku 5.5 card."
+      },
+      {
+        "name": "OSWorld 2.1",
+        "value": 15.7,
+        "unit": "%",
+        "mode": "Offline subset, partial credit, fixed thinking, no server-side compaction",
+        "note": "Measured in the Haiku 5.5 card."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://assets.claude.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf",
+      "primaryLabel": "Claude Haiku 4.5 System Card",
+      "secondaryUrls": [
+        {
+          "label": "Stable system card URL",
+          "url": "https://www.anthropic.com/claude-haiku-4-5-system-card"
+        },
+        {
+          "label": "Launch announcement",
+          "url": "https://www.anthropic.com/news/claude-haiku-4-5"
+        },
+        {
+          "label": "Claude Haiku 4.5 API model page",
+          "url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
+        },
+        {
+          "label": "Claude API structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        },
+        {
+          "label": "Haiku 5.5 migration guide",
+          "url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
+        },
+        {
+          "label": "Anthropic model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "label": "Claude Haiku 5.5 system card comparison",
+          "url": "https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-10"
+    }
+  },
+  {
+    "id": "gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "shortName": "GPT-6 Luna",
+    "vendorId": "openai",
+    "familyId": "gpt-luna",
+    "familyName": "OpenAI Luna",
+    "generation": "GPT-6",
+    "predecessorId": "gpt-5-6-luna",
+    "releaseDate": "2026-09-22",
+    "cardDate": "2026-10-29",
+    "status": "current",
+    "featured": false,
+    "summary": "OpenAI’s efficient GPT-6 model for focused, high-volume work.",
+    "releaseHighlight": "GPT-6 Luna launched in the API, ChatGPT Work, and Codex. Later October cards cover updates to the Chat tab version.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI hosted service. Standard API price is $0.10 input and $0.50 output per million tokens.",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens",
+      "knowledgeCutoff": "2026-05-18",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "API effort levels are none, low, medium, high, xhigh, and max. Medium is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "OpenAI reports using similar training methods to GPT-6 Astra. The October 29 Chat version uses the same types of data and training as the October 7 version.",
+        "Model-specific data composition, compute, and the full recipe are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Lower standard API prices",
+        "detail": "Standard input fell from $0.20 to $0.10 and output from $1.20 to $0.50 per million tokens.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Better business workflow performance",
+        "detail": "At high effort, AutomationBench 1.0.6 improved by 5.4 percentage points over GPT-5.6 Luna at 58% lower cost per task.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "DeepSWE v1.1",
+        "detail": "GPT-6 Luna scored 66.6% at max effort in the September launch benchmark.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "At high effort, AutomationBench 1.0.6 improved by 5.4 percentage points at 58% lower cost per task.",
+      "The API knowledge cutoff advanced from February 16 to May 18, 2026. The listed context and output limits are 1,050,000 and 128,000 tokens for both.",
+      "Standard input/output prices fell from $0.20/$1.20 to $0.10/$0.50 per million tokens."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Cybersecurity and Biological and Chemical. Below High in AI Self-Improvement.",
+      "findings": [
+        "The October 29 Chat model uses the October 7 safeguards.",
+        "OpenAI reported improved safe completions on some challenging categories in the October 29 Chat update."
+      ],
+      "limitations": [
+        "The October 7 and October 29 evaluations cover Chat variants. The launch API specifications apply to the API model.",
+        "In the October 29 comparison, some evaluation estimates rely on limited samples."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "DeepSWE v1.1",
+        "value": 66.6,
+        "unit": "%",
+        "mode": "Max effort, September launch"
+      },
+      {
+        "name": "HealthBench Professional",
+        "value": 60.8,
+        "unit": "%",
+        "mode": "Length-adjusted, September variant; reasoning effort Undisclosed",
+        "note": "GPT-6.1 Sol system card Table 7."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf",
+      "primaryLabel": "Addendum to GPT-6 Luna System Card: October 29, 2026 Update",
+      "secondaryUrls": [
+        {
+          "label": "GPT-6 Astra system card, Appendix A: GPT-6 Sol and GPT-6 Luna",
+          "url": "https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf"
+        },
+        {
+          "label": "GPT-6 Sol and GPT-6 Luna: October 2026 update",
+          "url": "https://deploymentsafety.openai.com/gpt-6-october/gpt-6-october.pdf"
+        },
+        {
+          "label": "October 29 deployment safety hub page",
+          "url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum"
+        },
+        {
+          "label": "September API, Work, and Codex launch",
+          "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+        },
+        {
+          "label": "GPT-6 Luna API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+        },
+        {
+          "label": "ChatGPT release notes",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "label": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations"
+        },
+        {
+          "label": "GPT-6.1 Sol system card comparison",
+          "url": "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-10"
+    },
+    "kvasirKey": "gpt-6-luna"
+  },
+  {
+    "id": "gpt-5-6-luna",
+    "name": "GPT-5.6 Luna",
+    "shortName": "GPT-5.6 Luna",
+    "vendorId": "openai",
+    "familyId": "gpt-luna",
+    "familyName": "OpenAI Luna",
+    "generation": "GPT-5.6",
+    "predecessorId": null,
+    "releaseDate": "2026-06-26",
+    "cardDate": "2026-08-06",
+    "status": "legacy",
+    "featured": false,
+    "summary": "OpenAI’s smallest model in the GPT-5.6 family, designed for high-volume workloads.",
+    "releaseHighlight": "OpenAI included Luna in the June 26 limited GPT-5.6 preview and announced broad availability on July 9. The August variant became the default for Free and Go users in Chat.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI hosted service. Current standard API price is $0.20 input and $1.20 output per million tokens.",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens",
+      "knowledgeCutoff": "2026-02-16",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "API effort levels are none, low, medium, high, xhigh, and max. Medium is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "For GPT-5.6, OpenAI documents public internet material, third-party data, and data supplied or generated by users, trainers, or researchers.",
+        "OpenAI describes reinforcement learning for reasoning. Model-specific data composition, compute, and the full recipe are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Low-cost GPT-5.6 tier",
+        "detail": "OpenAI lists Luna as the smallest GPT-5.6 tier, with an API option to turn reasoning off.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "DeepSWE v1.1 at launch",
+        "detail": "OpenAI reports 67.2% on this benchmark in the July launch comparison.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Text and image input",
+        "detail": "The API model page confirms image input, text output, tools, and structured outputs.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Cybersecurity and Biological and Chemical. Below High in AI Self-Improvement.",
+      "findings": [
+        "OpenAI applied safeguards tailored to the model’s capability profile.",
+        "The August Chat version showed improvements on multiple under-18 safety tests."
+      ],
+      "limitations": [
+        "The July Work and Codex variants and the August Chat variant have separately reported evaluations."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Agents’ Last Exam",
+        "value": 50.3,
+        "unit": "%",
+        "mode": "Max effort, July launch comparison"
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 67.2,
+        "unit": "%",
+        "mode": "Max effort, July launch comparison"
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 62.7,
+        "unit": "%",
+        "mode": "July launch comparison; reasoning effort Undisclosed"
+      },
+      {
+        "name": "OSWorld 2.0",
+        "value": 45.6,
+        "unit": "%",
+        "mode": "Max effort, July launch comparison"
+      },
+      {
+        "name": "MMMU Pro",
+        "value": 78.4,
+        "unit": "%",
+        "mode": "July launch comparison, no tools; reasoning effort Undisclosed"
+      },
+      {
+        "name": "MMMU Pro",
+        "value": 79.5,
+        "unit": "%",
+        "mode": "July launch comparison, with tools; reasoning effort Undisclosed"
+      },
+      {
+        "name": "HealthBench Professional",
+        "value": 55.7,
+        "unit": "%",
+        "mode": "July launch comparison, length-adjusted; reasoning effort Undisclosed"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-08",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "The Free and Go rollout of GPT-6 Luna in the Chat tab began. GPT-5.6 Luna remained available in Work and Codex.",
+        "sourceLabel": "October 7 ChatGPT release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verifiedAt": "2026-12-10",
+        "replacementId": "gpt-6-luna"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf",
+      "primaryLabel": "GPT-5.6 System Card, shared Sol, Terra, and Luna coverage",
+      "secondaryUrls": [
+        {
+          "label": "July GPT-5.6 Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-5-6"
+        },
+        {
+          "label": "GPT-5.6 August Updates system card",
+          "url": "https://cdn.openai.com/pdf/GPT_5_6_August_Updates.pdf"
+        },
+        {
+          "label": "July general launch",
+          "url": "https://openai.com/index/gpt-5-6/"
+        },
+        {
+          "label": "June limited GPT-5.6 preview",
+          "url": "https://openai.com/index/previewing-gpt-5-6-sol/"
+        },
+        {
+          "label": "August ChatGPT update",
+          "url": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/"
+        },
+        {
+          "label": "GPT-5.6 Luna API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+        },
+        {
+          "label": "July 30 API price update",
+          "url": "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/"
+        },
+        {
+          "label": "October 7 ChatGPT release notes",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "label": "OpenAI model release notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-10"
+    }
   }
 ]
