@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.4.0',
+    date: '2026-12-11',
+    items: [
+      {
+        where: 'Catalog',
+        text: 'Added fifteen earlier-generation cards: GPT-6 Sol, GPT-5.6 Sol, Claude Sonnet 5, Claude Fable 5, Claude Sonnet 4.5, Gemini 3.1 Pro, Gemini 3 Pro, Muse Wonder, Grok 4.6, DeepSeek-V4-Pro, DeepSeek-V3.2, Qwen3.8, Kimi K3, MiniMax M3, and GLM-5.2. The catalog now has 64 models, and all 64 primary sources are archived.',
+      },
+      {
+        where: 'Lineage',
+        text: 'Twelve existing cards now link to their documented predecessors, so the Sonnet, Fable, Sol, Gemini Pro, Grok, DeepSeek, Qwen, Kimi, MiniMax, and GLM timelines show each intermediate generation.',
+      },
+    ],
+  },
+  {
     version: '0.3.0',
     date: '2026-12-10',
     items: [

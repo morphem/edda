@@ -3090,7 +3090,7 @@
     "familyId": "claude-sonnet",
     "familyName": "Claude Sonnet",
     "generation": "Claude 4.6",
-    "predecessorId": "claude-3-7-sonnet",
+    "predecessorId": "claude-sonnet-4-5",
     "releaseDate": "2026-02-17",
     "cardDate": "2026-02-17",
     "status": "legacy",
@@ -3170,10 +3170,10 @@
       }
     ],
     "deltaFromPredecessor": [
-      "AI Safety Level went from ASL-2 to ASL-3. The card states that, similarly to Claude Sonnet 4.5, the model is deployed under the ASL-3 Standard.",
-      "SWE-bench Verified rose from 63.7% (3.7 Sonnet, no extended thinking, n=489) to 79.6% (Sonnet 4.6, adaptive thinking, max effort, full 500). The modes and subsets differ.",
-      "The training-data window moved from November 2024 (3.7 Sonnet public web data) to May 2025. Context grew to 1M tokens (beta), and max output grew to 128K tokens.",
-      "Price stays at $3 and $15 per million tokens. The announcement states that pricing remains the same as Sonnet 4.5."
+      "The standard Claude API context grew from 200,000 tokens to 1 million. Maximum output grew from 64,000 to 128,000 tokens.",
+      "Sonnet 4.6 introduced adaptive thinking and named effort levels. Sonnet 4.5 used an optional manual thinking budget.",
+      "Anthropic reports 79.6% on SWE-bench Verified at max effort, compared with Sonnet 4.5’s 77.2% with a 200,000-token thinking budget.",
+      "Anthropic reports 72.5% on OSWorld-Verified at max effort, compared with its reported 61.4% for Sonnet 4.5."
     ],
     "safety": {
       "framework": "Anthropic Responsible Scaling Policy",
@@ -3598,7 +3598,7 @@
     "familyId": "deepseek",
     "familyName": "DeepSeek",
     "generation": "V4 Pro",
-    "predecessorId": "deepseek-r1",
+    "predecessorId": "deepseek-v4-pro",
     "releaseDate": "2026-08-13",
     "cardDate": "2026-08-13",
     "status": "current",
@@ -3673,9 +3673,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with DeepSeek-R1, context increases from 131,072 to 1,048,576 positions.",
-      "The API adds a thinking toggle, effort levels, and structured tool calls.",
-      "The release card compares 0813 scores with V4-Pro Preview. In that comparison, DeepSWE increased from 12.8% to 62.7%."
+      "The 0813 general release superseded the preview and added the DSpark speculative decoding module to the preview structure.",
+      "The thinking-mode effort scale adds Low below High and Max. The hosted model ID stayed the same.",
+      "Terminal-Bench 2.1 rose from 72.1% to 87.9% in DeepSeek’s comparison. DeepSeek used its minimal harness at Max effort for 0813."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -3770,7 +3770,7 @@
     "familyId": "glm",
     "familyName": "GLM",
     "generation": "5.3",
-    "predecessorId": "glm-5",
+    "predecessorId": "glm-5-2",
     "releaseDate": "2026-08-14",
     "cardDate": "2026-08-27",
     "status": "legacy",
@@ -3846,9 +3846,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Against catalog predecessor GLM-5, the published context grew from about 200K to 1M. GLM-5.2 introduced the increase.",
-      "Against GLM-5, the inference interface moved from a thinking toggle to always-on reasoning with three effort settings.",
-      "Against GLM-5.2, Terminal-Bench 3.0 rose from 4.6% to 28.3% and DeepSWE v1.1 rose from 46.2% to 66.9% in the card comparison."
+      "GLM-5.3 uses the same base as GLM-5.2. Zhipu attributes the gains to post-training.",
+      "DeepSWE v1.1 rose from 46.2% to 66.9% in Zhipu’s GLM-5.3 card. The card documents a six-hour mini-SWE-agent run for GLM-5.3.",
+      "Terminal-Bench 3.0 rose from 4.6% to 28.3% in the card comparison. GLM-5.3 ran at max effort with Claude Code."
     ],
     "safety": {
       "framework": "Undisclosed as a named release framework",
@@ -4123,7 +4123,7 @@
     "familyId": "openai-flagship",
     "familyName": "OpenAI Flagship",
     "generation": "GPT-6",
-    "predecessorId": "gpt-5-5",
+    "predecessorId": "gpt-5-6-sol",
     "releaseDate": "2026-09-03",
     "cardDate": "2026-09-03",
     "status": "legacy",
@@ -4203,10 +4203,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Preparedness went from High in Cybersecurity, below Critical (GPT-5.5) to Critical in Cybersecurity (GPT-6 Astra).",
-      "Knowledge cutoff moved from December 2025 to April 2026. Context (1,050,000) and output (128K) stay the same.",
-      "Reasoning effort gained a max level and lost the none level (API docs).",
-      "In the vendor comparison with GPT-5.6 Sol, Terminal-Bench 4.0 rose from 37.3% to 57.9%, and the internal hallucination benchmark fell from 12.2% to 4.2% (lower is better)."
+      "The API context and maximum output stayed at 1,050,000 and 128,000 tokens.",
+      "The API retained max effort and no longer offered the none setting.",
+      "Terminal-Bench 4.0 rose from 37.3% to 57.9% in OpenAI’s launch comparison. The table compares each model’s reported run."
     ],
     "safety": {
       "framework": "OpenAI Preparedness Framework v2",
@@ -4292,7 +4291,7 @@
     "familyId": "grok",
     "familyName": "Grok",
     "generation": "4.7",
-    "predecessorId": "grok-4",
+    "predecessorId": "grok-4-6",
     "releaseDate": "2026-09-21",
     "cardDate": "2026-09-21",
     "status": "current",
@@ -4367,12 +4366,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with Grok 4, the API context window moved from 256,000 to 500,000 tokens.",
-      "Grok 4 is a fixed reasoning model. Grok 4.7 offers four configurable reasoning levels.",
-      "The documented standard API moved from text input in Grok 3 to text and image input in Grok 4.7.",
-      "The standard API moved from a non-thinking Grok 3 endpoint to four configurable reasoning levels in Grok 4.7. Grok 3 Think was a separate beta experience.",
-      "Published API capacity moved from a 131,072-token prompt cap for Grok 3 to a 500,000-token context window for Grok 4.7. The documentation uses different scope labels.",
-      "In the direct comparison with 4.6 in the card, DeepSWE v1.1 rose from 65.2% to 71.0% at high effort with the same mini-SWE harness."
+      "DeepSWE v1.1 rose from 65.2% to 71.0% at High effort with the same mini-SWE-agent harness.",
+      "Grok 4.7 uses a larger base model and a longer reinforcement-learning run. The API context stayed at 500,000 tokens.",
+      "The launch reports the same standard API prices of $2 input and $6 output per million tokens."
     ],
     "safety": {
       "framework": "xAI Frontier Artificial Intelligence Framework, June 2026",
@@ -4649,7 +4645,7 @@
     "familyId": "claude-sonnet",
     "familyName": "Claude Sonnet",
     "generation": "Claude 5.5",
-    "predecessorId": "claude-sonnet-4-6",
+    "predecessorId": "claude-sonnet-5",
     "releaseDate": "2026-09-28",
     "cardDate": "2026-09-28",
     "status": "current",
@@ -4729,11 +4725,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Humanity's Last Exam (no tools) rose from 33.2% to 56.9%, and with tools it rose from 49.0% to 64.5%. Both cards use adaptive thinking at max effort.",
-      "Price fell from $3 and $15 to $2 and $10 per million tokens.",
-      "Knowledge cutoff moved from May 2025 (training data) to June 2026 (reliable knowledge). The 1M context moved from beta to the standard docs table.",
-      "RSP framing changed from an ASL-3 determination to CB-1 and Autonomy-1 thresholds (treated as met) with the matching mitigations.",
-      "In the vendor comparison with Sonnet 5 (card Table 8.1.A), SWE-Bench Pro rose from 63.2% to 81.3%, and OSWorld 2.1 rose from 57.0% to 80.1%."
+      "At max effort, SWE-bench Pro rose from 63.2% to 81.3%.",
+      "At max effort without tools, Humanity’s Last Exam rose from 43.1% to 56.9%.",
+      "At max effort, OSWorld 2.1 offline partial credit rose from 57.0% to 80.1%."
     ],
     "safety": {
       "framework": "Anthropic Responsible Scaling Policy",
@@ -4824,7 +4818,7 @@
     "familyId": "gemini",
     "familyName": "Gemini",
     "generation": "4",
-    "predecessorId": "gemini-3-8-flash",
+    "predecessorId": "gemini-3-1-pro",
     "releaseDate": "2026-09-30",
     "cardDate": "2026-10-13",
     "status": "deprecated",
@@ -4903,9 +4897,8 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Flash has separate input and output limits. Argon introduces a unified context and optional long decode.",
-      "DeepSWE v1.1 rose from 73.7% to 77.9% in Google results. Both use a mini-SWE harness at high thinking.",
-      "Terminal-Bench 4.0 rose from 19.1% to 57.4% in the cards. The Flash value comes from the leaderboard and Google computed the Argon value."
+      "Gemini 3.1 Pro documents separate input and output limits. Argon introduces a combined input-output budget and optional long decode.",
+      "Google reports improvements on its multilingual and multimodal content safety evaluations and fewer unjustified refusals."
     ],
     "safety": {
       "framework": "Google DeepMind Frontier Safety Framework, April 2026",
@@ -5586,7 +5579,7 @@
     "familyId": "kimi-k",
     "familyName": "Kimi K",
     "generation": "3.1",
-    "predecessorId": "kimi-k2-5",
+    "predecessorId": "kimi-k3",
     "releaseDate": "2026-10-24",
     "cardDate": "2026-11-02",
     "status": "current",
@@ -5663,10 +5656,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with Kimi K2.5, context expands from 262,144 to 1,048,576 tokens.",
-      "Published model parameters increase from 1T total and 32B active to 2.8T total and 104B active.",
-      "The newer API adds three reasoning effort levels.",
-      "Kimi K3 is the direct post-training base."
+      "Kimi K3.1 Pro uses Kimi K3 as its base and adds joint reinforcement learning across hundreds of domains.",
+      "In the architecture diagram, gated sparse attention layers replace K3’s full-attention layers. The context stays at 1,048,576 tokens.",
+      "Moonshot’s cards report 2.8 trillion total parameters and 104 billion active for both models."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -6353,7 +6345,7 @@
     "familyId": "qwen",
     "familyName": "Qwen",
     "generation": "4",
-    "predecessorId": "qwen3-235b-a22b",
+    "predecessorId": "qwen3-8-2-4t-a95b",
     "releaseDate": "2026-11-16",
     "cardDate": "2026-11-16",
     "status": "current",
@@ -6430,10 +6422,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with Qwen3-235B-A22B, Qwen4-Max adds native image and video input.",
-      "The public context limit increases from 131,072 tokens with YaRN scaling to 1,000,000 hosted tokens.",
-      "The Qwen3 checkpoint has Apache 2.0 weights. Qwen4-Max is available through hosted services.",
-      "The launch benchmark baseline is Qwen3.8-Max."
+      "Qwen4-Max adds native image and video to the text input of the Qwen3.8 downloadable checkpoint. The managed Qwen3.8-Max service already supported visual input.",
+      "Qwen4-Max offers a one-million-token context by default. Qwen3.8 weights support 262,144 tokens natively and 1,010,000 with context extension.",
+      "The Qwen3.8 flagship checkpoint has downloadable weights. Qwen4-Max is available through hosted services."
     ],
     "safety": {
       "framework": "Alibaba's six-principle model governance program",
@@ -7208,7 +7199,7 @@
     "familyId": "minimax",
     "familyName": "MiniMax",
     "generation": "M4",
-    "predecessorId": null,
+    "predecessorId": "minimax-m3",
     "releaseDate": "2026-12-03",
     "cardDate": "2026-12-03",
     "status": "current",
@@ -7285,7 +7276,11 @@
         "kind": "new"
       }
     ],
-    "deltaFromPredecessor": [],
+    "deltaFromPredecessor": [
+      "Published total parameters rose from about 428 billion to 2.74 trillion. Active parameters rose from about 23 billion to 66 billion.",
+      "Both models document one-million-token context and native image and video input.",
+      "MiniMax’s API guide exposes five named M4 reasoning efforts. The M3 card documents enabled, adaptive, and disabled thinking modes."
+    ],
     "safety": {
       "framework": "Undisclosed",
       "level": "Undisclosed",
@@ -7768,7 +7763,7 @@
     "familyId": "claude-fable",
     "familyName": "Claude Fable",
     "generation": "Claude 5.1",
-    "predecessorId": null,
+    "predecessorId": "claude-fable-5",
     "releaseDate": "2026-09-01",
     "cardDate": "2026-09-01",
     "status": "legacy",
@@ -7836,9 +7831,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with off-catalog Claude Fable 5 in the launch table, OSWorld 2.0 partial credit rose from 72.9% to 77.9%.",
-      "Humanity’s Last Exam without tools rose from 57.8% to 60.9% in the launch comparison.",
-      "Anthropic estimates 25% lower typical token-billed costs, driven by lower cache-read pricing."
+      "Terminal-Bench 4.0 rose from 42.0% to 55.8% in Anthropic’s Fable comparison with production safeguards.",
+      "OSWorld 2.0 offline partial credit rose from 72.9% to 77.9% in Anthropic’s matched rerun on the August task set.",
+      "Standard API input and output prices stayed at $10 and $50 per million tokens. Cache reads cost 75% less."
     ],
     "safety": {
       "framework": "Anthropic Responsible Scaling Policy and Frontier Compliance Framework",
@@ -7969,7 +7964,7 @@
     "familyId": "openai-sol",
     "familyName": "OpenAI Sol",
     "generation": "GPT-6.1",
-    "predecessorId": null,
+    "predecessorId": "gpt-6-sol",
     "releaseDate": "2026-09-29",
     "cardDate": "2026-09-29",
     "status": "legacy",
@@ -8036,9 +8031,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with off-catalog GPT-6 Sol, AutomationBench 1.0.6 improved by 4.8 percentage points at medium effort.",
-      "At low effort, the factual-error rate fell from 11.4% to 7.7% on the difficult internal evaluation.",
-      "The standard cached-input price fell from $0.20 to $0.10 per million tokens."
+      "AutomationBench 1.0.6 improved by 4.8 percentage points at medium effort.",
+      "At low effort, the factual-error rate fell from 11.4% to 7.7% in OpenAI’s difficult-conversation evaluation.",
+      "Standard cached input fell from $0.20 to $0.10 per million tokens."
     ],
     "safety": {
       "framework": "OpenAI Preparedness Framework",
@@ -8620,6 +8615,2470 @@
         }
       ],
       "verifiedAt": "2026-12-10"
+    }
+  },
+  {
+    "id": "gpt-6-sol",
+    "name": "GPT-6 Sol",
+    "shortName": "GPT-6 Sol",
+    "vendorId": "openai",
+    "familyId": "openai-sol",
+    "familyName": "OpenAI Sol",
+    "generation": "GPT-6",
+    "predecessorId": "gpt-5-6-sol",
+    "releaseDate": "2026-09-22",
+    "cardDate": "2026-09-22",
+    "status": "legacy",
+    "featured": false,
+    "summary": "OpenAI’s GPT-6 model for complex coding, professional work, and tool-using agents.",
+    "releaseHighlight": "OpenAI introduced Sol and Luna below Astra in its GPT-6 lineup. Sol lowered standard API prices for its tier.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens",
+      "knowledgeCutoff": "April 20, 2026",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The API supports none, low, medium, high, xhigh, and max. Medium is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "OpenAI uses the same types of data and training as GPT-6 Astra.",
+        "OpenAI describes dataset filtering and reinforcement learning for reasoning."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Lower standard API price",
+        "detail": "Input and output each cost half as much as for GPT-5.6 Sol at the GPT-6 launch.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "Cache continuity",
+        "detail": "In supported API workflows, changing reasoning effort or tool availability preserves earlier cached context.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "Merge-oriented code changes",
+        "detail": "OpenAI reports an improvement over GPT-5.6 Sol on FrontierCode 1.1 Main.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Standard API input and output prices fell from $4 and $20 to $2 and $10 per million tokens at launch.",
+      "OpenAI reports about half as many factual errors on its set of conversations selected for earlier factual mistakes.",
+      "The API context and maximum output stayed at 1,050,000 and 128,000 tokens. The knowledge cutoff advanced from February 16 to April 20, 2026."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Cybersecurity and Biological and Chemical. Below High in AI Self-Improvement.",
+      "findings": [
+        "OpenAI applied the safeguards described in the GPT-5.6 system card.",
+        "OpenAI reports fewer misleading claims about coding work in its alignment evaluations."
+      ],
+      "limitations": [
+        "The alignment tests use deliberately difficult cases. They do not measure error rates in typical usage."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "AutomationBench 1.0.6",
+        "value": 33.2,
+        "unit": "%",
+        "mode": "xhigh effort",
+        "note": "Business workflows with application tools."
+      },
+      {
+        "name": "Agents’ Last Exam v1",
+        "value": 56.4,
+        "unit": "%",
+        "mode": "Max effort"
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 68.8,
+        "unit": "%",
+        "mode": "Max effort"
+      },
+      {
+        "name": "OSWorld 2.0",
+        "value": 60.5,
+        "unit": "%",
+        "mode": "xhigh effort",
+        "note": "Offline partial reward, 2026-08-08 release."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf",
+      "primaryLabel": "GPT-6 Astra System Card, Appendix A on GPT-6 Sol and Luna",
+      "secondaryUrls": [
+        {
+          "label": "GPT-6 Sol and Luna launch",
+          "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+        },
+        {
+          "label": "Dated GPT-6 Sol and Luna appendix",
+          "url": "https://deploymentsafety.openai.com/gpt-6-astra/sec%3Aappendix-sol-luna"
+        },
+        {
+          "label": "GPT-6 Sol API specifications",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-sol"
+        },
+        {
+          "label": "GPT-5.6 Sol API specifications",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+        },
+        {
+          "label": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations"
+        },
+        {
+          "label": "ChatGPT model availability",
+          "url": "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "gpt-5-6-sol",
+    "name": "GPT-5.6 Sol",
+    "shortName": "GPT-5.6 Sol",
+    "vendorId": "openai",
+    "familyId": "openai-sol",
+    "familyName": "OpenAI Sol",
+    "generation": "GPT-5.6",
+    "predecessorId": "gpt-5-5",
+    "releaseDate": "2026-06-26",
+    "cardDate": "2026-07-09",
+    "status": "legacy",
+    "featured": false,
+    "summary": "The flagship GPT-5.6 model for software engineering, research, and long-running professional tasks.",
+    "releaseHighlight": "OpenAI opened a limited API and Codex preview on June 26. General availability followed on July 9.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens",
+      "knowledgeCutoff": "February 16, 2026",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "API effort ranges from none to max. Medium is the default. Ultra is a separate multi-agent mode.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "OpenAI describes data filtering and reinforcement learning for reasoning.",
+        "OpenAI used safety post-training and added data to improve safe handling of difficult requests."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Max reasoning effort",
+        "detail": "Max gives the model more time to check alternatives and revise its answer.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Programmatic tool calling",
+        "detail": "The Responses API lets the model coordinate tool calls and process results in memory.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Multi-agent engineering tasks",
+        "detail": "Ultra coordinates multiple agents in parallel for difficult tasks.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The API added max effort above xhigh. The context and maximum output stayed at 1,050,000 and 128,000 tokens.",
+      "The knowledge cutoff advanced from December 1, 2025, to February 16, 2026.",
+      "OpenAI’s July launch table reports 72.7% on DeepSWE v1.1 for GPT-5.6 Sol and 67.0% for GPT-5.5. This run used the standard single-agent configurations."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Cybersecurity and Biological and Chemical. Below High in AI Self-Improvement.",
+      "findings": [
+        "The deployment combines model training, automated output checks, and account-level safeguards.",
+        "OpenAI documents a separate August update for ChatGPT."
+      ],
+      "limitations": [
+        "OpenAI reports that safeguards can block some legitimate requests. The July and August variants can behave differently."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Artificial Analysis Coding Agent Index v1.1",
+        "value": 80,
+        "unit": "score",
+        "mode": "Max effort, single agent"
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 72.7,
+        "unit": "%",
+        "mode": "Max effort, July single-agent release",
+        "note": "OpenAI’s launch comparison table."
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 88.8,
+        "unit": "%",
+        "mode": "July release, single-agent mode"
+      },
+      {
+        "name": "Terminal-Bench 2.1 (Ultra)",
+        "value": 91.9,
+        "unit": "%",
+        "mode": "July release, Ultra multi-agent mode"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-11-23",
+        "kind": "announced-deprecation",
+        "surface": "consumer-app",
+        "note": "OpenAI targeted December 23 for retirement in ChatGPT Chat and Work and in Codex. The notice preserves Daybreak Blue access.",
+        "sourceLabel": "OpenAI Model Release Notes",
+        "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "Target date for retirement in ChatGPT Chat and Work and in Codex. OpenAI says access will continue through Daybreak Blue.",
+        "sourceLabel": "OpenAI Model Release Notes",
+        "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf",
+      "primaryLabel": "GPT-5.6 System Card",
+      "secondaryUrls": [
+        {
+          "label": "GPT-5.6 Preview System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-5-6-preview/gpt-5-6-preview.pdf"
+        },
+        {
+          "label": "Limited preview announcement",
+          "url": "https://openai.com/index/previewing-gpt-5-6-sol/"
+        },
+        {
+          "label": "GPT-5.6 general release and benchmark table",
+          "url": "https://openai.com/index/gpt-5-6/"
+        },
+        {
+          "label": "GPT-5.6 Sol API specifications",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+        },
+        {
+          "label": "GPT-5.5 API specifications",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.5"
+        },
+        {
+          "label": "August ChatGPT system card update",
+          "url": "https://cdn.openai.com/pdf/GPT_5_6_August_Updates.pdf"
+        },
+        {
+          "label": "OpenAI Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        },
+        {
+          "label": "OpenAI API changelog",
+          "url": "https://developers.openai.com/api/docs/changelog"
+        },
+        {
+          "label": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "claude-sonnet-5",
+    "name": "Claude Sonnet 5",
+    "shortName": "Sonnet 5",
+    "vendorId": "anthropic",
+    "familyId": "claude-sonnet",
+    "familyName": "Claude Sonnet",
+    "generation": "Claude 5",
+    "predecessorId": "claude-sonnet-4-6",
+    "releaseDate": "2026-06-30",
+    "cardDate": "2026-06-30",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Anthropic’s Sonnet upgrade for coding, knowledge work, and agents that use desktop applications and search tools.",
+    "releaseHighlight": "The release improved agent performance and reduced standard API prices to $2 input and $10 output per million tokens.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Anthropic Commercial Terms and Usage Policy",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1,000,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens. The Message Batches API supports 300,000 tokens in beta.",
+      "knowledgeCutoff": "January 2026",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Adaptive thinking is on by default. The Claude API uses high effort by default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Anthropic documents a revised tokenizer and tool-use evaluations. The full training data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Lower API price",
+        "detail": "Standard prices fell from $3 input and $15 output to $2 input and $10 output per million tokens.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Search with tools",
+        "detail": "Anthropic reports 84.7% on BrowseComp with one agent and 86.6% with multiple agents at max effort.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "Longer engineering work",
+        "detail": "The system card reports improvements on SWE-bench Pro and Terminal-Bench 2.1.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Anthropic’s comparison reports 63.2% on SWE-bench Pro, up from 58.1%. Sonnet 5 used adaptive thinking at max effort.",
+      "Terminal-Bench 2.1 rose from 67.0% to 80.4% in Anthropic’s table. Sonnet 5 used adaptive thinking at max effort.",
+      "Standard input and output prices fell from $3 and $15 to $2 and $10 per million tokens."
+    ],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy",
+      "level": "Below Anthropic’s automated AI research and development capability threshold.",
+      "findings": [
+        "Anthropic reports improvements on most alignment measures relative to Sonnet 4.6.",
+        "Risk assessment and deployment safeguards include separate tests for general model behavior and deployed behavior."
+      ],
+      "limitations": [
+        "Some safety tests omit deployment safeguards. Results from these tests describe the tested configuration."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Pro",
+        "value": 63.2,
+        "unit": "%",
+        "mode": "Adaptive thinking, max effort",
+        "note": "Five trials with default sampling."
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 80.4,
+        "unit": "%",
+        "mode": "Adaptive thinking, max effort"
+      },
+      {
+        "name": "BrowseComp",
+        "value": 84.7,
+        "unit": "%",
+        "mode": "Adaptive thinking, max effort, single agent",
+        "note": "Context compaction starts at 200,000 tokens."
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 81.2,
+        "unit": "%",
+        "mode": "Adaptive thinking, max effort",
+        "note": "Anthropic used its corrected zoom tool and a 128,000-token per-turn limit."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://anthropic.com/claude-sonnet-5-system-card",
+      "primaryLabel": "Claude Sonnet 5 System Card",
+      "secondaryUrls": [
+        {
+          "label": "Claude Sonnet 5 launch",
+          "url": "https://www.anthropic.com/news/claude-sonnet-5"
+        },
+        {
+          "label": "Claude Sonnet 5 API specifications",
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5/overview"
+        },
+        {
+          "label": "Claude Sonnet 4.6 API specifications",
+          "url": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview"
+        },
+        {
+          "label": "Claude API deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "claude-fable-5",
+    "name": "Claude Fable 5",
+    "shortName": "Fable 5",
+    "vendorId": "anthropic",
+    "familyId": "claude-fable",
+    "familyName": "Claude Fable",
+    "generation": "Claude 5",
+    "predecessorId": null,
+    "releaseDate": "2026-06-09",
+    "cardDate": "2026-06-09",
+    "status": "legacy",
+    "featured": false,
+    "summary": "The first public Fable model for long-running software engineering, knowledge work, and computer use.",
+    "releaseHighlight": "Anthropic released Fable 5 with general-use safeguards and provided Mythos 5 through a separate access program.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Anthropic Commercial Terms and Usage Policy",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1,000,000 tokens",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens",
+      "knowledgeCutoff": "January 2026",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Adaptive thinking is always on. The Claude API uses high effort by default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Anthropic documents distinct deployment safeguards for Fable 5 and Mythos 5, which share one underlying model. The full training recipe is Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Long-running computer tasks",
+        "detail": "Anthropic evaluated Fable 5 on desktop workflows and long, multi-step professional tasks.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Software engineering",
+        "detail": "The system card reports SWE-bench Pro and SWE-bench Verified results for the Fable configuration.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "General-use deployment safeguards",
+        "detail": "Anthropic applied safety training and real-time checks for the public deployment.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy",
+      "level": "General-use Fable deployment with dedicated safeguards.",
+      "findings": [
+        "Fable 5 and Mythos 5 use the same underlying model with different deployment safeguards.",
+        "Anthropic updated the safeguards before restoring access on July 1."
+      ],
+      "limitations": [
+        "Anthropic reports that the updated safety checks can also flag benign requests."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Pro",
+        "value": 80,
+        "unit": "%",
+        "mode": "Production safeguards with fallback to Opus 4.8",
+        "note": "Table 8.1.A, Fable column. The general max-effort statement names Mythos 5."
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 95,
+        "unit": "%",
+        "mode": "Production safeguards with fallback to Opus 4.8",
+        "note": "Table 8.1.A, Fable column."
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 84.3,
+        "unit": "%",
+        "mode": "Production safeguards with fallback to Opus 4.8",
+        "note": "Table 8.1.A, Fable column."
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 85,
+        "unit": "%",
+        "mode": "Production Fable configuration",
+        "note": "Table 8.1.A, Fable column."
+      },
+      {
+        "name": "CursorBench",
+        "value": 72.9,
+        "unit": "%",
+        "mode": "Adaptive thinking, max effort",
+        "note": "Cursor production harness, section 8.7."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-06-12",
+        "kind": "removed",
+        "surface": "api",
+        "note": "Anthropic suspended access for all users following a U.S. export-control directive.",
+        "sourceLabel": "Anthropic access suspension notice",
+        "sourceUrl": "https://www.anthropic.com/news/fable-mythos-access",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-06-12",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "Anthropic suspended access to Fable 5 in its user products following the export-control directive.",
+        "sourceLabel": "Anthropic access suspension notice",
+        "sourceUrl": "https://www.anthropic.com/news/fable-mythos-access",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-06-12",
+        "kind": "removed",
+        "surface": "cloud",
+        "note": "Amazon Bedrock suspended access to Fable 5 at Anthropic’s request.",
+        "sourceLabel": "Amazon Bedrock Fable 5 access update",
+        "sourceUrl": "https://aws.amazon.com/blogs/aws/anthropic-claude-fable-5-on-aws-mythos-class-capabilities-with-built-in-safeguards-now-available/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-07-01",
+        "kind": "restored",
+        "surface": "api",
+        "note": "Anthropic restored global Claude Platform access after the U.S. lifted export controls on June 30.",
+        "sourceLabel": "Anthropic Fable 5 restoration notice",
+        "sourceUrl": "https://www.anthropic.com/news/redeploying-fable-5",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-07-01",
+        "kind": "restored",
+        "surface": "consumer-app",
+        "note": "Anthropic restored access on Claude.ai, Claude Code, and Claude Cowork. Plan limits applied.",
+        "sourceLabel": "Anthropic Fable 5 restoration notice",
+        "sourceUrl": "https://www.anthropic.com/news/redeploying-fable-5",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-07-01",
+        "kind": "restored",
+        "surface": "cloud",
+        "note": "Amazon Bedrock restored Fable 5 access following the export-control change.",
+        "sourceLabel": "Amazon Bedrock Fable 5 access update",
+        "sourceUrl": "https://aws.amazon.com/blogs/aws/anthropic-claude-fable-5-on-aws-mythos-class-capabilities-with-built-in-safeguards-now-available/",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "primaryLabel": "Claude Fable 5 and Claude Mythos 5 System Card",
+      "secondaryUrls": [
+        {
+          "label": "Fable 5 and Mythos 5 launch",
+          "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+        },
+        {
+          "label": "Fable 5 API specifications",
+          "url": "https://platform.claude.com/docs/en/models/fable-5/overview"
+        },
+        {
+          "label": "Anthropic access suspension notice",
+          "url": "https://www.anthropic.com/news/fable-mythos-access"
+        },
+        {
+          "label": "Anthropic Fable 5 restoration notice",
+          "url": "https://www.anthropic.com/news/redeploying-fable-5"
+        },
+        {
+          "label": "Amazon Bedrock Fable 5 access updates",
+          "url": "https://aws.amazon.com/blogs/aws/anthropic-claude-fable-5-on-aws-mythos-class-capabilities-with-built-in-safeguards-now-available/"
+        },
+        {
+          "label": "Claude API deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "claude-sonnet-4-5",
+    "name": "Claude Sonnet 4.5",
+    "shortName": "Sonnet 4.5",
+    "vendorId": "anthropic",
+    "familyId": "claude-sonnet",
+    "familyName": "Claude Sonnet",
+    "generation": "Claude 4.5",
+    "predecessorId": "claude-3-7-sonnet",
+    "releaseDate": "2025-09-29",
+    "cardDate": "2025-09-29",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "An Anthropic Sonnet model with stronger software engineering and computer use than earlier Sonnet releases.",
+    "releaseHighlight": "Anthropic released Sonnet 4.5 with extended thinking and AI Safety Level 3 safeguards.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Anthropic Commercial Terms and Usage Policy",
+      "contextWindowTokens": 200000,
+      "contextLabel": "200,000 tokens",
+      "maxOutputTokens": 64000,
+      "outputLabel": "64,000 tokens",
+      "knowledgeCutoff": "January 2025 (reliable knowledge)",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "Extended thinking can be enabled with a token budget or disabled for a direct answer.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The card describes a mix of public and licensed non-public data, human feedback, and synthetic data.",
+        "The card dates public internet training material to July 2025. The reliable knowledge cutoff is January 2025."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Sustained software engineering",
+        "detail": "Anthropic reports long multi-step code tasks and improvement on SWE-bench Verified.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Desktop tool use",
+        "detail": "Anthropic reports 61.4% on OSWorld at launch.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "AI Safety Level 3",
+        "detail": "Anthropic deployed the model under its AI Safety Level 3 Standard.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Sonnet 4.5 retained optional extended thinking with a manual token budget.",
+      "Anthropic reports 61.4% on OSWorld at the Sonnet 4.5 launch. Its launch comparison uses the intervening Claude Sonnet 4 as the baseline at 42.2%."
+    ],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy",
+      "level": "AI Safety Level 3 Standard.",
+      "findings": [
+        "Anthropic evaluated harms, tool use, reward hacking, and model welfare before release."
+      ],
+      "limitations": [
+        "Anthropic notes variation across safety evaluations and reports several findings from pre-release tests."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified",
+        "value": 77.2,
+        "unit": "%",
+        "mode": "200,000-token thinking budget, no additional test-time compute",
+        "note": "Ten trials on the full 500-problem set."
+      },
+      {
+        "name": "OSWorld",
+        "value": 61.4,
+        "unit": "%",
+        "mode": "Launch computer-use evaluation",
+        "note": "Anthropic’s public launch comparison. Separate effort setting is Undisclosed."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-03-30",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "Anthropic announced the end of the optional 1 million token context beta. The base API model remained available.",
+        "sourceLabel": "Claude Platform release notes",
+        "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-04-30",
+        "kind": "removed",
+        "surface": "api",
+        "note": "Anthropic removed the 1 million token context beta. The base API model again enforced the 200,000-token limit.",
+        "sourceLabel": "Claude Platform release notes",
+        "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-09-30",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "Anthropic notified developers of retirement for the API snapshot and undated model ID.",
+        "sourceLabel": "Claude API deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-11",
+        "replacementId": "claude-sonnet-5-5"
+      },
+      {
+        "date": "2026-10-08",
+        "kind": "deprecated",
+        "surface": "cloud",
+        "note": "Claude Sonnet 4.5 entered the Legacy stage in the listed standard Amazon Bedrock regions.",
+        "sourceLabel": "Amazon Bedrock model lifecycle",
+        "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-10-27",
+        "kind": "deprecated",
+        "surface": "cloud",
+        "note": "Claude Sonnet 4.5 entered the Legacy stage in the two AWS GovCloud (US) regions.",
+        "sourceLabel": "Amazon Bedrock model lifecycle",
+        "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-11-30",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-sonnet-4-5-20250929 and the undated claude-sonnet-4-5 ID.",
+        "sourceLabel": "Claude API deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-11",
+        "replacementId": "claude-sonnet-5-5"
+      },
+      {
+        "date": "2027-04-08",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Amazon Bedrock scheduled end of life in its standard regions where Sonnet 4.5 is available.",
+        "sourceLabel": "Amazon Bedrock Sonnet 4.5 model page",
+        "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2027-04-27",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Amazon Bedrock scheduled end of life in the two AWS GovCloud (US) regions.",
+        "sourceLabel": "Amazon Bedrock Sonnet 4.5 model page",
+        "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf",
+      "primaryLabel": "Claude Sonnet 4.5 System Card",
+      "secondaryUrls": [
+        {
+          "label": "Claude Sonnet 4.5 launch",
+          "url": "https://www.anthropic.com/news/claude-sonnet-4-5"
+        },
+        {
+          "label": "Claude API model table",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        },
+        {
+          "label": "Claude Sonnet 4.5 published system prompt",
+          "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-5"
+        },
+        {
+          "label": "Claude 3.7 Sonnet launch",
+          "url": "https://www.anthropic.com/news/claude-3-7-sonnet"
+        },
+        {
+          "label": "Claude Platform release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "label": "Claude API deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "label": "Claude on Amazon Bedrock model status",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock"
+        },
+        {
+          "label": "Amazon Bedrock lifecycle schedule",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "label": "Amazon Bedrock Sonnet 4.5 service card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "gemini-3-1-pro",
+    "name": "Gemini 3.1 Pro",
+    "shortName": "Gemini 3.1 Pro",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "3.1",
+    "predecessorId": "gemini-3-pro",
+    "releaseDate": "2026-02-19",
+    "cardDate": "2026-02-19",
+    "status": "legacy",
+    "featured": false,
+    "summary": "A Gemini Pro update for multimodal reasoning, software engineering, and more reliable tool use.",
+    "releaseHighlight": "Google released the Pro update in preview across the Gemini API, Vertex AI, and consumer products.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Based on Gemini 3 Pro, which uses a sparse mixture of experts.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Gemini API Additional Terms of Service and Google Cloud terms",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 input tokens",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The model supports configurable thinking levels. Google labels the evaluation setting as High.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google identifies Gemini 3 Pro as the base and refers to its training data and data processing description."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Abstract reasoning",
+        "detail": "Google reports 77.1% on ARC-AGI-2 with High thinking.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "Custom tools endpoint",
+        "detail": "Google introduced a separate preview endpoint that prioritizes custom tools.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Engineering benchmarks",
+        "detail": "At High thinking, Google reports gains over Gemini 3 Pro on SWE-bench Verified and SWE-bench Pro.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "At High thinking, ARC-AGI-2 rose from 31.1% to 77.1%. SWE-bench Verified rose from 76.2% to 80.6%.",
+      "At High thinking, BrowseComp with search, Python, and browsing rose from 59.2% to 85.9%.",
+      "At High thinking without tools, MMMU-Pro fell from 81.0% to 80.5%. The API input and output limits stayed the same."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Below the critical capability thresholds reported in the model card.",
+      "findings": [
+        "Google evaluated the model with Deep Think and also tested the standard mode for selected risks."
+      ],
+      "limitations": [
+        "The model card refers readers to Gemini 3 Pro for shared known limitations, including factual errors and occasional timeouts."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "ARC-AGI-2",
+        "value": 77.1,
+        "unit": "%",
+        "mode": "High thinking",
+        "note": "ARC Prize Verified."
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 94.3,
+        "unit": "%",
+        "mode": "High thinking, no tools"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 80.6,
+        "unit": "%",
+        "mode": "High thinking, single attempt",
+        "note": "Google averaged ten runs."
+      },
+      {
+        "name": "BrowseComp",
+        "value": 85.9,
+        "unit": "%",
+        "mode": "High thinking, search, Python, and browsing"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf",
+      "primaryLabel": "Gemini 3.1 Pro Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Gemini 3.1 Pro card with comparative benchmark table",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+        },
+        {
+          "label": "Gemini 3.1 Pro evaluation methodology",
+          "url": "https://deepmind.google/models/evals-methodology/gemini-3-1-pro/"
+        },
+        {
+          "label": "Gemini 3.1 Pro launch",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/"
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview API specifications",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview"
+        },
+        {
+          "label": "Gemini 3 Pro base model card",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-pro/"
+        },
+        {
+          "label": "Gemini 3 Pro Preview API specifications",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-preview"
+        },
+        {
+          "label": "Gemini API deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "gemini-3-pro",
+    "name": "Gemini 3 Pro",
+    "shortName": "Gemini 3 Pro",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "3",
+    "predecessorId": "gemini-2-5-pro",
+    "releaseDate": "2025-11-18",
+    "cardDate": "2025-11-18",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "The first Gemini 3 reasoning model, with multimodal inputs and a one-million-token input limit.",
+    "releaseHighlight": "Google released Gemini 3 Pro Preview in the Gemini API, along with controls for thinking and media resolution.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Sparse mixture of experts.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Gemini API Additional Terms of Service and Google Cloud terms",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 input tokens",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens",
+      "knowledgeCutoff": "January 2025",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The Gemini API introduces named thinking levels. Deep Think is a separate configuration.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google describes multimodal pretraining data and post-training with instruction tuning and reinforcement learning.",
+        "The card documents data filtering and training with Google Tensor Processing Units."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "preview",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Named thinking levels",
+        "detail": "The Gemini 3 API documents thinking levels to select a reasoning configuration.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Media resolution control",
+        "detail": "Google added media resolution controls for image, video, and document workloads.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Engineering performance",
+        "detail": "Google reports stronger coding and agent scores than for Gemini 2.5 Pro.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Gemini 3 Pro Preview introduced named thinking levels, media resolution controls, and new thought signature behavior.",
+      "Google reports higher scores than Gemini 2.5 Pro across its launch evaluation suite."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Below the critical capability levels reported at evaluation.",
+      "findings": [
+        "Google used automated tests, human review, and red teaming before release.",
+        "Google reports similar safety assessment results with Deep Think."
+      ],
+      "limitations": [
+        "The card identifies factual errors, occasional delays, and timeouts as limitations."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Humanity’s Last Exam",
+        "value": 37.5,
+        "unit": "%",
+        "mode": "High thinking, no tools",
+        "note": "Full set with text and multimodal questions."
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 91.9,
+        "unit": "%",
+        "mode": "High thinking, no tools"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 76.2,
+        "unit": "%",
+        "mode": "High thinking, single attempt"
+      },
+      {
+        "name": "ARC-AGI-2",
+        "value": 31.1,
+        "unit": "%",
+        "mode": "High thinking",
+        "note": "ARC Prize Verified, comparative table."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-02-26",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "Google announced the March 9 shutdown of Gemini 3 Pro Preview in the Gemini API.",
+        "sourceLabel": "Gemini API changelog",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-11",
+        "replacementId": "gemini-3-1-pro"
+      },
+      {
+        "date": "2026-03-09",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Google shut down the Gemini 3 Pro Preview model in the Gemini API.",
+        "sourceLabel": "Gemini API deprecations",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "verifiedAt": "2026-12-11",
+        "replacementId": "gemini-3-1-pro"
+      },
+      {
+        "date": "2026-03-09",
+        "kind": "routed",
+        "surface": "api",
+        "note": "The existing gemini-3-pro-preview identifier began serving Gemini 3.1 Pro Preview.",
+        "sourceLabel": "Gemini API changelog",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-11",
+        "replacementId": "gemini-3-1-pro"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://deepmind.google/models/model-cards/gemini-3-pro/",
+      "primaryLabel": "Gemini 3 Pro Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Gemini 3 launch",
+          "url": "https://blog.google/products/gemini/gemini-3/"
+        },
+        {
+          "label": "Gemini 3 Pro evaluation methodology",
+          "url": "https://deepmind.google/models/evals-methodology/gemini-3-pro/"
+        },
+        {
+          "label": "Google DeepMind comparison at High thinking",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+        },
+        {
+          "label": "Gemini 2.5 Pro Model Card",
+          "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf"
+        },
+        {
+          "label": "Gemini 3 Pro Preview API specifications",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-preview"
+        },
+        {
+          "label": "Gemini API deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        },
+        {
+          "label": "Gemini API changelog",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "muse-wonder",
+    "name": "Muse Wonder",
+    "shortName": "Muse Wonder",
+    "vendorId": "meta",
+    "familyId": "meta-muse",
+    "familyName": "Muse",
+    "generation": "1.0",
+    "predecessorId": null,
+    "releaseDate": "2026-10-12",
+    "cardDate": "2026-10-12",
+    "status": "current",
+    "featured": false,
+    "summary": "Meta’s frontier Muse model for long-running coding, professional tools, and multimodal tasks.",
+    "releaseHighlight": "Meta released Muse Wonder in its Model API and Muse Code. The shared card also documents a separate Muse Wonder Full tier.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Meta Model API terms",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The API supports minimal through max effort. Max is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Meta reports multilingual training, pretraining at its Prometheus data center, and reinforcement learning."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Long-running agent work",
+        "detail": "Muse Wonder supports parallel tool calls and can track task progress over multiple steps.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Audio and video input",
+        "detail": "The Model API accepts text, images, audio, video, and PDF documents.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Desktop control",
+        "detail": "Meta documents native computer use and structured tool calls.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Meta Superintelligence Scaling Framework",
+      "level": "Meta reports moderate or lower residual risk across evaluated domains.",
+      "findings": [
+        "Meta applies safety post-training and system-level safeguards."
+      ],
+      "limitations": [
+        "Several detailed safety evaluation tables name Muse Wonder Full. Their values do not establish Muse Wonder’s individual scores.",
+        "Meta reports limits in factual reliability and coverage of languages."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Personal Superintelligence Index",
+        "value": 54.3,
+        "unit": "score",
+        "mode": "Max effort",
+        "note": "Meta composite index for personal and professional work."
+      },
+      {
+        "name": "AutomationBench-AA",
+        "value": 39.1,
+        "unit": "%",
+        "mode": "Max effort",
+        "note": "Strict pass at one attempt."
+      },
+      {
+        "name": "OSWorld 2.1",
+        "value": 72.6,
+        "unit": "%",
+        "mode": "Max effort",
+        "note": "Mean partial reward. The binary completion rate was 34.3%."
+      },
+      {
+        "name": "DeepSWE 1.1",
+        "value": 78.8,
+        "unit": "%",
+        "mode": "Max effort",
+        "note": "Muse Wonder column on the vendor model page."
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://research.meta.ai/static/muse-wonder-model-card",
+      "primaryLabel": "Muse Wonder and Muse Wonder Full Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Muse Wonder launch",
+          "url": "https://research.meta.ai/blog/introducing-muse-wonder"
+        },
+        {
+          "label": "Muse Wonder benchmark table",
+          "url": "https://dev.meta.ai/models/muse-wonder"
+        },
+        {
+          "label": "Muse Wonder API specifications",
+          "url": "https://dev.meta.ai/docs/muse-wonder"
+        },
+        {
+          "label": "Muse Spark 1.3 announcement",
+          "url": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+        },
+        {
+          "label": "Muse Spark Open model announcement",
+          "url": "https://research.meta.ai/blog/muse-spark-open"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    },
+    "kvasirKey": "muse-wonder"
+  },
+  {
+    "id": "grok-4-6",
+    "name": "Grok 4.6",
+    "shortName": "Grok 4.6",
+    "vendorId": "xai",
+    "familyId": "grok",
+    "familyName": "Grok",
+    "generation": "4.6",
+    "predecessorId": "grok-4",
+    "releaseDate": "2026-08-12",
+    "cardDate": "2026-08-12",
+    "status": "legacy",
+    "featured": false,
+    "summary": "A Grok model for multi-step coding, knowledge work, and tool use with adjustable reasoning effort.",
+    "releaseHighlight": "SpaceXSI released Grok 4.6 in its API, Cursor, and Grok Build. The API accepts images and text.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "SpaceXSI and xAI API terms",
+      "contextWindowTokens": 500000,
+      "contextLabel": "500,000 tokens",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The API supports low, medium, high, and xhigh. The default is high.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The card gives January 2026 as the pretraining data cutoff and June 2026 as the latest month of supplemental data.",
+        "The model shares the Grok 4.5 base and uses additional training, supervised fine-tuning, and reinforcement learning."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Adjustable effort",
+        "detail": "The API offers four named levels of reasoning effort.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "Longer coding tasks",
+        "detail": "The model card describes evaluations of multi-file edits and work across large repositories.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Image input",
+        "detail": "The API accepts image input and returns text.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The API context window rose from 256,000 tokens on Grok 4 to 500,000 on Grok 4.6.",
+      "The API exposes four named effort levels. The launch comparison uses the intervening Grok 4.5 at the same High effort."
+    ],
+    "safety": {
+      "framework": "xAI Frontier Artificial Intelligence Framework",
+      "level": "Below the framework thresholds on evaluated dual-use knowledge.",
+      "findings": [
+        "The vendor reports calibration of safeguards for coding and general assistance."
+      ],
+      "limitations": [
+        "The model card covers selected deployments. Evaluation scores can vary with the harness and reasoning effort."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GDPval-AA v2",
+        "value": 1753,
+        "unit": "elo",
+        "mode": "High effort",
+        "note": "Vendor launch table."
+      },
+      {
+        "name": "CursorBench v3.2",
+        "value": 69.9,
+        "unit": "%",
+        "mode": "High effort"
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 65.9,
+        "unit": "%",
+        "mode": "High effort"
+      },
+      {
+        "name": "FrontierCode v1.1 Extended",
+        "value": 61.3,
+        "unit": "%",
+        "mode": "High effort"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf",
+      "primaryLabel": "Grok 4.6 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Grok 4.6 launch and benchmark table",
+          "url": "https://spacexsi.com/news/grok-4-6"
+        },
+        {
+          "label": "Grok 4.6 API specifications",
+          "url": "https://docs.grok.com/developers/models/grok-4.6"
+        },
+        {
+          "label": "SpaceXSI API release notes",
+          "url": "https://docs.grok.com/developers/release-notes"
+        },
+        {
+          "label": "API regional model availability",
+          "url": "https://docs.grok.com/developers/advanced-api-usage/regions"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepseek-v4-pro",
+    "name": "DeepSeek-V4-Pro Preview",
+    "shortName": "V4-Pro Preview",
+    "vendorId": "deepseek",
+    "familyId": "deepseek",
+    "familyName": "DeepSeek",
+    "generation": "V4 Preview",
+    "predecessorId": "deepseek-v3-2",
+    "releaseDate": "2026-04-24",
+    "cardDate": "2026-04-24",
+    "status": "legacy",
+    "featured": false,
+    "summary": "The original open-weight DeepSeek-V4-Pro checkpoint, with compressed attention and million-token context.",
+    "releaseHighlight": "DeepSeek released this preview with weights and API access in April. Its August general release uses the 0813 checkpoint.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with compressed sparse attention and heavily compressed attention.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 1600,
+      "parametersActiveBillions": 49,
+      "parametersLabel": "1.6 trillion total. 49 billion active.",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1 million tokens. The checkpoint configuration specifies 1,048,576 positions.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "The preview card documents Non-think, Think High, and Think Max.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The technical report describes the V4 training and post-training stages and the changes to the attention architecture."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "long-context",
+        "title": "Million-token context",
+        "detail": "The preview raises supported context to one million tokens.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "efficiency",
+        "title": "Compressed attention",
+        "detail": "Two attention mechanisms reduce the cost of processing long sequences.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Three inference modes",
+        "detail": "The preview supports a direct response mode and two levels of thinking.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Documented context rose from 128K on DeepSeek-V3.2 to 1 million tokens.",
+      "DeepSeek added two forms of compressed attention and published High and Max effort settings for the thinking path."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "DeepSeek describes general model evaluations and deployment limits in the technical report."
+      ],
+      "limitations": [
+        "A model-specific safety tier is Undisclosed. Results vary by the reasoning mode."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 90.1,
+        "unit": "%",
+        "mode": "Think Max",
+        "note": "Pass at one attempt."
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 80.6,
+        "unit": "%",
+        "mode": "Think Max",
+        "note": "Issues resolved."
+      },
+      {
+        "name": "MRCR 1M",
+        "value": 83.5,
+        "unit": "%",
+        "mode": "Think Max",
+        "note": "Million-token multi-round coreference, MMR."
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 67.9,
+        "unit": "%",
+        "mode": "Think Max"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-08-13",
+        "kind": "routed",
+        "surface": "api",
+        "note": "DeepSeek moved its existing deepseek-v4-pro API name from the preview to the 0813 general release.",
+        "sourceLabel": "DeepSeek-V4-Pro general release",
+        "sourceUrl": "https://api-docs.deepseek.com/news/news260813/",
+        "verifiedAt": "2026-12-11",
+        "replacementId": "deepseek-v4-pro-0813"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+      "primaryLabel": "DeepSeek-V4-Pro Preview Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Original preview card text",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/raw/main/README.md"
+        },
+        {
+          "label": "Original preview checkpoint configuration",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/raw/main/config.json"
+        },
+        {
+          "label": "DeepSeek V4 Preview launch",
+          "url": "https://api-docs.deepseek.com/news/news260424/"
+        },
+        {
+          "label": "DeepSeek-V4 technical report",
+          "url": "https://arxiv.org/pdf/2606.19348"
+        },
+        {
+          "label": "DeepSeek-V3.2 technical report",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/assets/paper.pdf"
+        },
+        {
+          "label": "DeepSeek-V4-Pro general release",
+          "url": "https://api-docs.deepseek.com/news/news260813/"
+        },
+        {
+          "label": "DeepSeek-V4-Pro-0813 Model Card",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+        },
+        {
+          "label": "DeepSeek API model versions",
+          "url": "https://api-docs.deepseek.com/quick_start/pricing"
+        },
+        {
+          "label": "DeepSeek API changelog",
+          "url": "https://api-docs.deepseek.com/updates"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepseek-v3-2",
+    "name": "DeepSeek-V3.2",
+    "shortName": "DeepSeek-V3.2",
+    "vendorId": "deepseek",
+    "familyId": "deepseek",
+    "familyName": "DeepSeek",
+    "generation": "V3.2",
+    "predecessorId": "deepseek-r1",
+    "releaseDate": "2025-12-01",
+    "cardDate": "2025-12-01",
+    "status": "legacy",
+    "featured": false,
+    "summary": "An open-weight DeepSeek model with sparse attention and tool calls in both thinking and non-thinking modes.",
+    "releaseHighlight": "DeepSeek released V3.2 for the app, web, and API. Its card also describes the separate Speciale model.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with DeepSeek Sparse Attention.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 131072,
+      "contextLabel": "128K tokens in the technical report",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "The API offered thinking and non-thinking modes. Both modes support tools.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The report documents continued pretraining, reinforcement learning, and synthetic training tasks for agents."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Sparse attention",
+        "detail": "DeepSeek reduced the cost of long-context attention using a sparse selection mechanism.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "Thinking during tool use",
+        "detail": "The model keeps its reasoning available across tool calls in the thinking mode.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "DeepSeek documented two serving modes in one model, with tool calls available in both.",
+      "The model adds DeepSeek Sparse Attention and post-training on synthetic tasks for agents. DeepSeek names V3.2-Exp as its immediate predecessor."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The technical report discusses benchmark integrity and how DeepSeek penalized invalid shortcuts during agent training."
+      ],
+      "limitations": [
+        "The report describes loops and early stops on long tasks. A formal deployment safety tier is Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 82.4,
+        "unit": "%",
+        "mode": "Thinking mode, no tools",
+        "note": "Pass at one attempt."
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 73.1,
+        "unit": "%",
+        "mode": "Thinking mode, DeepSeek internal agent harness",
+        "note": "Issues resolved."
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 46.4,
+        "unit": "%",
+        "mode": "Thinking mode, Claude Code"
+      },
+      {
+        "name": "Terminal-Bench 2.0 (non-thinking)",
+        "value": 39.3,
+        "unit": "%",
+        "mode": "Non-thinking mode, Terminus 2"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-04-24",
+        "kind": "routed",
+        "surface": "api",
+        "note": "The deepseek-chat and deepseek-reasoner aliases were redirected from V3.2 to the matching modes of DeepSeek-V4-Flash.",
+        "sourceLabel": "DeepSeek API changelog",
+        "sourceUrl": "https://api-docs.deepseek.com/updates",
+        "verifiedAt": "2026-12-11",
+        "replacementName": "DeepSeek-V4-Flash Preview"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "primaryLabel": "DeepSeek-V3.2 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "DeepSeek-V3.2 card text",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/raw/main/README.md"
+        },
+        {
+          "label": "DeepSeek-V3.2 release",
+          "url": "https://api-docs.deepseek.com/news/news251201/"
+        },
+        {
+          "label": "DeepSeek-V3.2 technical report",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/assets/paper.pdf"
+        },
+        {
+          "label": "DeepSeek-V3.2 checkpoint configuration",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/raw/main/config.json"
+        },
+        {
+          "label": "DeepSeek API changelog",
+          "url": "https://api-docs.deepseek.com/updates"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "qwen3-8-2-4t-a95b",
+    "name": "Qwen3.8-2.4T-A95B",
+    "shortName": "Qwen3.8 Max weights",
+    "vendorId": "qwen",
+    "familyId": "qwen",
+    "familyName": "Qwen",
+    "generation": "3.8",
+    "predecessorId": "qwen3-235b-a22b",
+    "releaseDate": "2026-08-12",
+    "cardDate": "2026-08-12",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Qwen’s 2.4-trillion-parameter open-weight flagship checkpoint for reasoning, coding, and tool-using agents.",
+    "releaseHighlight": "Qwen released the downloadable checkpoint on August 12. The related Qwen3.8-Max service launched earlier with additional features.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with Gated DeltaNet layers and gated attention layers.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 2400,
+      "parametersActiveBillions": 95,
+      "parametersLabel": "2.4 trillion total. 95 billion active.",
+      "weights": "open-weights",
+      "license": "Qwen3.8-Max License",
+      "contextWindowTokens": 262144,
+      "contextLabel": "262,144 native tokens. Up to 1,010,000 with context extension.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The checkpoint supports low, medium, and xhigh effort. xhigh is the default. The model can preserve thinking across turns.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Qwen identifies separate pretraining and post-training stages and an architectural foundation from Qwen3.5."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "First downloadable Max-scale weights",
+        "detail": "Qwen published the flagship-scale checkpoint under a custom weight license.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "Extended context",
+        "detail": "Serving configurations can extend the native context to 1,010,000 tokens.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Reasoning effort control",
+        "detail": "Qwen documents adjustable effort and retention of reasoning across messages.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Published total and active parameters rose from 235 billion and 22 billion to 2.4 trillion and 95 billion.",
+      "Native context grew from 32,768 to 262,144 tokens. The maximum documented extension grew from 131,072 to 1,010,000 tokens.",
+      "The downloadable weights use the Qwen3.8-Max License. Qwen3-235B-A22B used Apache 2.0."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "Qwen publishes use conditions for the downloadable weights."
+      ],
+      "limitations": [
+        "A checkpoint-specific safety assessment and safety tier are Undisclosed."
+      ]
+    },
+    "benchmarks": [],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+      "primaryLabel": "Qwen3.8-2.4T-A95B Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Qwen3.8 checkpoint card text",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/raw/main/README.md"
+        },
+        {
+          "label": "Qwen3.8 dated weight release",
+          "url": "https://github.com/QwenLM/Qwen3.8"
+        },
+        {
+          "label": "Qwen3.8-Max weight license",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/raw/main/LICENSE"
+        },
+        {
+          "label": "Related Qwen3.8-Max managed service",
+          "url": "https://www.qwencloud.com/models/qwen3.8-max"
+        },
+        {
+          "label": "Qwen3.8-Max hosted launch",
+          "url": "https://qwen.ai/blog?id=qwen3.8"
+        },
+        {
+          "label": "Qwen3-235B-A22B Model Card",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/raw/main/README.md"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "kimi-k3",
+    "name": "Kimi K3",
+    "shortName": "Kimi K3",
+    "vendorId": "moonshot",
+    "familyId": "kimi-k",
+    "familyName": "Kimi K",
+    "generation": "3",
+    "predecessorId": "kimi-k2-5",
+    "releaseDate": "2026-07-16",
+    "cardDate": "2026-07-27",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Moonshot’s open-weight K3 flagship for long-running software engineering and multimodal work.",
+    "releaseHighlight": "Kimi released K3 in its products on July 16 and published the Hugging Face model card and weights on July 27.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with Kimi Delta Attention, gated multi-head latent attention, and Attention Residuals.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 2800,
+      "parametersActiveBillions": 104,
+      "parametersLabel": "2.8 trillion total. 104 billion active.",
+      "weights": "open-weights",
+      "license": "Kimi K3 License",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Thinking is always on. The API supports low, high, and max. Max is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Moonshot describes post-training for long-running coding and knowledge tasks and native mixed-precision quantization."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "long-context",
+        "title": "Million-token context",
+        "detail": "The model card lists a 1,048,576-token context window.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "Long-running coding agents",
+        "detail": "K3 maintains task state and coordinates tools across large coding projects.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Named inference efforts",
+        "detail": "The Kimi API exposes three effort levels.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Published parameter counts moved from 1 trillion total and 32 billion active to 2.8 trillion total and 104 billion active.",
+      "The context window grew from 262,144 to 1,048,576 tokens.",
+      "K3 documents always-on reasoning with selectable effort. K2.5 had separate thinking and direct-response modes."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "Moonshot publishes use conditions in the Kimi K3 License."
+      ],
+      "limitations": [
+        "A formal Kimi K3 deployment safety tier is Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 93.5,
+        "unit": "%",
+        "mode": "Max effort, no tools",
+        "note": "Temperature 1.0 and top-p 0.95."
+      },
+      {
+        "name": "DeepSWE",
+        "value": 67.5,
+        "unit": "%",
+        "mode": "Max effort",
+        "note": "Moonshot’s model card evaluation."
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 88.3,
+        "unit": "%",
+        "mode": "Max effort, Kimi Code harness"
+      },
+      {
+        "name": "BrowseComp",
+        "value": 91.2,
+        "unit": "%",
+        "mode": "Max effort, context compaction at 300,000 tokens"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/moonshotai/Kimi-K3",
+      "primaryLabel": "Kimi K3 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Kimi K3 card text",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3/raw/main/README.md"
+        },
+        {
+          "label": "Kimi K3 release and evaluation article",
+          "url": "https://www.kimi.com/en/blog/kimi-k3"
+        },
+        {
+          "label": "Kimi Code release notes",
+          "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
+        },
+        {
+          "label": "Kimi K3 card publication history",
+          "url": "https://huggingface.co/api/models/moonshotai/Kimi-K3/commits/main"
+        },
+        {
+          "label": "Kimi K3 API guide",
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart"
+        },
+        {
+          "label": "Kimi K3 License",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3/raw/main/LICENSE"
+        },
+        {
+          "label": "Kimi model pricing and context limits",
+          "url": "https://platform.kimi.ai/docs/pricing/chat"
+        },
+        {
+          "label": "Kimi K2.5 Model Card",
+          "url": "https://huggingface.co/moonshotai/Kimi-K2.5/raw/main/README.md"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "minimax-m3",
+    "name": "MiniMax M3",
+    "shortName": "MiniMax M3",
+    "vendorId": "minimax",
+    "familyId": "minimax",
+    "familyName": "MiniMax",
+    "generation": "M3",
+    "predecessorId": null,
+    "releaseDate": "2026-06-01",
+    "cardDate": "2026-06-12",
+    "status": "legacy",
+    "featured": false,
+    "summary": "An open-weight multimodal MiniMax model for coding and tool use with one-million-token context.",
+    "releaseHighlight": "MiniMax released the hosted model on June 1 and published its open-weight checkpoint card on June 12.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with MiniMax Sparse Attention.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 428,
+      "parametersActiveBillions": 23,
+      "parametersLabel": "About 428 billion total and 23 billion active.",
+      "weights": "open-weights",
+      "license": "MiniMax Community License",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "Up to 1,000,000 tokens. The hosted service guarantees at least 512,000.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "The checkpoint card documents enabled, adaptive, and disabled thinking modes.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "MiniMax used interleaved text, image, and video data from the start of training.",
+        "The public training summary describes the sources and modalities of the training data."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Native image and video",
+        "detail": "The model accepts visual inputs and returns text.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "MiniMax Sparse Attention",
+        "detail": "The model card documents million-token context and lower attention cost at long sequence lengths.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Desktop interaction",
+        "detail": "MiniMax demonstrates computer use through the MiniMax Code harness.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "MiniMax publishes a training content summary and a community license for the released weights."
+      ],
+      "limitations": [
+        "A formal MiniMax M3 deployment safety tier is Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Pro",
+        "value": 59.0,
+        "unit": "%",
+        "mode": "Claude Code harness",
+        "note": "MiniMax internal infrastructure. Per-model effort is Undisclosed."
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 66.0,
+        "unit": "%",
+        "mode": "Terminus 2 harness",
+        "note": "Two-hour timeout and a 128K output cap for the evaluation. Per-model effort is Undisclosed."
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "primaryLabel": "MiniMax M3 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "MiniMax M3 card text",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/raw/main/README.md"
+        },
+        {
+          "label": "Initial MiniMax M3 model card",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/raw/3a41b311ffa5719cef48fed3974ccf2cc03733ea/README.md"
+        },
+        {
+          "label": "MiniMax M3 card publication history",
+          "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3/commits/main"
+        },
+        {
+          "label": "MiniMax M3 launch and evaluations",
+          "url": "https://www.minimax.io/blog/minimax-m3"
+        },
+        {
+          "label": "MiniMax model release notes",
+          "url": "https://platform.minimax.io/docs/release-notes/models"
+        },
+        {
+          "label": "MiniMax M3 model page",
+          "url": "https://www.minimax.io/models/text/m3"
+        },
+        {
+          "label": "MiniMax API model guide",
+          "url": "https://platform.minimax.io/docs/guides/text-generation"
+        },
+        {
+          "label": "MiniMax Community License",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/raw/main/LICENSE"
+        },
+        {
+          "label": "MiniMax Sparse Attention technical report",
+          "url": "https://arxiv.org/pdf/2606.13392"
+        },
+        {
+          "label": "MiniMax M3 public summary of training content",
+          "url": "https://file.cdn.minimax.io/public/da12c5fe-4bdc-4ca7-91fb-484859ed9c06.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "glm-5-2",
+    "name": "GLM-5.2",
+    "shortName": "GLM-5.2",
+    "vendorId": "zhipu",
+    "familyId": "glm",
+    "familyName": "GLM",
+    "generation": "5.2",
+    "predecessorId": "glm-5",
+    "releaseDate": "2026-06-16",
+    "cardDate": "2026-06-16",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Zhipu’s open-weight GLM model for long-running coding and professional tasks.",
+    "releaseHighlight": "GLM-5.2 introduced one-million-token context and IndexShare to reduce attention cost on long inputs.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with shared indexers across groups of four sparse attention layers.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens in the checkpoint configuration",
+      "maxOutputTokens": 131072,
+      "outputLabel": "128K tokens in the Z.ai API",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "The API can enable or disable thinking and exposes reasoning effort.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Zhipu describes work on long-context training and updates to speculative decoding. Full training data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "long-context",
+        "title": "One-million-token context",
+        "detail": "GLM-5.2 raises the documented context above earlier GLM-5 releases.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "efficiency",
+        "title": "Shared sparse-attention index",
+        "detail": "IndexShare reuses an indexer across four adjacent sparse attention layers.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Long-horizon engineering",
+        "detail": "The card reports higher coding results than GLM-5.1 across several agent benchmarks.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The context grew from approximately 200,000 tokens in GLM-5 to 1,048,576 in the GLM-5.2 checkpoint.",
+      "GLM-5.2 introduced IndexShare. Zhipu reports 2.9 times fewer floating-point operations per token at one million tokens in its comparison.",
+      "Zhipu names the intervening GLM-5.1 as the immediate predecessor and uses it for the direct benchmark comparison."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "Zhipu publishes model limits and the conditions for use of the downloadable weights."
+      ],
+      "limitations": [
+        "A formal GLM-5.2 deployment safety tier is Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 91.2,
+        "unit": "%",
+        "mode": "Text-only reasoning",
+        "note": "Temperature 1.0, top-p 0.95."
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 62.1,
+        "unit": "%",
+        "mode": "OpenHands harness",
+        "note": "400K context and 32K generation cap."
+      },
+      {
+        "name": "DeepSWE",
+        "value": 46.2,
+        "unit": "%",
+        "mode": "mini-SWE-agent harness",
+        "note": "Two-hour timeout, 400K context."
+      },
+      {
+        "name": "ProgramBench",
+        "value": 63.7,
+        "unit": "%",
+        "mode": "Max effort, Claude Code 2.1.156",
+        "note": "400K context, 64,000-token output cap, and six-hour timeout."
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/zai-org/GLM-5.2",
+      "primaryLabel": "GLM-5.2 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "GLM-5.2 card text and evaluation settings",
+          "url": "https://huggingface.co/zai-org/GLM-5.2/raw/main/README.md"
+        },
+        {
+          "label": "GLM-5.2 checkpoint configuration",
+          "url": "https://huggingface.co/zai-org/GLM-5.2/raw/main/config.json"
+        },
+        {
+          "label": "GLM-5.2 API specifications",
+          "url": "https://docs.z.ai/guides/llm/glm-5.2"
+        },
+        {
+          "label": "Z.ai dated model release notes",
+          "url": "https://docs.z.ai/release-notes/new-released"
+        },
+        {
+          "label": "GLM-5 Model Card",
+          "url": "https://huggingface.co/zai-org/GLM-5/raw/main/README.md"
+        },
+        {
+          "label": "GLM-5.1 Model Card",
+          "url": "https://huggingface.co/zai-org/GLM-5.1/raw/main/README.md"
+        }
+      ],
+      "verifiedAt": "2026-12-11"
     }
   }
 ]

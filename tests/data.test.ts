@@ -12,8 +12,8 @@ const manifest: ArchiveManifest = JSON.parse(
   readFileSync(resolve(ROOT, 'src/data/archive-manifest.json'), 'utf8'),
 );
 
-test('catalog covers 49 models across all 10 independent labs with 49/49 archived sources and 25 Kvasir keys', () => {
-  assert.equal(models.length, 49);
+test('catalog covers 64 models across all 10 independent labs with 64/64 archived sources and 26 Kvasir keys', () => {
+  assert.equal(models.length, 64);
   const vendors = new Set(models.map((m) => m.vendorId));
   assert.deepEqual(
     [...vendors].sort(),
@@ -21,7 +21,7 @@ test('catalog covers 49 models across all 10 independent labs with 49/49 archive
   );
 
   const kvasirKeys = models.filter((m) => Boolean(m.kvasirKey));
-  assert.equal(kvasirKeys.length, 25);
+  assert.equal(kvasirKeys.length, 26);
 
   for (const model of models) {
     const entry = manifest.entries[model.id];
@@ -35,7 +35,7 @@ test('Claude Sonnet and Opus lineages compare cleanly across months', () => {
   const sonnetChain = getLineageChain(models, 'claude-sonnet-5-5');
   assert.deepEqual(
     sonnetChain.map((m) => m.id),
-    ['claude-3-7-sonnet', 'claude-sonnet-4-6', 'claude-sonnet-5-5'],
+    ['claude-3-7-sonnet', 'claude-sonnet-4-5', 'claude-sonnet-4-6', 'claude-sonnet-5', 'claude-sonnet-5-5'],
   );
 
   const opusChain = getLineageChain(models, 'claude-opus-5-5');
@@ -44,7 +44,7 @@ test('Claude Sonnet and Opus lineages compare cleanly across months', () => {
     ['claude-opus-4', 'claude-opus-4-6', 'claude-opus-5', 'claude-opus-5-5'],
   );
 
-  const diff = compareModels(sonnetChain[1], sonnetChain[2]);
+  const diff = compareModels(sonnetChain[2], sonnetChain[4]);
   assert.equal(diff.base.id, 'claude-sonnet-4-6');
   assert.equal(diff.target.id, 'claude-sonnet-5-5');
   assert.ok(diff.elapsedDays > 200);
@@ -59,20 +59,20 @@ test('OpenAI, Gemini, Grok, GLM, and Kimi lineages stay chronological', () => {
   const geminiChain = getLineageChain(models, 'gemini-4-neon');
   assert.deepEqual(
     geminiChain.map((m) => m.id),
-    ['gemini-2-5-pro', 'gemini-3-8-flash', 'gemini-4-argon', 'gemini-4-carbon', 'gemini-4-neon'],
+    ['gemini-2-5-pro', 'gemini-3-pro', 'gemini-3-1-pro', 'gemini-4-argon', 'gemini-4-carbon', 'gemini-4-neon'],
   );
   const hydrogenChain = getLineageChain(models, 'gemini-4-hydrogen');
   assert.equal(hydrogenChain[hydrogenChain.length - 1].id, 'gemini-4-hydrogen');
   assert.equal(hydrogenChain[hydrogenChain.length - 2].id, 'gemini-4-carbon');
 
   const grokChain = getLineageChain(models, 'grok-4-7');
-  assert.deepEqual(grokChain.map((m) => m.id), ['grok-3', 'grok-4', 'grok-4-7']);
+  assert.deepEqual(grokChain.map((m) => m.id), ['grok-3', 'grok-4', 'grok-4-6', 'grok-4-7']);
 
   const glmChain = getLineageChain(models, 'glm-5-4');
-  assert.deepEqual(glmChain.map((m) => m.id), ['glm-5', 'glm-5-3', 'glm-5-4']);
+  assert.deepEqual(glmChain.map((m) => m.id), ['glm-5', 'glm-5-2', 'glm-5-3', 'glm-5-4']);
 
   const kimiChain = getLineageChain(models, 'kimi-k3-1-pro');
-  assert.deepEqual(kimiChain.map((m) => m.id), ['kimi-k2-5', 'kimi-k3-1-pro']);
+  assert.deepEqual(kimiChain.map((m) => m.id), ['kimi-k2-5', 'kimi-k3', 'kimi-k3-1-pro']);
 });
 
 test('availability history events are ordered, sourced, and point to cataloged replacements', () => {
