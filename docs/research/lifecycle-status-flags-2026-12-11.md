@@ -1,0 +1,12 @@
+# Edda status flags
+
+Evidence checked on 2026-12-11. A status flag applies to the original vendor's hosted service. A provider can retire its hosted copy while the model weights or another service remain available.
+
+| Model ID | Catalog status | Status supported by the evidence | Reason |
+| --- | --- | --- | --- |
+| `kimi-k2-5` | `legacy` | `deprecated` for the Moonshot API | Moonshot stopped offering the model to new API accounts in July and shut down the endpoint on August 31, 2026. Requests return HTTP 404. Moonshot still publishes the weights. [Kimi API changelog](https://platform.kimi.ai/docs/platform-changelog) · [Archived Moonshot model list with the exact date](https://web.archive.org/web/20261104061006id_/https://platform.kimi.ai/docs/models.md) · [Moonshot weights](https://huggingface.co/moonshotai/Kimi-K2.5) |
+| `qwen3-235b-a22b` | `legacy` | `deprecated` for Alibaba Cloud hosted inference | Alibaba Cloud stopped serving the model in OpenSearch on September 21, 2026, and on Model Studio on October 10, 2026. Qwen still publishes the weights. [Model Studio notice](https://www.aliyun.com/notice/118345) · [Qwen model weights](https://huggingface.co/Qwen/Qwen3-235B-A22B) |
+
+`gpt-5-5` remains available on the OpenAI API after its retirement from the apps. `gemini-4-argon` is deprecated on the Gemini API and remains listed in Google Cloud. Claude Haiku 4.5 and Sonnet 4.6 also remain available through the Claude API after their removal from some app plans. These scopes support the existing labels. [OpenAI model release notes](https://help.openai.com/en/articles/9624314-model-release-notes) · [Gemini API deprecations](https://ai.google.dev/gemini-api/docs/deprecations) · [Google Cloud Gemini 4 Argon](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon?hl=en) · [Haiku 4.5 app removal](https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector) · [Sonnet 4.6 app removal](https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list)
+
+The hosted changes for `deepseek-v3`, `deepseek-r1`, `llama-4-maverick`, `llama-4-scout`, and `glm-5` are specific to named endpoints or providers. Their `legacy` status remains consistent with the published weights. [DeepSeek changelog](https://api-docs.deepseek.com/updates/) · [Alibaba Cloud model retirement policy](https://www.alibabacloud.com/help/en/model-studio/model-depreciation) · [QwenCloud retirement notice](https://docs.qwencloud.com/changelog/model-deprecations/2345)

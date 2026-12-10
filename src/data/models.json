@@ -141,6 +141,84 @@
     ],
     "lifecycleEvents": [
       {
+        "date": "2025-08-07",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "OpenAI replaced GPT-4o with GPT-5 as ChatGPT rolled out the new default to signed-in users.",
+        "replacementId": "gpt-5",
+        "sourceLabel": "OpenAI introduces GPT-5",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-5/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-08-12",
+        "kind": "restored",
+        "surface": "consumer-app",
+        "note": "OpenAI restored GPT-4o to the ChatGPT model selector for all paid users after feedback from Plus and Pro users.",
+        "sourceLabel": "ChatGPT release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-11-18",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "OpenAI announced the shutdown of the chatgpt-4o-latest API model.",
+        "replacementName": "GPT-5.1 Chat",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-01-29",
+        "kind": "announced-deprecation",
+        "surface": "consumer-app",
+        "note": "OpenAI announced the retirement of GPT-4o in ChatGPT on February 13, 2026.",
+        "replacementName": "GPT-5.2",
+        "sourceLabel": "OpenAI GPT-4o retirement announcement",
+        "sourceUrl": "https://openai.com/index/retiring-gpt-4o-and-older-models/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-02-13",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "ChatGPT removed GPT-4o from regular chats. Business, Enterprise, and Edu customers retained access in custom GPTs.",
+        "sourceLabel": "OpenAI Help Center model retirement",
+        "sourceUrl": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-02-17",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "OpenAI shut down the chatgpt-4o-latest API model.",
+        "replacementName": "GPT-5.1 Chat",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-04-03",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "ChatGPT ended the GPT-4o exception for custom GPTs on Business, Enterprise, and Edu plans.",
+        "replacementName": "GPT-5.3 Instant or GPT-5.4 Thinking and Pro",
+        "sourceLabel": "OpenAI Help Center model retirement",
+        "sourceUrl": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-04-22",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "OpenAI announced the shutdown of the gpt-4o-2024-05-13 API snapshot.",
+        "replacementId": "gpt-5-6-sol",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-11"
+      },
+      {
         "date": "2026-10-14",
         "kind": "announced-deprecation",
         "surface": "api",
@@ -149,6 +227,16 @@
         "sourceLabel": "OpenAI API deprecations",
         "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
         "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2026-10-23",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "OpenAI shut down the gpt-4o-2024-05-13 API snapshot.",
+        "replacementId": "gpt-5-6-sol",
+        "sourceLabel": "OpenAI API deprecations",
+        "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
+        "verifiedAt": "2026-12-11"
       },
       {
         "date": "2027-01-14",
@@ -320,6 +408,7 @@
         "mode": "Zero shots, chain-of-thought prompt, exact match"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct",
@@ -484,6 +573,38 @@
         "mode": "Chat, accuracy"
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2025-03-24",
+        "kind": "routed",
+        "surface": "api",
+        "note": "DeepSeek changed the model behind deepseek-chat from the original V3 release to DeepSeek V3-0324.",
+        "replacementName": "DeepSeek V3-0324",
+        "sourceLabel": "DeepSeek API changelog",
+        "sourceUrl": "https://api-docs.deepseek.com/updates/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-06-08",
+        "kind": "announced-deprecation",
+        "surface": "cloud",
+        "note": "Alibaba Cloud announced the Model Studio retirement of deepseek-v3 on October 10, 2026.",
+        "replacementName": "Qwen3.7 Plus",
+        "sourceLabel": "Alibaba Cloud legacy snapshot retirement notice",
+        "sourceUrl": "https://www.aliyun.com/notice/118345",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-10-10",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Alibaba Cloud ended hosted inference for deepseek-v3 on Model Studio.",
+        "replacementName": "Qwen3.7 Plus",
+        "sourceLabel": "Alibaba Cloud legacy snapshot retirement notice",
+        "sourceUrl": "https://www.aliyun.com/notice/118345",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "technical-report-pdf",
       "primaryUrl": "https://arxiv.org/pdf/2412.19437v1",
@@ -644,6 +765,37 @@
         "mode": "Full R1, resolved tasks, Agentless evaluation framework"
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2025-05-28",
+        "kind": "routed",
+        "surface": "api",
+        "note": "DeepSeek changed the model behind deepseek-reasoner from the original R1 release to DeepSeek R1-0528.",
+        "replacementName": "DeepSeek R1-0528",
+        "sourceLabel": "DeepSeek API changelog",
+        "sourceUrl": "https://api-docs.deepseek.com/updates/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-09-21",
+        "kind": "routed",
+        "surface": "cloud",
+        "note": "Alibaba Cloud OpenSearch stopped serving DeepSeek R1 and forwards requests for its ID to Qwen3.8 Flash.",
+        "replacementName": "Qwen3.8 Flash",
+        "sourceLabel": "Alibaba Cloud OpenSearch model retirement notice",
+        "sourceUrl": "https://www.alibabacloud.com/help/en/open-search/search-platform/product-overview/announcement-intelligent-open-search-opensearch-ai-search-open-platform-partial",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-10-10",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Alibaba Cloud ended hosted inference for deepseek-r1 on Model Studio.",
+        "sourceLabel": "Alibaba Cloud postponed legacy model retirements",
+        "sourceUrl": "https://www.alibabacloud.com/en/notice/model_studio_notice_on_the_postponed_retirement_of_selected_legacy_models_7d0?_p_lc=1",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "technical-report-pdf",
       "primaryUrl": "https://arxiv.org/pdf/2501.12948v1",
@@ -799,6 +951,18 @@
         "value": 74.5,
         "unit": "%",
         "mode": "Grok 3 Beta, reasoning off, video benchmark. Prompt settings are Undisclosed."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-05-15",
+        "kind": "routed",
+        "surface": "api",
+        "note": "xAI retired grok-3 at noon Pacific time. It began to route requests for that API model ID to Grok 4.3.",
+        "replacementName": "Grok 4.3",
+        "sourceLabel": "xAI May 15 model retirement guide",
+        "sourceUrl": "https://docs.grok.com/developers/migration/may-15-retirement",
+        "verifiedAt": "2026-12-11"
       }
     ],
     "source": {
@@ -978,6 +1142,46 @@
         "note": "Card Figure 12"
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2025-10-28",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic deprecated claude-3-7-sonnet-20250219 and announced its Claude API retirement.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-11-11",
+        "kind": "deprecated",
+        "surface": "cloud",
+        "note": "Google deprecated Claude 3.7 Sonnet on Vertex AI and limited access to existing customers.",
+        "sourceLabel": "Google Cloud partner model deprecations",
+        "sourceUrl": "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models?hl=en",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-02-19",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-3-7-sonnet-20250219 from the Claude API.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-05-11",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Google set May 11 as the shutdown date for its managed Claude 3.7 Sonnet endpoint.",
+        "sourceLabel": "Google Cloud partner model deprecations",
+        "sourceUrl": "https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models?hl=en",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf",
@@ -1133,6 +1337,63 @@
       }
     ],
     "lifecycleEvents": [
+      {
+        "date": "2025-06-26",
+        "kind": "routed",
+        "surface": "api",
+        "note": "Google routed the March 25 and May 6 preview model IDs to stable gemini-2.5-pro.",
+        "replacementName": "gemini-2.5-pro (stable)",
+        "sourceLabel": "Gemini API changelog",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-06-26",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Google shut down the gemini-2.5-pro-exp-03-25 endpoint.",
+        "replacementName": "Gemini 2.5 Pro Preview",
+        "sourceLabel": "Gemini API changelog",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-11-04",
+        "kind": "announced-deprecation",
+        "surface": "api",
+        "note": "Google announced the shutdown of the March 25, May 6, and June 5 Gemini 2.5 Pro preview IDs.",
+        "sourceLabel": "Gemini API changelog",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-12-02",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Google set December 2 as the shutdown date for the March 25, May 6, and June 5 Gemini 2.5 Pro preview IDs.",
+        "sourceLabel": "Gemini API deprecations",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-10-20",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Google retired the stable Gemini 2.5 Pro model on Vertex AI.",
+        "replacementId": "gemini-3-8-flash",
+        "sourceLabel": "Google Cloud Gemini 2.5 Pro model page",
+        "sourceUrl": "https://docs.cloud.google.com/gemini/platform/models/gemini/2-5-pro",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-10-20",
+        "kind": "removed",
+        "surface": "cloud",
+        "note": "Google removed Gemini 2.5 Pro from Gemini Enterprise in the Canada and Japan in-country regions.",
+        "sourceLabel": "Gemini Enterprise release notes",
+        "sourceUrl": "https://docs.cloud.google.com/gemini/enterprise/docs/release-notes?hl=en",
+        "verifiedAt": "2026-12-11"
+      },
       {
         "date": "2026-11-02",
         "kind": "deprecated",
@@ -1327,6 +1588,18 @@
         "mode": "Zero shots, accuracy"
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2027-03-01",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "QwenCloud plans to shut down its hosted Llama 4 Maverick Instruct model on March 1, 2027.",
+        "replacementId": "glm-5-3",
+        "sourceLabel": "QwenCloud retirement notice",
+        "sourceUrl": "https://docs.qwencloud.com/changelog/model-deprecations/2345",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
@@ -1501,6 +1774,18 @@
         "value": 57.2,
         "unit": "%",
         "mode": "Zero shots, accuracy"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2027-03-01",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "QwenCloud plans to shut down its hosted Llama 4 Scout Instruct model on March 1, 2027.",
+        "replacementId": "deepseek-v4-1-flash-1017",
+        "sourceLabel": "QwenCloud retirement notice",
+        "sourceUrl": "https://docs.qwencloud.com/changelog/model-deprecations/2345",
+        "verifiedAt": "2026-12-11"
       }
     ],
     "source": {
@@ -1683,6 +1968,34 @@
     ],
     "lifecycleEvents": [
       {
+        "date": "2025-08-07",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "OpenAI replaced o3 with GPT-5 as the new default rolled out to signed-in ChatGPT users.",
+        "replacementId": "gpt-5",
+        "sourceLabel": "OpenAI introduces GPT-5",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-5/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-08-12",
+        "kind": "restored",
+        "surface": "consumer-app",
+        "note": "OpenAI gave paid users access to o3 through the Show additional models setting in ChatGPT.",
+        "sourceLabel": "ChatGPT release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-05-28",
+        "kind": "announced-deprecation",
+        "surface": "consumer-app",
+        "note": "OpenAI announced that ChatGPT would retire o3 on August 26, 2026.",
+        "sourceLabel": "OpenAI model release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "verifiedAt": "2026-12-11"
+      },
+      {
         "date": "2026-06-11",
         "kind": "announced-deprecation",
         "surface": "api",
@@ -1691,6 +2004,15 @@
         "sourceLabel": "OpenAI API deprecations",
         "sourceUrl": "https://developers.openai.com/api/docs/deprecations",
         "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2026-08-26",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "OpenAI set August 26 as the date to retire o3 from ChatGPT after a 90-day notice period.",
+        "sourceLabel": "OpenAI model release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "verifiedAt": "2026-12-11"
       },
       {
         "date": "2026-12-11",
@@ -1853,6 +2175,38 @@
         "value": 91.2,
         "unit": "%",
         "mode": "Non-thinking, temperature 0.7, top-p 0.8, top-k 20, presence penalty 1.5"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-06-08",
+        "kind": "announced-deprecation",
+        "surface": "cloud",
+        "note": "Alibaba Cloud announced the Model Studio retirement of qwen3-235b-a22b on October 10, 2026.",
+        "replacementName": "Qwen3.7 Plus",
+        "sourceLabel": "Alibaba Cloud legacy snapshot retirement notice",
+        "sourceUrl": "https://www.aliyun.com/notice/118345",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-09-21",
+        "kind": "routed",
+        "surface": "cloud",
+        "note": "Alibaba Cloud OpenSearch stopped serving Qwen3-235B-A22B and forwards requests for its ID to Qwen3.8 Flash.",
+        "replacementName": "Qwen3.8 Flash",
+        "sourceLabel": "Alibaba Cloud OpenSearch model retirement notice",
+        "sourceUrl": "https://www.alibabacloud.com/help/en/open-search/search-platform/product-overview/announcement-intelligent-open-search-opensearch-ai-search-open-platform-partial",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-10-10",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Alibaba Cloud Model Studio ended hosted inference for qwen3-235b-a22b. It recommended qwen3.7-plus.",
+        "replacementName": "Qwen3.7 Plus",
+        "sourceLabel": "Alibaba Cloud legacy snapshot retirement notice",
+        "sourceUrl": "https://www.aliyun.com/notice/118345",
+        "verifiedAt": "2026-12-11"
       }
     ],
     "source": {
@@ -2024,6 +2378,28 @@
         "mode": "Without extended thinking"
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-04-14",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic deprecated claude-opus-4-20250514 and announced its Claude API retirement.",
+        "replacementName": "Claude Opus 4.8",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-06-15",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-opus-4-20250514 from the Claude API.",
+        "replacementName": "Claude Opus 4.8",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf",
@@ -2183,6 +2559,18 @@
         "unit": "%",
         "mode": "No tools",
         "note": "38.6% with Python and Internet. Confirm the chart mapping before you rely on this row."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-05-15",
+        "kind": "routed",
+        "surface": "api",
+        "note": "xAI retired grok-4-0709 at noon Pacific time. It began to route requests for that API model ID to Grok 4.3.",
+        "replacementName": "Grok 4.3",
+        "sourceLabel": "xAI May 15 model retirement guide",
+        "sourceUrl": "https://docs.grok.com/developers/migration/may-15-retirement",
+        "verifiedAt": "2026-12-11"
       }
     ],
     "source": {
@@ -2358,6 +2746,7 @@
         "mode": "high"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
@@ -2533,6 +2922,64 @@
       }
     ],
     "lifecycleEvents": [
+      {
+        "date": "2025-11-12",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "OpenAI began the GPT-5.1 Instant and Thinking rollout. Paid users kept GPT-5 in the Legacy models list.",
+        "replacementName": "GPT-5.1",
+        "sourceLabel": "OpenAI introduces GPT-5.1",
+        "sourceUrl": "https://openai.com/index/gpt-5-1/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-11-12",
+        "kind": "announced-deprecation",
+        "surface": "consumer-app",
+        "note": "OpenAI announced a three-month sunset period for GPT-5 Instant and Thinking in ChatGPT.",
+        "replacementName": "GPT-5.1",
+        "sourceLabel": "OpenAI introduces GPT-5.1",
+        "sourceUrl": "https://openai.com/index/gpt-5-1/",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-11-19",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "OpenAI began the GPT-5.1 Pro rollout. The model selector kept GPT-5 Pro as a legacy option.",
+        "replacementName": "GPT-5.1 Pro",
+        "sourceLabel": "ChatGPT release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2025-11-19",
+        "kind": "announced-deprecation",
+        "surface": "consumer-app",
+        "note": "OpenAI announced a 90-day sunset period for GPT-5 Pro in ChatGPT.",
+        "replacementName": "GPT-5.1 Pro",
+        "sourceLabel": "ChatGPT release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-02-13",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "ChatGPT removed GPT-5 Instant and Thinking from general use. Enterprise workspaces retained GPT-5 access through February 19.",
+        "sourceLabel": "OpenAI Help Center model retirement",
+        "sourceUrl": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-02-19",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "February 19 was the last date OpenAI gave for ChatGPT Enterprise access to GPT-5 and paid access to GPT-5 Pro.",
+        "sourceLabel": "OpenAI Help Center model retirement",
+        "sourceUrl": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+        "verifiedAt": "2026-12-11"
+      },
       {
         "date": "2026-06-11",
         "kind": "announced-deprecation",
@@ -2716,6 +3163,47 @@
         "mode": "Agent Swarm, up to 15 steps for the lead agent and 100 per subagent"
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-07-16",
+        "kind": "removed",
+        "surface": "api",
+        "note": "Moonshot stopped offering Kimi K2.5 to new API accounts when it launched Kimi K3.",
+        "replacementId": "kimi-k3",
+        "sourceLabel": "Kimi API Platform changelog",
+        "sourceUrl": "https://platform.kimi.ai/docs/platform-changelog",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-08-31",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Moonshot shut down the Kimi K2.5 API. Requests for kimi-k2.5 return HTTP 404.",
+        "replacementId": "kimi-k3",
+        "sourceLabel": "Kimi API Platform model list",
+        "sourceUrl": "https://platform.kimi.ai/docs/models.md",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-08-31",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "Alibaba Cloud ended inference and fine-tuning for the partner-supplied kimi/kimi-k2.5 model.",
+        "sourceLabel": "Alibaba Cloud Model Studio model retirement list",
+        "sourceUrl": "https://help.aliyun.com/en/model-studio/model-depreciation",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2027-03-01",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "QwenCloud plans to shut down its separate kimi-k2.5 model on March 1, 2027.",
+        "replacementId": "kimi-k3-1-pro",
+        "sourceLabel": "QwenCloud retirement notice",
+        "sourceUrl": "https://docs.qwencloud.com/changelog/model-deprecations/2345",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "technical-report-pdf",
       "primaryUrl": "https://arxiv.org/pdf/2602.02276v1",
@@ -2897,6 +3385,7 @@
         "mode": "Adaptive thinking, max effort"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf",
@@ -3043,6 +3532,18 @@
         "value": 67.8,
         "unit": "%",
         "mode": "Think mode, public 500-task set, ten minutes per task, Gemini 3 Pro judge"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2027-03-01",
+        "kind": "shutdown",
+        "surface": "cloud",
+        "note": "QwenCloud plans to shut down its hosted GLM-5 model on March 1, 2027.",
+        "replacementId": "glm-5-3",
+        "sourceLabel": "QwenCloud retirement notice",
+        "sourceUrl": "https://docs.qwencloud.com/changelog/model-deprecations/2345",
+        "verifiedAt": "2026-12-11"
       }
     ],
     "source": {
@@ -3232,6 +3733,28 @@
         "note": "49.0% with tools"
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-12-08",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "Anthropic removed Sonnet 4.6 from Claude chat and Cowork for Free, Pro, Max, and Ultra. Continued chats use Sonnet 5.5 or the user's default.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Sonnet 4.6 model selector retirement",
+        "sourceUrl": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "Anthropic plans to remove Sonnet 4.6 from the Claude Code model list for Pro, Max, and Ultra. Team and Enterprise keep access.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Sonnet 4.6 model selector retirement",
+        "sourceUrl": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/bbd8ef16d70b7a1665f14f306ee88b53f686aa75.pdf",
@@ -3396,6 +3919,17 @@
         "value": 81.8,
         "unit": "%",
         "mode": "xhigh effort"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-14",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "OpenAI retired GPT-5.5 from ChatGPT, ChatGPT Work, and Codex. The API remained available.",
+        "sourceLabel": "OpenAI model release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "verifiedAt": "2026-12-11"
       }
     ],
     "source": {
@@ -3569,6 +4103,7 @@
         "note": "Third-party run (Artificial Analysis) as listed in the vendor table"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf",
@@ -3720,6 +4255,7 @@
         "mode": "With tools. Effort Undisclosed."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -3894,6 +4430,7 @@
         "mode": "With tools, GPT-5.6-luna medium judge, 300,000 context and 163,840 generation budget"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/zai-org/GLM-5.3",
@@ -4061,6 +4598,7 @@
         "mode": "Partial score, best of three single-attempt runs, batched tool calls, before the August 8 patch. Effort is Undisclosed for this row."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf",
@@ -4261,6 +4799,7 @@
         "mode": "Maximum at any effort"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf",
@@ -4424,6 +4963,7 @@
         "note": "The card attributes the evaluation to Atopile"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://media.x.ai/v1/website/card4p7-3a96f40b.pdf",
@@ -4615,6 +5155,7 @@
         "note": "Benchmark version differs from the Opus 5 card (v2)"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf",
@@ -4788,6 +5329,7 @@
         "note": "Third-party index as listed in the vendor table"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf",
@@ -4972,6 +5514,16 @@
         "sourceLabel": "Gemini API deprecations",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
         "verifiedAt": "2026-12-10"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "removed",
+        "surface": "api",
+        "note": "Google plans to remove Gemini 4 Argon from the Google AI Studio model selector.",
+        "replacementId": "gemini-4-carbon",
+        "sourceLabel": "Gemini API deprecations",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+        "verifiedAt": "2026-12-11"
       }
     ],
     "source": {
@@ -5175,6 +5727,7 @@
         "mode": "max"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf",
@@ -5375,6 +5928,7 @@
         "note": "Correct in at least one of five samples."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "announcement-card",
       "primaryUrl": "https://research.meta.ai/blog/muse-spark-open",
@@ -5541,6 +6095,7 @@
         "mode": "With tools"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -5705,6 +6260,7 @@
         "mode": "max, Kimi Agent harness"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
@@ -5915,6 +6471,7 @@
         "mode": "Fairwind access, without guardrails"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf",
@@ -6115,6 +6672,7 @@
         "note": "91.6% with tools."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
@@ -6303,6 +6861,7 @@
         "mode": "Highest thinking"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Hydrogen-Model-Card.pdf",
@@ -6466,6 +7025,7 @@
         "note": "Functions must pass security and functionality checks."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "announcement-card",
       "primaryUrl": "https://github.com/AlibabaCloud-Official/Qwen4/discussions/1",
@@ -6647,6 +7207,7 @@
         "note": "Third-party index as listed in the vendor chart"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf",
@@ -6830,6 +7391,7 @@
         "mode": "Max"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf",
@@ -6989,6 +7551,7 @@
         "mode": "xhigh, breadth-first-search F1, 200 tasks within 256K to 1M tokens"
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "model-card-pdf",
       "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf",
@@ -7153,6 +7716,7 @@
         "note": "Win rate."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "announcement-card",
       "primaryUrl": "https://z.ai/blog/glm-5.4",
@@ -7330,6 +7894,7 @@
         "note": "Internal evaluation with a LangChain version of Finance Agent v2."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "technical-report-pdf",
       "primaryUrl": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
@@ -7498,6 +8063,7 @@
         "mode": "Video understanding. Video sampling and effort are Undisclosed."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
@@ -7721,6 +8287,7 @@
         "note": "Meta developer-page table."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "announcement-card",
       "primaryUrl": "https://research.meta.ai/blog/muse-ember-1-1",
@@ -7915,6 +8482,7 @@
         "note": "Scale AI ran the Fable 5.2 card comparison."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf",
@@ -8088,6 +8656,7 @@
         "note": "Addendum Table 7."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf",
@@ -8243,6 +8812,28 @@
         "note": "Measured in the Haiku 5.5 card."
       }
     ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-15",
+        "kind": "announced-deprecation",
+        "surface": "consumer-app",
+        "note": "Anthropic announced the removal of Claude Haiku 4.5 from the model selector on the Free, Pro, and Max plans.",
+        "replacementId": "claude-haiku-5-5",
+        "sourceLabel": "Claude Haiku 4.5 model selector retirement",
+        "sourceUrl": "https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector",
+        "verifiedAt": "2026-12-11"
+      },
+      {
+        "date": "2026-10-29",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "Anthropic removed Haiku 4.5 from Claude chat, Cowork, and Design on Free, Pro, and Max plans. Claude switched selected models to Haiku 5.5.",
+        "replacementId": "claude-haiku-5-5",
+        "sourceLabel": "Claude Haiku 4.5 model selector retirement",
+        "sourceUrl": "https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector",
+        "verifiedAt": "2026-12-11"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://assets.claude.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf",
@@ -8387,6 +8978,7 @@
         "note": "GPT-6.1 Sol system card Table 7."
       }
     ],
+    "lifecycleEvents": [],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf",

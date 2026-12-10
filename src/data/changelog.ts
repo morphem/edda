@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.4.1',
+    date: '2026-12-11',
+    items: [
+      {
+        where: 'Availability History',
+        text: 'Added 87 sourced availability events across the catalog: API shutdowns, routing, and consumer app removals and restorations. For example, GPT-4o left ChatGPT at the GPT-5 launch on 2025-08-07, returned for paid users on 2025-08-12, and was retired from ChatGPT on 2026-02-13.',
+      },
+    ],
+  },
+  {
     version: '0.4.0',
     date: '2026-12-11',
     items: [

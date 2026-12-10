@@ -54,6 +54,7 @@ const PAGES = [
   { name: 'qwen4-35b-a3b', path: '/models/qwen4-35b-a3b/' },
   { name: 'gemini-4-argon', path: '/models/gemini-4-argon/#availability-heading' },
   { name: 'gpt-6-luna', path: '/models/gpt-6-luna/' },
+  { name: 'gpt-4o', path: '/models/gpt-4o/#availability-heading' },
 ];
 
 const failures = [];

@@ -115,7 +115,8 @@ export function getLineageChain(models: readonly ModelCard[], modelId: string): 
     }
   }
 
-  return [...ancestors, ...descendants];
+  // Branches (for example Astra and Sol tiers) interleave by date, so elapsed spans never run backwards.
+  return [...ancestors, ...sortChronological(descendants)];
 }
 
 export interface CapabilityDelta {

@@ -93,6 +93,13 @@ test('availability history events are ordered, sourced, and point to cataloged r
     }
   }
   const argon = models.find((m) => m.id === 'gemini-4-argon')!;
-  assert.equal(argon.lifecycleEvents?.at(-1)?.kind, 'routed');
-  assert.equal(argon.lifecycleEvents?.at(-1)?.replacementId, 'gemini-4-carbon');
+  const routed = argon.lifecycleEvents?.find((e) => e.kind === 'routed');
+  assert.equal(routed?.date, '2026-12-15');
+  assert.equal(routed?.replacementId, 'gemini-4-carbon');
+
+  const gpt4o = models.find((m) => m.id === 'gpt-4o')!.lifecycleEvents ?? [];
+  const chatgpt = gpt4o.filter((e) => e.surface === 'consumer-app').map((e) => `${e.date}:${e.kind}`);
+  assert.ok(chatgpt.includes('2025-08-07:removed'), 'GPT-4o removal at the GPT-5 launch');
+  assert.ok(chatgpt.includes('2025-08-12:restored'), 'GPT-4o restoration after user feedback');
+  assert.ok(chatgpt.includes('2026-02-13:removed'), 'GPT-4o retirement from ChatGPT');
 });
