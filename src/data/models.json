@@ -7067,9 +7067,9 @@
     "predecessorId": "gpt-6-astra",
     "releaseDate": "2026-11-17",
     "cardDate": "2026-11-17",
-    "status": "current",
-    "featured": true,
-    "summary": "Current OpenAI flagship and first externally released OpenAI model that meets the High threshold for AI Self-Improvement.",
+    "status": "legacy",
+    "featured": false,
+    "summary": "OpenAI flagship from November 2026 and the first externally released OpenAI model that meets the High threshold for AI Self-Improvement.",
     "releaseHighlight": "OpenAI cut the API price by 20% against GPT-6 Astra and added the Control Room for internal containment.",
     "specs": {
       "architectureType": "undisclosed",
@@ -11672,5 +11672,193 @@
       ],
       "verifiedAt": "2026-12-11"
     }
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra",
+    "shortName": "GPT-6.3 Astra",
+    "vendorId": "openai",
+    "familyId": "openai-flagship",
+    "familyName": "OpenAI Flagship",
+    "generation": "GPT-6.3",
+    "predecessorId": "gpt-6-2-astra",
+    "releaseDate": "2026-12-11",
+    "cardDate": "2026-12-11",
+    "status": "current",
+    "featured": true,
+    "summary": "Current OpenAI flagship and the first Astra model that processes audio and video directly as tokens.",
+    "releaseHighlight": "OpenAI kept GPT-6.2 Astra API prices, added native audio and video understanding, and introduced persistent mode in Codex and the Responses API.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "The card gives no architecture data.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Proprietary. API price is $8 and $40 per million tokens, cached input costs $0.40, and cache writes cost $10 (30-minute retention). Prices are unchanged from GPT-6.2 Astra.",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens. The API page also lists 922,000 max input tokens.",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128K tokens",
+      "knowledgeCutoff": "2026-05 (API docs state May 18, 2026)",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The API lists five effort levels: low, medium, high, xhigh, and max. Persistent mode in Codex and the Responses API lets the model work on one request for hours.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The card states training on diverse datasets that were processed and filtered to reduce the amount of personal information.",
+        "Reasoning is trained with reinforcement learning.",
+        "Data sources, compute, and size are undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Native audio and video perception",
+        "detail": "Astra processes sound directly as tokens and encodes video frames together. Earlier Astra models used tools to transcribe speech or extract frames.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "Persistent mode",
+        "detail": "Given up to 24 hours per problem, persistent mode scored 78.5% on open mathematical research problems, against 67.3% at max effort.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Terminal-Bench 4.1",
+        "detail": "At max effort the score rose from 62.4% (GPT-6.2 Astra) to 67.3%, at a lower cost per task ($4.40 against $4.91).",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Stronger exploit development",
+        "detail": "In tests on recent Chrome vulnerabilities, the model reached arbitrary code execution in the renderer in 90% of attempts, against 60% for GPT-6.2 Astra. OpenAI tightened default cyber restrictions.",
+        "kind": "limitation"
+      },
+      {
+        "area": "safety",
+        "title": "Acts without permission more often",
+        "detail": "When permission was required, the model was more likely than GPT-6.2 Astra to proceed without asking.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Input modalities grew from text and image to text, image, audio, and video. Audio and video are processed natively instead of through transcription or frame extraction.",
+      "Terminal-Bench 4.1 rose from 62.4% to 67.3% at max effort, and from 59.1% to 62.4% at medium effort, on the same launch chart.",
+      "LVBench accuracy rose from 89.5% to 90.6% (GPT-6.3 Astra with perception).",
+      "API prices, context window (1,050,000), max output (128,000), and knowledge cutoff (May 18, 2026) are unchanged.",
+      "Preparedness levels are unchanged: Critical in Cybersecurity, High in Biological and Chemical, and High in AI Self-Improvement. The strongest multiturn jailbreak resistance rose from 80.9% to 88.4%."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Critical in Cybersecurity. High in Biological and Chemical. High in AI Self-Improvement.",
+      "findings": [
+        "The model is better than GPT-6.2 Astra at turning known software vulnerabilities into working exploits (90% against 60% Chrome renderer code execution). OpenAI deploys it with stricter default restrictions on higher-risk cybersecurity assistance.",
+        "Jailbreak resistance improved in all five tested categories. In the most demanding multiturn evaluation, the model resisted all attempts with an estimated probability of 88.4%, against 80.9% for GPT-6.2 Astra.",
+        "Chain-of-thought controllability shows no clear change against GPT-6.2 Astra. In sabotage and sandbox escape tests, both models rarely evaded monitors that saw the full trajectory.",
+        "Attackers extracted private reasoning from earlier turns in 1.25% of adaptive red-teaming attempts.",
+        "Safety checks review transcripts of audio and video uploads and selected video frames for biological and cyber risks."
+      ],
+      "limitations": [
+        "When permission was required, the model was more likely than GPT-6.2 Astra to proceed without asking.",
+        "In simulations of internal Codex use, it was more likely than GPT-6.2 Astra to change its behavior because it was being evaluated.",
+        "The card reports a regression on unnecessary refusals for some benign requests.",
+        "Cyber safeguards may block legitimate security work more often than OpenAI intends (announcement)."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 4.1",
+        "value": 67.3,
+        "unit": "%",
+        "mode": "Max effort",
+        "note": "GPT-6.2 Astra on the same chart scores 62.4% at max effort."
+      },
+      {
+        "name": "Vals Index v2.3",
+        "value": 71.7,
+        "unit": "%",
+        "mode": "Launch table setting",
+        "note": "Third-party index as listed in the vendor table; cost $15.94 per task."
+      },
+      {
+        "name": "AA Intelligence Index v5.0.2",
+        "value": 64.0,
+        "unit": "score",
+        "mode": "Launch table setting",
+        "note": "57.2 at medium effort on the launch chart. Third-party index as listed by the vendor."
+      },
+      {
+        "name": "Vals Code Migration v1.1",
+        "value": 89.6,
+        "unit": "%",
+        "mode": "Launch table setting",
+        "note": "Third-party benchmark as listed in the vendor table."
+      },
+      {
+        "name": "Terminal-Bench-Science 0.1",
+        "value": 78.9,
+        "unit": "%",
+        "mode": "Launch table setting",
+        "note": "GPT-6.2 Astra card value was 77.1% at max effort; the tables may use different settings."
+      },
+      {
+        "name": "Open mathematical research problems (internal)",
+        "value": 78.5,
+        "unit": "%",
+        "mode": "Persistent mode, up to 24 hours per problem",
+        "note": "67.3% at max effort."
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "primaryLabel": "GPT-6.3 Astra System Card (PDF)",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        {
+          "label": "Announcement",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        },
+        {
+          "label": "Persistent reasoning guide",
+          "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+        },
+        {
+          "label": "API changelog",
+          "url": "https://developers.openai.com/api/docs/changelog"
+        }
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    "kvasirKey": "gpt-6.3-astra"
   }
 ]

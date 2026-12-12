@@ -12,8 +12,8 @@ const manifest: ArchiveManifest = JSON.parse(
   readFileSync(resolve(ROOT, 'src/data/archive-manifest.json'), 'utf8'),
 );
 
-test('catalog covers 64 models across all 10 independent labs with 64/64 archived sources and 26 Kvasir keys', () => {
-  assert.equal(models.length, 64);
+test('catalog covers 65 models across all 10 independent labs with 65/65 archived sources and 27 Kvasir keys', () => {
+  assert.equal(models.length, 65);
   const vendors = new Set(models.map((m) => m.vendorId));
   assert.deepEqual(
     [...vendors].sort(),
@@ -21,7 +21,7 @@ test('catalog covers 64 models across all 10 independent labs with 64/64 archive
   );
 
   const kvasirKeys = models.filter((m) => Boolean(m.kvasirKey));
-  assert.equal(kvasirKeys.length, 26);
+  assert.equal(kvasirKeys.length, 27);
 
   for (const model of models) {
     const entry = manifest.entries[model.id];
@@ -52,9 +52,12 @@ test('Claude Sonnet and Opus lineages compare cleanly across months', () => {
 });
 
 test('OpenAI, Gemini, Grok, GLM, and Kimi lineages stay chronological', () => {
-  const gptChain = getLineageChain(models, 'gpt-6-2-astra');
+  const gptChain = getLineageChain(models, 'gpt-6-3-astra');
   assert.equal(gptChain[0].id, 'gpt-4o');
-  assert.equal(gptChain[gptChain.length - 1].id, 'gpt-6-2-astra');
+  assert.equal(gptChain[gptChain.length - 1].id, 'gpt-6-3-astra');
+  for (let i = 1; i < gptChain.length; i += 1) {
+    assert.ok(gptChain[i - 1].releaseDate <= gptChain[i].releaseDate, `${gptChain[i].id} out of order`);
+  }
 
   const geminiChain = getLineageChain(models, 'gemini-4-neon');
   assert.deepEqual(

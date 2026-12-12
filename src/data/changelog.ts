@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.4.2',
+    date: '2026-12-12',
+    items: [
+      {
+        where: 'Catalog',
+        text: 'Added GPT-6.3 Astra (released 2026-12-11), the new OpenAI flagship with native audio and video input and persistent mode. GPT-6.2 Astra is now Legacy. The catalog has 65 models.',
+      },
+    ],
+  },
+  {
     version: '0.4.1',
     date: '2026-12-11',
     items: [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-12",
   "entries": {
     "gpt-4o": {
       "modelId": "gpt-4o",
@@ -766,6 +766,18 @@
       "bytes": 452975,
       "sha256": "50a83bba41f2fa6fb8df9ecb57927e54e3339ab8192eb2a60f9d06cbdc1b03f1",
       "fetchedAt": "2026-12-10",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "gpt-6-3-astra": {
+      "modelId": "gpt-6-3-astra",
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "finalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "filename": "gpt-6-3-astra.pdf",
+      "contentType": "application/pdf",
+      "bytes": 8627479,
+      "sha256": "42562edbe2cb3a90550ac051fdf20c9e5c63d50d01b350b315efe836b2a42136",
+      "fetchedAt": "2026-12-12",
       "status": "archived",
       "httpStatus": 200
     }
