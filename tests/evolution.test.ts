@@ -3,7 +3,6 @@ import test from 'node:test';
 
 import {
   compareModels,
-  computeTimelineLayout,
   formatElapsedSpan,
   formatTokens,
   getLineageChain,
@@ -154,15 +153,16 @@ test('benchmark groups preserve repeated modes and notes without merging differe
   ]);
 });
 
-test('getLineageChain walks both ancestors and descendants in chronological order', () => {
+test('getLineageChain walks linear ancestors and stops at forks', () => {
   const a = sampleModel({ id: 'm1', releaseDate: '2024-06-01', predecessorId: null });
   const b = sampleModel({ id: 'm2', releaseDate: '2025-02-01', predecessorId: 'm1' });
   const c = sampleModel({ id: 'm3', releaseDate: '2025-11-01', predecessorId: 'm2' });
-  const chain = getLineageChain([c, a, b], 'm2');
-  assert.deepEqual(chain.map((m) => m.id), ['m1', 'm2', 'm3']);
+  const d = sampleModel({ id: 'm4', releaseDate: '2025-12-01', predecessorId: 'm2' });
+  assert.deepEqual(getLineageChain([c, a, b], 'm2').map((m) => m.id), ['m1', 'm2', 'm3']);
+  assert.deepEqual(getLineageChain([d, c, a, b], 'm2').map((m) => m.id), ['m1', 'm2']);
 });
 
-test('filterModels and computeTimelineLayout work consistently', () => {
+test('filterModels filters by vendor and query consistently', () => {
   const m1 = sampleModel({ id: 'a1', vendorId: 'anthropic', releaseDate: '2024-05-01' });
   const m2 = sampleModel({
     id: 'c1',
@@ -173,8 +173,4 @@ test('filterModels and computeTimelineLayout work consistently', () => {
   });
   assert.equal(filterModels([m1, m2], { ...DEFAULT_FILTER, vendorId: 'deepseek' }).length, 1);
   assert.equal(filterModels([m1, m2], { ...DEFAULT_FILTER, query: 'deepseek' }).length, 1);
-  const layout = computeTimelineLayout([m1, m2], ['anthropic', 'deepseek']);
-  assert.equal(layout.points[0].xFraction, 0);
-  assert.equal(layout.points[1].xFraction, 1);
-  assert.equal(layout.points[1].laneIndex, 1);
 });

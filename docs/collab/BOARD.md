@@ -4,12 +4,15 @@ Mode: **Mode A** (`docs/collab/` committed blackboard). Worker delegation: **Cla
 
 ## Current Goal
 
-Finish the last structural UX blockers (**EXP-03**: Timeline density, true branching lineages, and evidence-first model dossiers) before expanding Edda with Batch 2 (~30 historical models) and the automated source scanner.
+UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fill key historical lineage gaps (**Batch 2a**, starting with the highest-impact historical anchors across major labs) using verified primary sources and SHA-256 local archiving.
 
-## Baseline (`v0.6.0`, 2026-12-13)
+## Baseline (`v0.7.0`, 2026-12-13)
 
 - **Live:** `https://edda.blinkneuron.eu/` · 65 models across 10 labs and 18 families · 65/65 archived with SHA-256 · 87 lifecycle notices across 26 models · 27 Kvasir links.
-- **Shipped:** **EXP-01** (`v0.5.0`, Generation Diff) and **EXP-02** (`v0.6.0`, four-view home, compact Catalog, cross-search compare tray, Changes index, explicit URL routing).
+- **Shipped UI Series:**
+  - **EXP-01 (`v0.5.0`):** Generation Diff with sourced changes, limitations, 47 direct pairs, and mode-preserving benchmark groups.
+  - **EXP-02 (`v0.6.0`):** Four-view home (`Catalog · Changes · Timeline · Generation Diff`), compact Catalog, cross-search compare tray, dated `Changes` index, explicit URL routing.
+  - **EXP-03 (`v0.7.0`):** Zero-overlap monthly Timeline, true branching lineages with zero false edges across all 65 dossiers, and evidence-first model pages.
 
 ## Guardrails (Controller)
 
@@ -17,7 +20,7 @@ Finish the last structural UX blockers (**EXP-03**: Timeline density, true branc
 2. **Strict zero-`unsafe-inline` CSP:** No inline `style=`, `element.style.*`, inline handlers, or `innerHTML`. Relative paths must work at `/` and `/dev/edda/`.
 3. **Zero-framework static stack:** Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas, read-only `nginx` container.
 4. **BlinkNeuron brand & Kvasir boundary:** Preserve `blinkneuron` wordmark, sibling bar (`tests/siblings.test.ts`), `bn.theme`, semantic colors (`--cyan`, `--violet`, `--sky`, `--amber`). Never blend vendor scores with Kvasir live benchmarks.
-5. **Verification gate:** `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, `npm run render:nginx`, and local Chromium checks (360, 390, 1440 px, light and dark).
+5. **Verification gate:** `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, `npm run render:nginx`, and X1-255 Chromium screen checks (`scripts/x1-run screens`).
 
 ## Active Items
 
@@ -25,9 +28,10 @@ Finish the last structural UX blockers (**EXP-03**: Timeline density, true branc
 |---|---|---|---|---|
 | EXP-01 | Generation Diff with sourced changes, limitations & benchmark modes | Explorer | APPROVED (`v0.5.0`) | [exp-01-change-index.md](exp-01-change-index.md) |
 | EXP-02 | Four-view home, compact Catalog, Changes index & URL intent | Explorer | APPROVED (`v0.6.0`) | [exp-02-home-redesign.md](exp-02-home-redesign.md) |
-| EXP-03 | Timeline crowding, true branching lineages & model dossier lead | Explorer | **REVIEW** | [exp-03-timeline-lineage.md](exp-03-timeline-lineage.md) |
+| EXP-03 | Timeline crowding, true branching lineages & model dossier lead | Explorer | APPROVED (`v0.7.0`) | [exp-03-timeline-lineage.md](exp-03-timeline-lineage.md) |
+| BATCH-2A | Highest-priority historical model cards (primary-source research + archive) | Controller | **IN PROGRESS** | `docs/research/` |
 
 ## Owner Decisions (Locked)
 
-- **2026-12-13:** Accepted EXP-01 Generation Diff (`v0.5.0`) and EXP-02 four-view home/Catalog/Changes (`v0.6.0`), including removal of flaky cross-document `@view-transition` and Catalog-first precedence for ambiguous legacy filtered links.
-- **2026-12-13:** Hold public Batch 2 expansion until EXP-03 Timeline and branching lineage fixes land; source capture and watchlist scanner remain independent.
+- **2026-12-13:** Accepted EXP-01 (`v0.5.0`), EXP-02 (`v0.6.0`), and EXP-03 (`v0.7.0`).
+- **2026-12-13:** Proceed with historical catalog expansion starting from the highest-priority missing anchors (Batch 2a).

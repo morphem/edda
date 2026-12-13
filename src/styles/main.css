@@ -799,12 +799,6 @@ code { font-family: var(--mono); font-size: 0.88em; }
   background: var(--ink);
 }
 
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
 .chip-choice {
   display: inline-flex;
   align-items: center;
@@ -849,8 +843,8 @@ code { font-family: var(--mono); font-size: 0.88em; }
 .tl-node { cursor: pointer; }
 .tl-node circle { fill: var(--raise); stroke: var(--sky); }
 .tl-node-label { fill: var(--text); font: 600 13px var(--mono); }
-.tl-node[aria-pressed="true"] circle { fill: var(--sky); }
-.tl-node[aria-pressed="true"] text { fill: var(--ink); }
+.tl-node[aria-current="true"] circle { fill: var(--sky); }
+.tl-node[aria-current="true"] text { fill: var(--ink); }
 .tl-node:focus-visible circle { stroke: var(--text); stroke-width: 3; }
 @media (max-width: 420px) {
   .timeline-mode-switch { border-radius: 1rem; }

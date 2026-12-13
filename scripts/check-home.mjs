@@ -103,13 +103,15 @@ export async function checkHome(browser, origin, csp, outDir) {
           path: join(outDir, `exp-03-${name}-${width}-${theme}.png`),
         });
         await capture03('#timeline-root', 'timeline');
-        const selected = find('.tl-node[aria-pressed="true"]');
+        const selected = find('.tl-node[aria-current="true"]');
         const scroll = find('.timeline-scroll');
         const initialOffset = await scroll.evaluate((el) => el.scrollLeft);
         await selected.click();
         assert.equal(await scroll.evaluate((el) => el.scrollLeft), initialOffset);
         assert.ok(await selected.evaluate((el) => document.activeElement === el));
+        const beforeLabel = await selected.getAttribute('aria-label');
         await tab.keyboard.press('ArrowLeft');
+        assert.notEqual(await selected.getAttribute('aria-label'), beforeLabel);
         assert.ok(await selected.evaluate((el) => document.activeElement === el));
         const cluster = find('.tl-node').filter({ hasText: /^[2-9]/ }).last();
         await cluster.focus();

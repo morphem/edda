@@ -6,6 +6,24 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.7.0',
+    date: '2026-12-13',
+    items: [
+      {
+        where: 'Timeline',
+        text: 'Replaced overlapping timeline labels with monthly release count nodes, sticky lab labels, a family selector, and a keyboard-accessible release picker that preserves focus and scroll position.',
+      },
+      {
+        where: 'Lineage Branches',
+        text: 'Separated model lineages into the direct ancestor path, parallel branches from the same parent, and direct successors, removing all false sibling-to-sibling edges across all 65 dossiers.',
+      },
+      {
+        where: 'Model Dossiers',
+        text: 'Moved primary source verification, predecessor changes, and vendor-stated limitations above the technical diagrams on every model page.',
+      },
+    ],
+  },
+  {
     version: '0.6.0',
     date: '2026-12-13',
     items: [

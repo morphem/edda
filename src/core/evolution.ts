@@ -218,35 +218,3 @@ export function compareModels(first: ModelCard, second: ModelCard): GenerationDi
     newModalitiesOut: target.specs.modalitiesOut.filter((m) => !baseOut.has(m)),
   };
 }
-
-export interface TimelinePoint {
-  model: ModelCard;
-  xFraction: number;
-  laneIndex: number;
-}
-
-export function computeTimelineLayout(
-  models: readonly ModelCard[],
-  lanes: readonly string[],
-): { minDate: string; maxDate: string; points: TimelinePoint[] } {
-  const ordered = sortChronological(models);
-  if (ordered.length === 0) {
-    return { minDate: '2024-01-01', maxDate: '2026-12-06', points: [] };
-  }
-  const minMs = parseIsoDateMs(ordered[0].releaseDate);
-  const maxMs = parseIsoDateMs(ordered[ordered.length - 1].releaseDate);
-  const span = Math.max(maxMs - minMs, 86_400_000);
-  const laneLookup = new Map(lanes.map((id, idx) => [id, idx]));
-
-  const points: TimelinePoint[] = ordered.map((model) => ({
-    model,
-    xFraction: (parseIsoDateMs(model.releaseDate) - minMs) / span,
-    laneIndex: laneLookup.get(model.vendorId) ?? 0,
-  }));
-
-  return {
-    minDate: ordered[0].releaseDate,
-    maxDate: ordered[ordered.length - 1].releaseDate,
-    points,
-  };
-}

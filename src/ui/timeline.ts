@@ -76,7 +76,7 @@ export function renderTimeline(
   for (let month = first; month <= last; month++) {
     const x = center(month);
     const year = Math.floor(month / 12);
-    const tick = { class: 'tl-axis-tick', x, 'text-anchor': 'middle' };
+    const tick = { class: 'tl-axis-tick', x, 'text-anchor': 'middle', 'aria-hidden': 'true' };
     chart.append(
       svg('line', { class: 'tl-grid', x1: x, x2: x, y1: pitch, y2: height }),
       svg('text', { ...tick, y: 15 }, monthName.format(Date.UTC(year, month % 12))),
@@ -159,10 +159,10 @@ export function renderTimeline(
     const { lab, releases } = groups[index];
     const label = lanes.find((lane) => lane.id === lab)!.label;
     const count = releases.length === 1 ? '1 release' : `${releases.length} releases`;
-    active?.setAttribute('aria-pressed', 'false');
+    active?.removeAttribute('aria-current');
     active?.setAttribute('tabindex', '-1');
     active = nodes[index];
-    active.setAttribute('aria-pressed', 'true');
+    active.setAttribute('aria-current', 'true');
     active.setAttribute('tabindex', '0');
     caption.textContent = `${label} · ${model.releaseDate.slice(0, 7)} · ${count}`;
     picker.replaceChildren(...releases.map((m) =>
@@ -174,9 +174,10 @@ export function renderTimeline(
     const row = lanes.findIndex((lane) => lane.id === lab);
     const x = center(month);
     const y = (row + 1.5) * pitch;
+    const countLabel = releases.length === 1 ? '1 release' : `${releases.length} releases`;
     const node = svg('g', {
-      class: 'tl-node', tabindex: '-1', role: 'button', 'aria-pressed': 'false',
-      'aria-label': `${lanes[row].label}, ${releases[0].releaseDate.slice(0, 7)}, ${releases.map((m) => m.name).join(', ')}`,
+      class: 'tl-node', tabindex: '-1', role: 'button',
+      'aria-label': `${lanes[row].label}, ${releases[0].releaseDate.slice(0, 7)}, ${countLabel}: ${releases.map((m) => m.name).join(', ')}`,
     },
     svg('circle', { cx: x, cy: y, r: 16 }),
     svg('text', { class: 'tl-node-label', x, y: y + 4, 'text-anchor': 'middle' }, releases.length));
@@ -188,10 +189,10 @@ export function renderTimeline(
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         select(index);
-      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
         event.preventDefault();
-        const next = index + (event.key === 'ArrowLeft' ? -1 : 1);
-        if (!nodes[next]) return;
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? nodes.length - 1 : index + (event.key === 'ArrowLeft' ? -1 : 1);
+        if (!nodes[next] || next === index) return;
         select(next);
         nodes[next].focus();
       }

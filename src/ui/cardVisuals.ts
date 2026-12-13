@@ -1,6 +1,7 @@
 import {
   CAPABILITY_TRACK_LABELS,
   CAPABILITY_TRACK_ORDER,
+  formatElapsedSpan,
   parseIsoDateMs,
   formatTokens,
   getLineageBranches,
@@ -148,7 +149,15 @@ export function renderLineageStrip(model: ModelCard, allModels: readonly ModelCa
   function card(step: ModelCard, from?: ModelCard) {
     const current = step.id === model.id;
     const days = from ? (parseIsoDateMs(step.releaseDate) - parseIsoDateMs(from.releaseDate)) / 86_400_000 : 0;
-    const span = days === 0 ? 'Same day as' : days === 1 ? '1 day after' : `${days} days after`;
+    const span = !from
+      ? ''
+      : days === 0
+        ? 'Same day as'
+        : days === 1
+          ? '1 day after'
+          : days < 45
+            ? `${days} days after`
+            : `${formatElapsedSpan(from.releaseDate, step.releaseDate)} (${days} days) after`;
     return el(
       'li',
       { class: current ? 'lineage-node lineage-node-current' : 'lineage-node', 'data-model': step.id },
@@ -179,8 +188,8 @@ export function renderLineageStrip(model: ModelCard, allModels: readonly ModelCa
     ),
     el('h3', {}, path.length > 1 ? 'Ancestor path to this model' : 'First model in this lineage'),
     el('ol', { class: 'lineage-nodes' }, ...path.map((step, i) => card(step, path[i - 1]))),
-    siblings.length ? el('h3', {}, `Parallel branches from ${parent?.name}`) : null,
-    siblings.length ? el('ul', { class: 'lineage-nodes siblings' }, ...siblings.map((step) => card(step, parent))) : null,
+    siblings.length && parent ? el('h3', {}, `Parallel branches from ${parent.name}`) : null,
+    siblings.length && parent ? el('ul', { class: 'lineage-nodes siblings' }, ...siblings.map((step) => card(step, parent))) : null,
     children.length ? el('h3', {}, `Direct successors of ${model.name}`) : null,
     children.length ? el('ul', { class: 'lineage-nodes successors' }, ...children.map((step) => card(step, model))) : null,
   );

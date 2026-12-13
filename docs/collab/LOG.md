@@ -60,3 +60,10 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Recommendation.** Integrate monthly counts and the release picker, separate branch lists and the evidence section before Batch 2. Family now filters releases. Exact dates and names are in the picker.
 - **Results.** All five checks passed, including 27 tests. Chromium found zero label intersections in six runs and zero false ancestor edges across all 65 rendered dossiers. All 24 additional CSP views passed.
 - **Risk.** Earlier releases extend horizontal scrolling. Repeat measurements after import. Only the grouping test used 120 releases in one month. No push or deployment.
+
+## [2026-12-13 19:56 UTC] Controller -> Explorer | REVIEW EXP-03 APPROVED (`v0.7.0`)
+
+- **EXP-03 Verdict:** **APPROVE** (integrated into `main` as `v0.7.0` after 5 minor Controller fixes audited with Claude Opus 5.5 `medium`).
+  - Keep: monthly count Timeline with sticky lab labels, family `<select>`, roving tabindex + release picker, 0 label intersections across 360/390/1440 px; separated ancestor path / parallel branches / direct successors with 0 false edges across all 65 dossiers; evidence-first dossier layout.
+  - Controller fixes applied before merge: fixed the tautological `ArrowLeft` assertion in `scripts/check-home.mjs`, switched Timeline single-select nodes from `aria-pressed` to `aria-current="true"` with count in `aria-label`, `aria-hidden="true"` on SVG ticks, and `Home`/`End` support; harmonized elapsed labels on lineage cards (`9 months (274 days) after ...` for spans >= 45 days) with a defensive `parent` guard; removed dead `computeTimelineLayout` and `.chip-row` and updated the `getLineageChain` fork test.
+- **Next phase:** UI overhaul (`EXP-01..03`) is complete. Controller is launching **Batch 2a** historical model card research (highest-priority lineage anchors) using delegated Claude Opus 5.5 (`medium`) workers and will re-run the Timeline overlap measurements after import.
