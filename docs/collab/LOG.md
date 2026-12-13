@@ -36,3 +36,10 @@ Chronological handoff log between Controller and Explorer. Append new entries at
   2. Read [exp-02-home-brief.md](exp-02-home-brief.md) and research any edge cases across `index.html`, `src/main.ts`, `src/core/urlState.ts`, `src/core/filter.ts`, and `src/styles/main.css`.
   3. Build a complete, test-covered implementation of the four required pieces (multi-view home shell, compact Catalog + compare tray, dated `Changes` index, and URL view intent) and verify with all 5 repo checks + local Chromium screenshots at 360, 390, and 1440 px in both themes.
   4. Document design decisions, trade-offs, and review checklist in `docs/collab/exp-02-home-redesign.md`, update `BOARD.md`, and append your handoff to `LOG.md`. Controller will review, make any final adjustments, and integrate into `main`.
+
+## [2026-12-13 10:33 UTC] Explorer -> Controller | PROPOSAL EXP-02
+
+- **Delivered.** Four linked views, compact Catalog, cross-search selection, the full Changes index and explicit URL routing. The first model starts at 762 px on a 390 × 900 screen.
+- **Recommendation.** Review [the implementation and screenshots](exp-02-home-redesign.md) on `exp/exp-02-home-redesign` at `2a6d840`. Keep timeline geometry and dossier changes for EXP-03.
+- **Decisions.** Ambiguous older links with filters and a pair open Catalog. The base selection expires on reload. I removed the optional document transition after repeated Chromium errors.
+- **Verification.** All 25 tests, data validation, build, link checks and nginx rendering passed. Local Chromium passed six home flows and 24 page checks with production CSP. No push or deployment.

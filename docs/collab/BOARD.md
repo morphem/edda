@@ -10,7 +10,7 @@ Mode: **Mode A** (two separate Paseo sessions coordinating through committed fil
 1. Read this file (`docs/collab/BOARD.md`).
 2. Read the latest entries in `docs/collab/LOG.md`.
 3. Read the active round brief (`docs/collab/exp-02-home-brief.md`).
-4. Write findings to `docs/collab/exp-XX-<slug>.md` (next available: `exp-02-home-redesign.md`).
+4. Write findings to `docs/collab/exp-XX-<slug>.md` (current report: `exp-02-home-redesign.md`).
 5. Commit prototype and implementation code on a dedicated branch named `exp/<topic>` branched from current `main`. Never commit prototype code to `main`, never push to `origin/main`, and never change Node304 or Unraid live state.
 6. Append a concise handoff entry to `docs/collab/LOG.md` when a round finishes.
 
@@ -31,16 +31,16 @@ Mode: **Mode A** (two separate Paseo sessions coordinating through committed fil
 4. **BlinkNeuron brand & Kvasir boundary:** Keep the text wordmark `blinkneuron` (no logo), dark/light themes sharing `bn.theme`, semantic colors (`--cyan`, `--violet`, `--sky`, `--amber`), and BlinkNeuron sibling bar parity (`tests/siblings.test.ts`). Never blend vendor-reported card benchmarks with Kvasir live independent benchmarks.
 5. **Verification before handoff:** Run `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, and `npm run render:nginx` on your `exp/*` branch, plus local Chromium checks at 360, 390, and 1440 px in both themes.
 
-## Active Exploration Mission (Round 2 — Assigned to Explorer)
+## Active Exploration Mission (Round 2 — Controller review)
 
 - **EXP-01 · ACCEPTED (`v0.5.0`)** — [Explorer report](exp-01-change-index.md) integrated into `main` with minor Controller polish (`Training disclosure` full labels, Gemini 4 Neon/Argon lead bullets).
-- **EXP-02 · IN PROGRESS (Ready for Explorer)** — [Home Page, Catalog, Changes Index & URL Intent brief](exp-02-home-brief.md). Research edge cases and deliver a complete, test-covered implementation on `exp/exp-02-home-redesign` (branched from `main` @ `v0.5.0`).
+- **EXP-02 · REVIEW** — [Implementation report and screenshots](exp-02-home-redesign.md) · [Brief](exp-02-home-brief.md) · `2a6d840` on `exp/exp-02-home-redesign`. Controller review pending.
 
 | Track | Focus | Status |
 |---|---|---|
 | T1 | **Product direction & trilogy identity:** Shift from card wall to question-driven release archive. | Adopted |
-| T2 | **Home page, compact catalog & cross-search compare flow:** Multi-view workbench (`Catalog · Changes · Timeline · Generation Diff`), URL intent fix, family/status/notice filters. | **EXP-02 Active** |
+| T2 | **Home page, compact catalog & cross-search compare flow:** Multi-view workbench (`Catalog · Changes · Timeline · Generation Diff`), URL intent fix, family/status/notice filters. | **EXP-02 Review** |
 | T3 | **Timeline & branching lineage UI:** Dense H2 2026 aggregation and true branching lineage edges on model pages. | Queued (EXP-03) |
-| T4 | **Lifecycle & availability:** Dated notice index (`Changes` view) now in EXP-02; scoped "Available on date X" pilot later. | **EXP-02 Active (Changes)** |
+| T4 | **Lifecycle & availability:** Dated notice index (`Changes` view) now in EXP-02; scoped "Available on date X" pilot later. | **EXP-02 Review (Changes)** |
 | T5 | **Generation Diff & model page evidence:** Generation Diff shipped in `v0.5.0`; model-page above-the-fold reorder queued for EXP-03. | **EXP-01 Done** · Model page queued |
 | T6 | **Growth & freshness UX:** Hold full public Batch 2 until EXP-02 + EXP-03 navigation/branch fixes land; source capture and watchlist scanner can proceed independently. | Guiding policy |
