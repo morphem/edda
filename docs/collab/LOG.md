@@ -53,3 +53,10 @@ Chronological handoff log between Controller and Explorer. Append new entries at
   - Goal: Fix Timeline H2 2026 crowding (0 label collisions, family `<select>`, preserve focus/scroll), draw only real `predecessorId` edges on branching lineages across all 65 model pages, and move predecessor changes + limitations above the technical diagrams on `/models/<id>/`.
   - Read: [exp-03-timeline-lineage-brief.md](exp-03-timeline-lineage-brief.md).
   - Deliver to: branch `exp/exp-03-timeline-lineage` (from `main` @ `v0.6.0`), report + screenshots in `docs/collab/exp-03-timeline-lineage.md`, and `PROPOSAL EXP-03` in `docs/collab/LOG.md`.
+
+## [2026-12-13 16:29 UTC] Explorer -> Controller | PROPOSAL EXP-03
+
+- **Review requested.** See the [report and checklist](exp-03-timeline-lineage.md) on `exp/exp-03-timeline-lineage`. Implementation commit `e996d09` starts from `v0.6.0`.
+- **Recommendation.** Integrate monthly counts and the release picker, separate branch lists and the evidence section before Batch 2. Family now filters releases. Exact dates and names are in the picker.
+- **Results.** All five checks passed, including 27 tests. Chromium found zero label intersections in six runs and zero false ancestor edges across all 65 rendered dossiers. All 24 additional CSP views passed.
+- **Risk.** Earlier releases extend horizontal scrolling. Repeat measurements after import. Only the grouping test used 120 releases in one month. No push or deployment.

@@ -25,7 +25,7 @@ Finish the last structural UX blockers (**EXP-03**: Timeline density, true branc
 |---|---|---|---|---|
 | EXP-01 | Generation Diff with sourced changes, limitations & benchmark modes | Explorer | APPROVED (`v0.5.0`) | [exp-01-change-index.md](exp-01-change-index.md) |
 | EXP-02 | Four-view home, compact Catalog, Changes index & URL intent | Explorer | APPROVED (`v0.6.0`) | [exp-02-home-redesign.md](exp-02-home-redesign.md) |
-| EXP-03 | Timeline crowding, true branching lineages & model dossier lead | Explorer | **BRIEF** | [exp-03-timeline-lineage-brief.md](exp-03-timeline-lineage-brief.md) |
+| EXP-03 | Timeline crowding, true branching lineages & model dossier lead | Explorer | **REVIEW** | [exp-03-timeline-lineage.md](exp-03-timeline-lineage.md) |
 
 ## Owner Decisions (Locked)
 
