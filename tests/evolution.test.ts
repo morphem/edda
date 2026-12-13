@@ -9,6 +9,7 @@ import {
   getLineageChain,
 } from '../src/core/evolution.ts';
 import { DEFAULT_FILTER, filterModels } from '../src/core/filter.ts';
+import { buildComparePresets } from '../src/ui/comparator.ts';
 import type { ModelCard } from '../src/core/types.ts';
 
 function sampleModel(overrides: Partial<ModelCard>): ModelCard {
@@ -94,7 +95,7 @@ test('formatTokens formats thousands, millions, and undisclosed cleanly', () => 
   assert.equal(formatTokens(2_000_000), '2M');
 });
 
-test('compareModels always orients earlier -> later and computes unlocks + benchmark deltas', () => {
+test('compareModels always orients earlier -> later and computes unlocks and groups vendor results', () => {
   const v1 = sampleModel({ id: 'sonnet-a', name: 'Sonnet A', releaseDate: '2025-02-24' });
   const v2 = sampleModel({
     id: 'sonnet-b',
@@ -124,7 +125,33 @@ test('compareModels always orients earlier -> later and computes unlocks + bench
   assert.deepEqual(diff.newModalitiesIn, ['pdf']);
   assert.equal(diff.unlockedCapabilities.length, 2);
   assert.equal(diff.sharedBenchmarks.length, 1);
-  assert.equal(diff.sharedBenchmarks[0].delta, 16.2);
+  assert.deepEqual(diff.sharedBenchmarks[0].base, v1.benchmarks);
+  assert.deepEqual(diff.sharedBenchmarks[0].target, v2.benchmarks);
+});
+
+test('release pairs follow parent links across branches and same-day releases', () => {
+  const parent = sampleModel({ id: 'p' });
+  const a = sampleModel({ id: 'a', predecessorId: 'p' });
+  const b = sampleModel({ id: 'b', predecessorId: 'p', releaseDate: '2025-02-02' });
+  const pairs = buildComparePresets([parent, a, b]);
+  assert.deepEqual(pairs.map((pair) => [pair.baseId, pair.targetId]), [['p', 'b'], ['p', 'a']]);
+  assert.equal(compareModels(a, parent).base, parent);
+});
+
+test('benchmark groups preserve repeated modes and notes without merging different units or versions', () => {
+  const v1 = sampleModel({});
+  const run = v1.benchmarks[0];
+  v1.benchmarks.push({ ...run, mode: 'With tools', note: 'Second run' });
+  const v2 = sampleModel({
+    id: 'test-v2',
+    releaseDate: '2025-03-01',
+    benchmarks: [{ ...run, unit: 'score' }, { ...run, name: run.name + '+' }],
+  });
+  assert.deepEqual(compareModels(v1, v2).sharedBenchmarks, []);
+  v2.benchmarks.push(run, { ...run, mode: undefined });
+  assert.deepEqual(compareModels(v2, v1).sharedBenchmarks, [
+    { name: run.name, base: v1.benchmarks, target: v2.benchmarks.slice(2) },
+  ]);
 });
 
 test('getLineageChain walks both ancestors and descendants in chronological order', () => {

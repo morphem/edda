@@ -1,34 +1,100 @@
-import { compareModels, formatTokens, sortChronological } from '../core/evolution.ts';
-import type { CapabilitySupport, ModelCard } from '../core/types.ts';
-import { badge, clear, el, svg, type SemanticTone } from './dom.ts';
+import { compareModels, sortNewestFirst, type GenerationDiff } from '../core/evolution.ts';
+import type { CapabilitySupport, ModelCard, VendorBenchmark } from '../core/types.ts';
+import { TIMELINE_LANES } from './timeline.ts';
+import { badge, clear, el, extLink, type SemanticTone } from './dom.ts';
 
-export interface ComparePreset {
-  label: string;
-  baseId: string;
-  targetId: string;
+export function buildComparePresets(models: readonly ModelCard[]) {
+  const byId = new Map(models.map((model) => [model.id, model]));
+  return sortNewestFirst(models).flatMap((target) => {
+    const base = target.predecessorId && byId.get(target.predecessorId);
+    if (!base) return [];
+    return [{
+      label: `${base.name} → ${target.name}`,
+      baseId: base.id,
+      targetId: target.id,
+    }];
+  });
 }
 
-export function buildComparePresets(models: readonly ModelCard[]): ComparePreset[] {
-  const byFamily = new Map<string, ModelCard[]>();
-  for (const model of sortChronological(models)) {
-    const list = byFamily.get(model.familyId) ?? [];
-    list.push(model);
-    byFamily.set(model.familyId, list);
-  }
-
-  const presets: ComparePreset[] = [];
-  for (const [, list] of byFamily) {
-    if (list.length >= 2) {
-      const first = list[0];
-      const last = list[list.length - 1];
-      presets.push({
-        label: `${first.familyName}: ${first.shortName} → ${last.shortName}`,
-        baseId: first.id,
-        targetId: last.id,
-      });
+function modelPicker(id: string, models: readonly ModelCard[], selected: string) {
+  const select = el('select', { id, class: 'select-control' });
+  for (const lane of TIMELINE_LANES) {
+    const group = el('optgroup', { label: lane.label });
+    for (const model of models) {
+      if (model.vendorId !== lane.id) continue;
+      group.append(el('option', { value: model.id, selected: model.id === selected }, `${model.name} (${model.releaseDate})`));
     }
+    if (group.childElementCount) select.append(group);
   }
-  return presets.slice(0, 6);
+  return select;
+}
+
+function sourceLine(model: ModelCard) {
+  return el('p', { class: 'diff-source muted' },
+    extLink(`${model.name} ↗`, model.source.primaryUrl),
+    ` · Verified ${model.source.verifiedAt} · `,
+    el('a', { href: `./models/${model.id}/#sources-heading`, 'aria-label': `All sources for ${model.name}` }, 'All sources'),
+  );
+}
+
+function releaseSummary(diff: GenerationDiff, direct: boolean) {
+  const { base, target } = diff;
+  const changes = direct ? target.deltaFromPredecessor : [];
+  const heading = direct ? `${base.name} → ${target.name}` : `${base.name} and ${target.name}`;
+  const relation = direct ? 'Direct successor' : diff.sameFamily ? 'Same family' : 'Different families';
+  const summary = el('section', { class: 'diff-summary' },
+    el('p', { class: 'eyebrow' }, `${relation} · ${diff.elapsedLabel}`),
+    el('h3', {}, heading),
+  );
+  if (changes.length) {
+    summary.append(
+      el('div', { class: 'diff-columns' },
+        el('div', { class: 'diff-change' }, el('h4', {}, 'What changed'), el('p', {}, changes[0])),
+        el('div', { class: 'diff-limit' }, el('h4', {}, `${target.shortName} limitation`),
+          el('p', {}, target.safety.limitations[0] ?? 'Undisclosed')),
+      ),
+    );
+    if (changes.length > 1) {
+      summary.append(el('details', {},
+        el('summary', {}, `More release notes (${changes.length - 1})`),
+        el('ul', { class: 'bullet-list' }, ...changes.slice(1).map((text) => el('li', {}, text))),
+      ));
+    }
+  } else {
+    summary.append(el('div', { class: 'diff-columns' }, ...[base, target].map((model) =>
+      el('div', { class: 'diff-change' },
+        el('h4', {}, model.name), el('p', {}, model.releaseHighlight),
+        el('p', {}, el('strong', {}, 'Limitation · '), model.safety.limitations[0] ?? 'Undisclosed'),
+      ),
+    )));
+  }
+  summary.append(el('div', { class: 'diff-sources' }, sourceLine(base), sourceLine(target)));
+  return summary;
+}
+
+function vendorResults(diff: GenerationDiff) {
+  const { base, target, sharedBenchmarks } = diff;
+  const section = el('section', { class: 'diff-panel' },
+    el('h3', {}, 'Vendor-reported benchmarks'),
+    el('p', { class: 'muted' }, sharedBenchmarks.length
+      ? 'These results share a test name and unit. Methods and effort can differ. Check the notes before you compare scores.'
+      : 'No entries in these two benchmark lists share an exact name and unit. Check each card for separate results.'),
+  );
+  const runs = (model: ModelCard, entries: VendorBenchmark[]) => el('div', { class: 'diff-runs' },
+    el('h4', {}, model.name),
+    ...entries.map((run) => el('div', {},
+      el('strong', {}, `${run.value}${run.unit === '%' ? '%' : ' ' + run.unit}`),
+      ` · ${run.mode || 'Mode undisclosed'}`,
+      run.note ? el('p', { class: 'muted' }, run.note) : null,
+    )),
+  );
+  for (const group of sharedBenchmarks) {
+    section.append(el('details', {},
+      el('summary', {}, group.name),
+      el('div', { class: 'diff-columns' }, runs(base, group.base), runs(target, group.target)),
+    ));
+  }
+  return section;
 }
 
 const SUPPORT_LABEL: Record<CapabilitySupport, string> = {
@@ -51,133 +117,65 @@ export function renderComparator(
   onChange: (nextA: string, nextB: string) => void,
   onShare: () => void,
 ): void {
-  clear(container);
-  const ordered = sortChronological(models);
-  const byId = new Map(ordered.map((m) => [m.id, m]));
-  const first = byId.get(selectedA) ?? ordered[0];
-  const second = byId.get(selectedB) ?? ordered[ordered.length - 1];
+  const ordered = sortNewestFirst(models);
+  const first = ordered.find((m) => m.id === selectedA) ?? ordered.at(-1);
+  const second = ordered.find((m) => m.id === selectedB) ?? ordered[0];
   if (!first || !second) return;
-
-  const presets = buildComparePresets(ordered);
-
-  // Quick lineage jump presets
-  if (presets.length > 0) {
-    const presetRow = el(
-      'div',
-      { class: 'preset-row', role: 'group', 'aria-label': 'Quick lineage comparisons' },
-      el('span', { class: 'eyebrow preset-label' }, 'Lineage jumps'),
-      ...presets.map((preset) => {
-        const active =
-          (first.id === preset.baseId && second.id === preset.targetId) ||
-          (first.id === preset.targetId && second.id === preset.baseId);
-        const btn = el(
-          'button',
-          {
-            class: active ? 'button preset-button preset-active' : 'button preset-button',
-            type: 'button',
-          },
-          preset.label,
-        );
-        btn.addEventListener('click', () => onChange(preset.baseId, preset.targetId));
-        return btn;
-      }),
-    );
-    container.appendChild(presetRow);
+  const previous = container.contains(document.activeElement) ? document.activeElement?.id : null;
+  clear(container);
+  const selectA = modelPicker('compare-a', ordered, first.id);
+  const selectB = modelPicker('compare-b', ordered, second.id);
+  const pairs = el('select', { id: 'release-pair', class: 'select-control' },
+    el('option', { value: '', selected: true, disabled: true }, 'Select a release pair'),
+  );
+  for (const pair of buildComparePresets(models)) {
+    const active = (pair.baseId === first.id && pair.targetId === second.id)
+      || (pair.baseId === second.id && pair.targetId === first.id);
+    pairs.append(el('option', { value: pair.targetId, selected: active }, pair.label));
   }
-
-  // Model pickers
-  const selectA = buildSelect('compare-a', 'Base model (earlier)', ordered, first.id);
-  const selectB = buildSelect('compare-b', 'Target model (later)', ordered, second.id);
+  pairs.addEventListener('change', () => {
+    const target = ordered.find((model) => model.id === pairs.value);
+    if (target?.predecessorId) onChange(target.predecessorId, target.id);
+  });
   selectA.addEventListener('change', () => onChange(selectA.value, selectB.value));
   selectB.addEventListener('change', () => onChange(selectA.value, selectB.value));
-
-  const swapBtn = el('button', { class: 'button', type: 'button' }, 'Swap');
-  swapBtn.addEventListener('click', () => onChange(selectB.value, selectA.value));
-
-  const shareBtn = el('button', { class: 'button primary-button', type: 'button' }, 'Copy diff link');
-  shareBtn.addEventListener('click', onShare);
-
-  container.appendChild(
-    el(
-      'div',
-      { class: 'compare-controls' },
-      el('label', { class: 'field-group' }, el('span', { class: 'eyebrow' }, 'Model A'), selectA),
-      el('label', { class: 'field-group' }, el('span', { class: 'eyebrow' }, 'Model B'), selectB),
-      el('div', { class: 'compare-buttons' }, swapBtn, shareBtn),
-    ),
-  );
+  const share = el('button', { class: 'button primary-button', type: 'button' }, 'Copy diff link');
+  share.disabled = first.id === second.id;
+  share.addEventListener('click', onShare);
+  const field = (label: string, select: HTMLSelectElement) =>
+    el('div', { class: 'field-group' }, el('label', { class: 'eyebrow', for: select.id }, label), select);
+  container.append(el('div', { class: 'compare-controls' },
+    field('Model A', selectA), field('Model B', selectB), field('Direct successors', pairs), share,
+  ));
+  // Restore focus after a keyboard selection.
+  if (previous) document.getElementById(previous)?.focus({ preventScroll: true });
 
   if (first.id === second.id) {
-    container.appendChild(
-      el('p', { class: 'muted compare-notice' }, 'Pick two different models to inspect their generational diff.'),
-    );
+    container.append(el('p', { role: 'status' }, 'Select two different models.'));
     return;
   }
 
   const diff = compareModels(first, second);
-
-  // Elapsed banner
-  const summaryCards = el(
-    'div',
-    { class: 'diff-summary-grid' },
-    el(
-      'article',
-      { class: 'stat-card' },
-      el('p', { class: 'eyebrow' }, 'Time span'),
-      el('p', { class: 'stat-value' }, diff.elapsedLabel),
-      el('p', { class: 'muted' }, `${diff.base.releaseDate} → ${diff.target.releaseDate}`),
-    ),
-    el(
-      'article',
-      { class: 'stat-card' },
-      el('p', { class: 'eyebrow' }, 'Capability unlocks'),
-      el('p', { class: 'stat-value stat-cyan' }, String(diff.unlockedCapabilities.length)),
-      el(
-        'p',
-        { class: 'muted' },
-        diff.unlockedCapabilities.length > 0
-          ? diff.unlockedCapabilities.map((c) => c.label).slice(0, 2).join(' · ')
-          : 'Same tracked capability tier',
-      ),
-    ),
-    el(
-      'article',
-      { class: 'stat-card' },
-      el('p', { class: 'eyebrow' }, 'Context scaling'),
-      el(
-        'p',
-        { class: 'stat-value stat-sky' },
-        diff.contextRatio != null ? `${Number(diff.contextRatio.toFixed(1))}×` : 'N/A',
-      ),
-      el(
-        'p',
-        { class: 'muted' },
-        `${formatTokens(diff.base.specs.contextWindowTokens)} → ${formatTokens(diff.target.specs.contextWindowTokens)}`,
-      ),
-    ),
-    el(
-      'article',
-      { class: 'stat-card' },
-      el('p', { class: 'eyebrow' }, 'Shared benchmarks'),
-      el('p', { class: 'stat-value' }, String(diff.sharedBenchmarks.length)),
-      el('p', { class: 'muted' }, 'Vendor-reported in both cards'),
-    ),
-  );
-  container.appendChild(summaryCards);
+  const gains = diff.unlockedCapabilities.length;
+  const losses = diff.capabilityDeltas.filter((row) => row.direction === 'lost').length;
+  const direct = diff.target.predecessorId === diff.base.id;
+  const context = diff.contextRatio == null ? 'Undisclosed' : `${Number(diff.contextRatio.toFixed(2))}×`;
+  container.append(releaseSummary(diff, direct));
 
   // Capability evolution track matrix
   const capSection = el(
-    'section',
-    { class: 'diff-panel', 'aria-labelledby': 'diff-cap-heading' },
-    el('h3', { id: 'diff-cap-heading' }, 'Evolutionary capability tracks'),
-    el('p', { class: 'muted' }, `Verified capabilities moving from ${diff.base.name} to ${diff.target.name}.`),
+    'details', { class: 'diff-panel' },
+    el('summary', {}, 'Capability tracks · ', direct
+      ? `${gains} gained · ${losses} reduced`
+      : `${gains + losses} of ${diff.capabilityDeltas.length} differ`),
+    el('p', { class: 'muted' }, `${diff.base.name} → ${diff.target.name}`),
     el(
       'div',
       { class: 'cap-diff-grid' },
       ...diff.capabilityDeltas.map((row) =>
         el(
           'div',
-          { class: `cap-diff-row cap-diff-${row.direction}` },
+          { class: direct ? `cap-diff-row cap-diff-${row.direction}` : 'cap-diff-row' },
           el('span', { class: 'cap-diff-label' }, row.label),
           el(
             'div',
@@ -185,9 +183,9 @@ export function renderComparator(
             badge(SUPPORT_LABEL[row.base], SUPPORT_TONE[row.base]),
             el('span', { class: 'muted', 'aria-hidden': 'true' }, '→'),
             badge(SUPPORT_LABEL[row.target], SUPPORT_TONE[row.target]),
-            row.direction === 'gained'
-              ? badge('Unlocked', 'cyan')
-              : row.direction === 'lost'
+            direct && row.direction === 'gained'
+              ? badge('Increased', 'cyan')
+              : direct && row.direction === 'lost'
                 ? badge('Reduced', 'violet')
                 : null,
           ),
@@ -206,8 +204,10 @@ export function renderComparator(
     ['Context window', diff.base.specs.contextLabel, diff.target.specs.contextLabel, diff.base.specs.contextWindowTokens !== diff.target.specs.contextWindowTokens],
     ['Max output', diff.base.specs.outputLabel, diff.target.specs.outputLabel, diff.base.specs.maxOutputTokens !== diff.target.specs.maxOutputTokens],
     ['Knowledge cutoff', diff.base.specs.knowledgeCutoff, diff.target.specs.knowledgeCutoff, diff.base.specs.knowledgeCutoff !== diff.target.specs.knowledgeCutoff],
-    ['Input modalities', diff.base.specs.modalitiesIn.join(', '), diff.target.specs.modalitiesIn.join(', '), diff.newModalitiesIn.length > 0],
+    ['Input modalities', diff.base.specs.modalitiesIn.join(', '), diff.target.specs.modalitiesIn.join(', '), diff.newModalitiesIn.length > 0 || diff.base.specs.modalitiesIn.length !== diff.target.specs.modalitiesIn.length],
+    ['Output modalities', diff.base.specs.modalitiesOut.join(', '), diff.target.specs.modalitiesOut.join(', '), diff.newModalitiesOut.length > 0 || diff.base.specs.modalitiesOut.length !== diff.target.specs.modalitiesOut.length],
     ['Reasoning control', diff.base.specs.reasoningNote, diff.target.specs.reasoningNote, diff.base.specs.reasoningMode !== diff.target.specs.reasoningMode],
+    ['Training disclosure', diff.base.specs.trainingDisclosure, diff.target.specs.trainingDisclosure, diff.base.specs.trainingDisclosure !== diff.target.specs.trainingDisclosure],
     ['Safety posture', `${diff.base.safety.framework} · ${diff.base.safety.level}`, `${diff.target.safety.framework} · ${diff.target.safety.level}`, diff.base.safety.level !== diff.target.safety.level],
   ];
 
@@ -245,13 +245,11 @@ export function renderComparator(
     ),
   );
   container.appendChild(
-    el('section', { class: 'diff-panel' }, el('h3', {}, 'Technical specification diff'), specTable),
+    el('details', { class: 'diff-panel' },
+      el('summary', {}, `Technical specifications · Context ratio ${context}`), specTable),
   );
 
-  // Shared vendor-reported benchmark shifts (SVG slope/bar comparison)
-  if (diff.sharedBenchmarks.length > 0) {
-    container.appendChild(renderBenchmarkDiffChart(diff.base, diff.target, diff.sharedBenchmarks));
-  }
+  container.append(vendorResults(diff));
 
   // Open full model pages footer
   container.appendChild(
@@ -271,97 +269,7 @@ export function renderComparator(
 
 function formatSpecCell(text: string): Node {
   if (/^undisclosed/i.test(text.trim())) {
-    return badge(text, 'amber');
+    return badge(text === 'undisclosed' ? 'Undisclosed' : text, 'amber');
   }
   return document.createTextNode(text);
-}
-
-function buildSelect(id: string, ariaLabel: string, models: readonly ModelCard[], selectedId: string): HTMLSelectElement {
-  const select = el('select', { id, class: 'select-control', 'aria-label': ariaLabel });
-  for (const model of models) {
-    const option = el('option', { value: model.id, selected: model.id === selectedId }, `${model.name} (${model.releaseDate})`);
-    select.appendChild(option);
-  }
-  return select;
-}
-
-function renderBenchmarkDiffChart(
-  base: ModelCard,
-  target: ModelCard,
-  rows: ReadonlyArray<{
-    name: string;
-    unit: '%' | 'elo' | 'score';
-    baseValue: number;
-    targetValue: number;
-    delta: number;
-    baseMode?: string;
-    targetMode?: string;
-  }>,
-): HTMLElement {
-  const width = 840;
-  const labelW = 265;
-  const barW = 390;
-  const rowH = 52;
-  const height = rows.length * rowH + 24;
-
-  const chart = svg('svg', {
-    class: 'bench-diff-svg',
-    viewBox: `0 0 ${width} ${height}`,
-    role: 'img',
-    'aria-label': `Vendor-reported benchmark shift from ${base.name} to ${target.name}`,
-  });
-
-  rows.forEach((row, idx) => {
-    const y = 14 + idx * rowH;
-    const maxScale = row.unit === '%' ? 100 : Math.max(row.baseValue, row.targetValue, 100);
-    const xBase = Math.round(labelW + (row.baseValue / maxScale) * barW);
-    const xTarget = Math.round(labelW + (row.targetValue / maxScale) * barW);
-    const gained = row.delta >= 0;
-    const shortName = row.name.length > 32 ? `${row.name.slice(0, 31)}…` : row.name;
-
-    const labelEl = svg('text', { class: 'bench-label', x: 0, y: y + 18 }, shortName);
-    labelEl.appendChild(svg('title', {}, row.name));
-    chart.appendChild(labelEl);
-    chart.appendChild(svg('line', { class: 'bench-track', x1: labelW, y1: y + 14, x2: labelW + barW, y2: y + 14 }));
-    chart.appendChild(
-      svg('line', {
-        class: gained ? 'bench-span-gain' : 'bench-span-loss',
-        x1: Math.min(xBase, xTarget),
-        y1: y + 14,
-        x2: Math.max(xBase, xTarget),
-        y2: y + 14,
-      }),
-    );
-    chart.appendChild(svg('circle', { class: 'bench-dot-base', cx: xBase, cy: y + 14, r: 5.5 }));
-    chart.appendChild(svg('circle', { class: gained ? 'bench-dot-gain' : 'bench-dot-loss', cx: xTarget, cy: y + 14, r: 6 }));
-
-    const suffix = row.unit === '%' ? '%' : '';
-    const sign = row.delta > 0 ? '+' : '';
-    chart.appendChild(
-      svg(
-        'text',
-        { class: gained ? 'bench-delta-gain' : 'bench-delta-loss', x: labelW + barW + 14, y: y + 18 },
-        `${row.baseValue}${suffix} → ${row.targetValue}${suffix} (${sign}${row.delta}${suffix})`,
-      ),
-    );
-  });
-
-  return el(
-    'section',
-    { class: 'diff-panel' },
-    el('h3', {}, 'Vendor-reported benchmark shift'),
-    el(
-      'p',
-      { class: 'muted' },
-      'Scores come directly from each official card and may use different harnesses or effort levels. Compare live independent scores on Kvasir.',
-    ),
-    el('div', { class: 'bench-scroll' }, chart),
-    el(
-      'ul',
-      { class: 'legend', 'aria-label': 'Benchmark chart key' },
-      el('li', { 'data-tone': 'dim' }, `Hollow dot: ${base.shortName}`),
-      el('li', { 'data-tone': 'cyan' }, `Filled cyan dot: ${target.shortName} gain`),
-      el('li', { 'data-tone': 'violet' }, `Filled violet dot: ${target.shortName} drop`),
-    ),
-  );
 }

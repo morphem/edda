@@ -127,14 +127,24 @@ export interface CapabilityDelta {
   direction: 'gained' | 'unchanged' | 'lost';
 }
 
-export interface BenchmarkDelta {
+export interface BenchmarkGroup {
   name: string;
-  unit: VendorBenchmark['unit'];
-  baseValue: number;
-  targetValue: number;
-  delta: number;
-  baseMode?: string;
-  targetMode?: string;
+  base: VendorBenchmark[];
+  target: VendorBenchmark[];
+}
+
+// Keep every run. A shared title and unit cannot establish equivalent test conditions.
+function groupBenchmarks(base: VendorBenchmark[], target: VendorBenchmark[]): BenchmarkGroup[] {
+  const groups = new Map<string, BenchmarkGroup>();
+  for (const side of ['base', 'target'] as const) {
+    for (const run of side === 'base' ? base : target) {
+      const key = JSON.stringify([run.name, run.unit]);
+      const group = groups.get(key) ?? { name: run.name, base: [], target: [] };
+      group[side].push(run);
+      groups.set(key, group);
+    }
+  }
+  return [...groups.values()].filter((group) => group.base.length && group.target.length);
 }
 
 export interface GenerationDiff {
@@ -148,16 +158,17 @@ export interface GenerationDiff {
   outputRatio: number | null;
   capabilityDeltas: CapabilityDelta[];
   unlockedCapabilities: CapabilityDelta[];
-  sharedBenchmarks: BenchmarkDelta[];
+  sharedBenchmarks: BenchmarkGroup[];
   newModalitiesIn: string[];
   newModalitiesOut: string[];
 }
 
 export function compareModels(first: ModelCard, second: ModelCard): GenerationDiff {
-  // Always orient base = earlier release, target = later release when dates differ.
+  // A predecessor can share a release date with its successor.
   const firstMs = parseIsoDateMs(first.releaseDate);
   const secondMs = parseIsoDateMs(second.releaseDate);
-  const [base, target] = firstMs <= secondMs ? [first, second] : [second, first];
+  const reverse = firstMs > secondMs || (firstMs === secondMs && first.predecessorId === second.id);
+  const [base, target] = reverse ? [second, first] : [first, second];
 
   const elapsedDays = Math.round((parseIsoDateMs(target.releaseDate) - parseIsoDateMs(base.releaseDate)) / 86_400_000);
   const contextRatio =
@@ -183,22 +194,6 @@ export function compareModels(first: ModelCard, second: ModelCard): GenerationDi
     };
   });
 
-  const baseBenchByName = new Map(base.benchmarks.map((b) => [normalizeBenchKey(b.name), b]));
-  const sharedBenchmarks: BenchmarkDelta[] = [];
-  for (const targetBench of target.benchmarks) {
-    const baseBench = baseBenchByName.get(normalizeBenchKey(targetBench.name));
-    if (!baseBench || baseBench.unit !== targetBench.unit) continue;
-    sharedBenchmarks.push({
-      name: targetBench.name,
-      unit: targetBench.unit,
-      baseValue: baseBench.value,
-      targetValue: targetBench.value,
-      delta: Number((targetBench.value - baseBench.value).toFixed(1)),
-      baseMode: baseBench.mode,
-      targetMode: targetBench.mode,
-    });
-  }
-
   const baseIn = new Set(base.specs.modalitiesIn);
   const baseOut = new Set(base.specs.modalitiesOut);
 
@@ -213,14 +208,10 @@ export function compareModels(first: ModelCard, second: ModelCard): GenerationDi
     outputRatio,
     capabilityDeltas,
     unlockedCapabilities: capabilityDeltas.filter((item) => item.direction === 'gained'),
-    sharedBenchmarks,
+    sharedBenchmarks: groupBenchmarks(base.benchmarks, target.benchmarks),
     newModalitiesIn: target.specs.modalitiesIn.filter((m) => !baseIn.has(m)),
     newModalitiesOut: target.specs.modalitiesOut.filter((m) => !baseOut.has(m)),
   };
-}
-
-function normalizeBenchKey(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
 
 export interface TimelinePoint {
