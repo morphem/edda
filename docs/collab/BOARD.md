@@ -6,9 +6,9 @@ Mode: **Mode A** (`docs/collab/` committed blackboard). Worker delegation: **Cla
 
 UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fill key historical lineage gaps (**Batch 2a**, starting with the highest-impact historical anchors across major labs) using verified primary sources and SHA-256 local archiving.
 
-## Baseline (`v0.7.0`, 2026-12-13)
+## Baseline (`v0.8.0`, 2026-12-13)
 
-- **Live:** `https://edda.blinkneuron.eu/` · 65 models across 10 labs and 18 families · 65/65 archived with SHA-256 · 87 lifecycle notices across 26 models · 27 Kvasir links.
+- **Live:** `https://edda.blinkneuron.eu/` · 80 models across 10 labs and 18 families · 80/80 archived with SHA-256 · 138 lifecycle notices across 39 models · 27 Kvasir links.
 - **Shipped UI Series:**
   - **EXP-01 (`v0.5.0`):** Generation Diff with sourced changes, limitations, 47 direct pairs, and mode-preserving benchmark groups.
   - **EXP-02 (`v0.6.0`):** Four-view home (`Catalog · Changes · Timeline · Generation Diff`), compact Catalog, cross-search compare tray, dated `Changes` index, explicit URL routing.
@@ -29,7 +29,7 @@ UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fil
 | EXP-01 | Generation Diff with sourced changes, limitations & benchmark modes | Explorer | APPROVED (`v0.5.0`) | [exp-01-change-index.md](exp-01-change-index.md) |
 | EXP-02 | Four-view home, compact Catalog, Changes index & URL intent | Explorer | APPROVED (`v0.6.0`) | [exp-02-home-redesign.md](exp-02-home-redesign.md) |
 | EXP-03 | Timeline crowding, true branching lineages & model dossier lead | Explorer | APPROVED (`v0.7.0`) | [exp-03-timeline-lineage.md](exp-03-timeline-lineage.md) |
-| BATCH-2A | Highest-priority historical model cards (primary-source research + archive) | Controller | **IN PROGRESS** | `docs/research/` |
+| BATCH-2A | Highest-priority historical model cards (15 cards, 80/80 archived) | Controller | **DONE (`v0.8.0`)** | `docs/research/batch2a-*.md` |
 
 ## Owner Decisions (Locked)
 

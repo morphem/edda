@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.8.0',
+    date: '2026-12-13',
+    items: [
+      {
+        where: 'Catalog (Batch 2a)',
+        text: 'Added fifteen historical landmark model cards across Anthropic, OpenAI, Google, xAI, and Zhipu AI: Claude 3 Opus, Claude 3.5 Sonnet (Oct 2024), Claude Sonnet 4, Claude Opus 4.5, Claude Opus 4.8, OpenAI o1, GPT-4.5, GPT-4.1, OpenAI o4-mini, GPT-5.2 Thinking, Gemini 1.5 Pro, Gemini 2.0 Flash, Gemini 2.5 Flash, Grok 4.1, and GLM-4.5. The catalog now covers 80 models with 80/80 primary sources archived.',
+      },
+      {
+        where: 'Lineage & Availability',
+        text: 'Linked eleven existing cards to their newly added predecessors (closing major 2024–2026 gaps across Opus, Sonnet, GPT/o-series, Gemini Pro/Flash, Grok, and GLM) and expanded sourced availability history to 138 notices across 39 models.',
+      },
+    ],
+  },
+  {
     version: '0.7.0',
     date: '2026-12-13',
     items: [
