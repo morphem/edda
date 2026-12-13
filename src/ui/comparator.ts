@@ -207,7 +207,7 @@ export function renderComparator(
     ['Input modalities', diff.base.specs.modalitiesIn.join(', '), diff.target.specs.modalitiesIn.join(', '), diff.newModalitiesIn.length > 0 || diff.base.specs.modalitiesIn.length !== diff.target.specs.modalitiesIn.length],
     ['Output modalities', diff.base.specs.modalitiesOut.join(', '), diff.target.specs.modalitiesOut.join(', '), diff.newModalitiesOut.length > 0 || diff.base.specs.modalitiesOut.length !== diff.target.specs.modalitiesOut.length],
     ['Reasoning control', diff.base.specs.reasoningNote, diff.target.specs.reasoningNote, diff.base.specs.reasoningMode !== diff.target.specs.reasoningMode],
-    ['Training disclosure', diff.base.specs.trainingDisclosure, diff.target.specs.trainingDisclosure, diff.base.specs.trainingDisclosure !== diff.target.specs.trainingDisclosure],
+    ['Training disclosure', formatDisclosure(diff.base.specs.trainingDisclosure), formatDisclosure(diff.target.specs.trainingDisclosure), diff.base.specs.trainingDisclosure !== diff.target.specs.trainingDisclosure],
     ['Safety posture', `${diff.base.safety.framework} · ${diff.base.safety.level}`, `${diff.target.safety.framework} · ${diff.target.safety.level}`, diff.base.safety.level !== diff.target.safety.level],
   ];
 
@@ -267,9 +267,15 @@ export function renderComparator(
   );
 }
 
+function formatDisclosure(level: ModelCard['specs']['trainingDisclosure']): string {
+  if (level === 'detailed') return 'Detailed disclosure';
+  if (level === 'partial') return 'Partial disclosure';
+  return 'Undisclosed';
+}
+
 function formatSpecCell(text: string): Node {
   if (/^undisclosed/i.test(text.trim())) {
-    return badge(text === 'undisclosed' ? 'Undisclosed' : text, 'amber');
+    return badge(text, 'amber');
   }
   return document.createTextNode(text);
 }

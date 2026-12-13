@@ -5451,9 +5451,9 @@
         "Human red teaming found that Argon met child safety launch thresholds."
       ],
       "limitations": [
-        "The model can hallucinate.",
         "Some requests can be slow or time out.",
-        "Some knowledge domains can have older coverage than the stated cutoff."
+        "Some knowledge domains can have older coverage than the stated cutoff.",
+        "The model can hallucinate."
       ]
     },
     "benchmarks": [
@@ -7500,8 +7500,8 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Google adapted Neon from Carbon. The Carbon card bases Carbon on Argon, so the Argon comparisons below also apply.",
       "Neon adds xhigh and changes the default from the medium level of Argon to high.",
+      "Google adapted Neon from Carbon. The Carbon card bases Carbon on Argon, so the Argon comparisons below also apply.",
       "On the same GraphWalks context band and F1 metric, the scores are 84.2% for Argon and 95.2% for Neon. Each used its maximum documented thinking setting.",
       "Google reports higher general capability than Argon in its material capability change assessment. The increase was below the threshold for a full new assessment."
     ],
@@ -7514,9 +7514,9 @@
         "Google reports additional safeguards against harmful dual-use requests and continued work on resistance to misuse."
       ],
       "limitations": [
-        "The model can hallucinate.",
+        "The card identifies jailbreak resistance and indirect prompt injection resistance as ongoing work.",
         "Some knowledge domains may be older than March 2026.",
-        "The card identifies jailbreak resistance and indirect prompt injection resistance as ongoing work."
+        "The model can hallucinate."
       ]
     },
     "benchmarks": [

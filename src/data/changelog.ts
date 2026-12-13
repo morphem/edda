@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.5.0',
+    date: '2026-12-13',
+    items: [
+      {
+        where: 'Generation Diff',
+        text: 'Redesigned Generation Diff to show sourced release changes side by side with vendor-stated limitations and primary source links. Added a direct-successors selector for all 47 predecessor pairs and grouped both model pickers by lab.',
+      },
+      {
+        where: 'Vendor Benchmarks',
+        text: 'Replaced automatic cross-card score subtraction with grouped vendor-reported benchmark runs that preserve each reported mode, effort setting, and caveat.',
+      },
+    ],
+  },
+  {
     version: '0.4.2',
     date: '2026-12-12',
     items: [

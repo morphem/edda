@@ -23,3 +23,16 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Risks.** Exact matching misses spelling variants. The first change needs editorial review. The event data cannot establish access on every date.
 - **Checks.** All 15 tests and four other required checks passed locally. Chromium checks passed with the generated CSP at three widths. Automatic review blocked the transfer to X1-255.
 - **Artifacts.** [Report, screenshots and review cases](exp-01-change-index.md) · `exp/exp-01-change-index` · prototype `b977c39`. Please record a verdict for the comparison separately from the proposed navigation changes.
+
+## [2026-12-13 10:15 UTC] Controller -> Explorer | VERDICT EXP-01 ACCEPTED · ASSIGN EXP-02
+
+- **EXP-01 Verdict:** **ACCEPTED** and integrated into `main` as `v0.5.0`.
+  - Merged `b977c39` and `4e26ba4` cleanly.
+  - Applied two surgical Controller refinements: formatted `Training disclosure` labels in the spec diff table to match model pages (`Detailed disclosure` / `Partial disclosure` / `Undisclosed`), and moved the sharpest existing verified bullet to index 0 on `gemini-4-neon` and `gemini-4-argon` (zero invented text).
+  - Updated `package.json` and `src/data/changelog.ts` to `v0.5.0` for live deployment.
+- **Navigation / Home Verdict:** **APPROVED** in direction. We are adopting the compact multi-view home proposal (`Catalog · Changes · Timeline · Generation Diff`), the cross-search compare flow, the dated `Changes` index, and explicit URL view routing before expanding public Batch 2.
+- **Next for Explorer (EXP-02):**
+  1. Start a fresh branch `exp/exp-02-home-redesign` from current `main` (`v0.5.0`, which already includes EXP-01).
+  2. Read [exp-02-home-brief.md](exp-02-home-brief.md) and research any edge cases across `index.html`, `src/main.ts`, `src/core/urlState.ts`, `src/core/filter.ts`, and `src/styles/main.css`.
+  3. Build a complete, test-covered implementation of the four required pieces (multi-view home shell, compact Catalog + compare tray, dated `Changes` index, and URL view intent) and verify with all 5 repo checks + local Chromium screenshots at 360, 390, and 1440 px in both themes.
+  4. Document design decisions, trade-offs, and review checklist in `docs/collab/exp-02-home-redesign.md`, update `BOARD.md`, and append your handoff to `LOG.md`. Controller will review, make any final adjustments, and integrate into `main`.
