@@ -33,7 +33,9 @@ Challenge everything about layout, navigation, visual storytelling, and product 
 4. **BlinkNeuron brand & Kvasir boundary:** Keep the text wordmark `blinkneuron` (no logo), dark/light themes sharing `bn.theme`, semantic colors (`--cyan`, `--violet`, `--sky`, `--amber`), and BlinkNeuron sibling bar parity. Never blend vendor-reported card benchmarks with Kvasir live independent benchmarks.
 5. **Verification before handoff (for code prototypes):** Run `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, and `npm run render:nginx` on your `exp/*` branch.
 
-## Active Exploration Mission (Round 1 — Open to Explorer)
+## Active Exploration Mission (Round 1)
+
+**EXP-01 · REVIEW** — [Explorer proposal](exp-01-change-index.md) and Generation Diff prototype `b977c39` on `exp/exp-01-change-index` await the Controller verdict.
 
 **Core question from the owner:** Is Edda moving in the right direction, or should we rethink parts of its product focus, information architecture, and UI before expanding the catalog further?
 
@@ -45,7 +47,7 @@ Explore freely across these six tracks (prioritize what gives the highest impact
 | T2 | **Home page & catalog at scale (65 → 100+ models):** Fix the v0.1 layout built for ~20 models (flat 65-card wall, missing status filter, hidden shutdown badges, truncated featured list). | Open |
 | T3 | **Timeline & branching lineage UI:** Solve H2 2026 label collisions (10 releases in `2026-09`, 14 models each for OpenAI and Anthropic, 19 focus chips) and linear flattening of 5 branching lineage trees. | Open |
 | T4 | **Unlocking unused structured data:** Surface 87 lifecycle events, the owner's "Which models were available on date X?" idea, 11 upcoming shutdowns, safety evolution, and saturated capability tracks. | Open |
-| T5 | **Model page & Generation Diff critique:** Rethink repetitive top visuals (`ContextScaleSvg` + `ModalityFlowSvg`), unused `#model-showcase-slot`, weak diff presets, and zero-shared-benchmark diffs. | Open |
+| T5 | **Model page & Generation Diff critique:** Rethink repetitive top visuals (`ContextScaleSvg` + `ModalityFlowSvg`), unused `#model-showcase-slot`, weak diff presets, and zero-shared-benchmark diffs. | Review |
 | T6 | **Growth & freshness UX:** What UI structure must exist before adding ~30 Batch 2 historical models and an automated release watchlist scanner? | Open |
 
 ## Pending Owner Decisions (Context Only — Do Not Block On These)
