@@ -60,70 +60,171 @@ try {
       </svg>
     </button>
   </div>
-  <nav class="masthead-nav" aria-label="Edda sections">
-    <a href="#featured">Latest cards</a>
-    <a href="#timeline">Timeline</a>
-    <a href="#compare">Generation Diff</a>
-    <a href="#catalog">All models</a>
+  <nav class="masthead-nav home-nav" aria-label="Edda views">
+    <a href="#catalog" data-view="catalog" aria-current="page">Catalog</a>
+    <a href="#changes" data-view="changes">Changes</a>
+    <a href="#timeline" data-view="timeline">Timeline</a>
+    <a href="#compare" data-view="compare">Generation Diff</a>
   </nav>
 </header>
 
-<div class="jump-strip-shell">
-  <div class="page-width jump-strip" id="home-jump-strip" aria-label="Quick family and model navigation"></div>
-</div>
+<main id="main" class="page-width home" tabindex="-1">
+  <header class="archive-heading">
+    <div class="hero-title">
+      <h1 id="hero-title">Edda</h1>
+      <span class="myth">
+        <button
+          class="myth-trigger"
+          id="myth-trigger"
+          type="button"
+          interestfor="edda-myth"
+          popovertarget="edda-myth"
+          popovertargetaction="show"
+          aria-label="Why Edda?"
+          aria-expanded="false"
+        >?</button>
+        <div class="myth-card" id="edda-myth" popover="hint" role="tooltip">
+          <strong>Edda</strong> is the Old Norse written canon of poems and lore. Here Edda preserves official AI Model Cards and System Cards so you can inspect technical disclosures and measure capability leaps across time.
+        </div>
+      </span>
+      <button class="version-link" id="version-link" type="button" hidden></button>
+    </div>
+    <p class="archive-metrics" id="archive-metrics"></p>
+  </header>
+  <noscript><p>Enable JavaScript to browse the archive and compare models.</p></noscript>
 
-<main id="main" class="page-width" tabindex="-1">
-  <section class="hero hero-with-art" aria-labelledby="hero-title">
-    <img class="hero-art hero-art-dark" src="./src/assets/edda-hero-dark.webp" alt="" width="1280" height="704" loading="lazy" fetchpriority="high">
-    <img class="hero-art hero-art-light" src="./src/assets/edda-hero-light.webp" alt="" width="1280" height="704" loading="lazy" fetchpriority="high">
-    <div class="hero-content">
-      <p class="eyebrow">BlinkNeuron AI canon · Primary source archive</p>
-      <div class="hero-title">
-        <h1 id="hero-title">Edda</h1>
-        <span class="myth">
-          <button
-            class="myth-trigger"
-            id="myth-trigger"
-            type="button"
-            interestfor="edda-myth"
-            popovertarget="edda-myth"
-            popovertargetaction="show"
-            aria-label="Why Edda?"
-            aria-expanded="false"
-          >?</button>
-          <div class="myth-card" id="edda-myth" popover="hint" role="tooltip">
-            <strong>Edda</strong> is the Old Norse written canon of poems and lore. Here Edda preserves official AI Model Cards and System Cards so you can inspect technical disclosures and measure capability leaps across time.
+  <section id="catalog" class="home-view" aria-labelledby="catalog-title">
+    <h2 class="visually-hidden" id="catalog-title">Catalog</h2>
+    <search aria-label="Model cards">
+      <label class="catalog-search" for="model-query">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <span>Search</span>
+        <input id="model-query" type="search" maxlength="80" placeholder="Model or family" autocapitalize="none" spellcheck="false">
+      </label>
+    </search>
+    <div id="compare-tray" class="compare-tray" hidden>
+      <p id="tray-message" role="status"></p>
+      <button class="text-button" type="button" id="tray-search">Search</button>
+      <button class="button" type="button" id="tray-clear">Clear</button>
+    </div>
+    <div class="archive-highlights" id="archive-highlights"></div>
+    <search class="catalog-tools" aria-label="Catalog filters">
+      <div class="filter-row">
+        <div class="field-group">
+          <label for="lab">Lab</label>
+          <select class="select-control" id="lab"></select>
+        </div>
+        <div class="field-group">
+          <label for="family">Family</label>
+          <select class="select-control" id="family"></select>
+        </div>
+        <div class="field-group">
+          <label for="model-status">Status</label>
+          <select class="select-control" id="model-status">
+            <option value="all">All statuses</option>
+            <option value="current">Current</option>
+            <option value="legacy">Legacy</option>
+            <option value="deprecated">Deprecated</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sort">Sort by</label>
+          <select class="select-control" id="sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="context">Largest context</option>
+          </select>
+        </div>
+      </div>
+      <details id="more-filters">
+        <summary>More filters<span id="extra-count"></span></summary>
+        <div class="filter-row">
+          <div class="field-group">
+            <label for="notices">Notices</label>
+            <select class="select-control" id="notices">
+              <option value="all">All models</option>
+              <option value="any">Has notices</option>
+              <option value="upcoming">Upcoming change</option>
+            </select>
           </div>
-        </span>
-        <button class="version-link" id="version-link" type="button" hidden></button>
+          <div class="field-group">
+            <label for="weights">Weights</label>
+            <select class="select-control" id="weights">
+              <option value="all">All weights</option>
+              <option value="proprietary">Proprietary</option>
+              <option value="open-weights">Open Weights</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="reasoning">Reasoning</label>
+            <select class="select-control" id="reasoning">
+              <option value="all">All modes</option>
+              <option value="adaptive-effort">Adaptive effort</option>
+              <option value="hybrid-toggle">Hybrid toggle</option>
+              <option value="fixed-cot">Fixed chain-of-thought</option>
+              <option value="none">Non-reasoning</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="disclosure">Training disclosure</label>
+            <select class="select-control" id="disclosure">
+              <option value="all">All levels</option>
+              <option value="detailed">Detailed</option>
+              <option value="partial">Partial</option>
+              <option value="undisclosed">Undisclosed</option>
+            </select>
+          </div>
+        </div>
+      </details>
+      <div class="catalog-actions">
+        <label for="featured"><input type="checkbox" id="featured"> Featured</label>
+        <button class="text-button" id="reset-filters" type="button">Reset filters</button>
       </div>
-      <p class="hero-description">
-        The written canon of LLM Model Cards and System Cards. Inspect architecture, parameters, training notes, safety posture, and generational capability jumps before older cards vanish from vendor sites.
-      </p>
-      <div class="hero-metrics" id="hero-metrics" aria-label="Archive summary"></div>
-      <div class="hero-actions-row">
-        <a class="button primary-button" href="#timeline">Explore timeline</a>
-        <a class="button" href="#compare">Compare generations</a>
-        <a class="button" href="https://kvasir.blinkneuron.eu/#map" target="_blank" rel="noopener noreferrer">Live benchmarks on Kvasir ↗</a>
-      </div>
+    </search>
+    <p id="catalog-count" class="muted" role="status"></p>
+    <div class="catalog-results">
+      <table class="catalog-table" id="catalog-table">
+        <caption class="visually-hidden">Model cards and scheduled changes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Model / family</th>
+            <th scope="col">Released</th>
+            <th scope="col">Status</th>
+            <th scope="col">Next change</th>
+            <th scope="col">Compare</th>
+          </tr>
+        </thead>
+        <tbody id="catalog-rows"></tbody>
+      </table>
     </div>
   </section>
 
-  <section id="featured" class="page-section" aria-labelledby="featured-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Recent &amp; notable releases</p>
-        <h2 id="featured-title">Featured model cards</h2>
-        <p class="muted">Open a full technical dossier in one click, or compare against any model across families.</p>
+  <section id="changes" class="home-view" aria-labelledby="changes-title" hidden>
+    <h2 id="changes-title">Changes</h2>
+    <p id="coverage"></p>
+    <p class="muted">Missing notices do not prove continuous access. A scheduled date does not confirm that a change took effect.</p>
+    <search class="filter-row" aria-label="Notice filters">
+      <div class="field-group">
+        <label for="service">Service</label>
+        <select class="select-control" id="service"></select>
       </div>
-    </div>
-    <div class="featured-grid" id="featured-grid"></div>
+      <div class="field-group">
+        <label for="change-lab">Lab</label>
+        <select class="select-control" id="change-lab"></select>
+      </div>
+    </search>
+    <p id="notice-count" class="muted" role="status"></p>
+    <h3>Upcoming scheduled notices</h3>
+    <ol id="upcoming" class="notice-list"></ol>
+    <h3>Past documented changes</h3>
+    <ol id="past" class="notice-list"></ol>
   </section>
 
-  <section id="timeline" class="page-section" aria-labelledby="timeline-title">
+  <section id="timeline" class="home-view" hidden aria-labelledby="timeline-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Evolutionary benchmark</p>
         <h2 id="timeline-title">Chronological release timeline</h2>
         <p class="muted">Switch between lab swimlanes or one unified axis, highlight any lineage, and click any release to inspect or compare.</p>
       </div>
@@ -131,7 +232,7 @@ try {
     <div id="timeline-root" class="stage-panel"></div>
   </section>
 
-  <section id="compare" class="page-section" aria-labelledby="compare-title">
+  <section id="compare" class="home-view" hidden aria-labelledby="compare-title">
     <div class="section-heading">
       <div>
         <h2 id="compare-title">Generation Diff</h2>
@@ -142,19 +243,6 @@ try {
     <p class="toast" id="status" role="status" aria-atomic="true"></p>
   </section>
 
-  <section id="catalog" class="page-section" aria-labelledby="catalog-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Full library</p>
-        <h2 id="catalog-title">Browse all model cards</h2>
-        <p class="muted" id="catalog-count" aria-live="polite"></p>
-      </div>
-      <button class="button" id="reset-filters" type="button">Reset filters</button>
-    </div>
-    <div class="filter-bar" id="filter-bar"></div>
-    <div class="catalog-grid" id="catalog-grid"></div>
-    <noscript><p>Enable JavaScript to search, plot the timeline, and compare model cards interactively.</p></noscript>
-  </section>
 </main>
 
 <footer class="site-footer page-width">

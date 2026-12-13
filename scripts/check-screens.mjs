@@ -7,9 +7,9 @@
 // nginx.generated.conf to every document, and checks the home page plus representative model pages
 // in dark desktop, light desktop, and 390 px mobile viewports. Also tests timeline view toggle,
 // cross-family comparison jump, and verifies zero console/CSP errors or horizontal overflow.
-import { spawn } from 'node:child_process';
+import { preview } from 'vite';
+import { checkHome } from './check-home.mjs';
 import { mkdirSync, readFileSync } from 'node:fs';
-import { createServer } from 'node:net';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -19,28 +19,8 @@ mkdirSync(outDir, { recursive: true });
 const csp = readFileSync('nginx.generated.conf', 'utf8').match(/Content-Security-Policy "([^"]+)"/)?.[1];
 if (!csp) throw new Error('No Content-Security-Policy in nginx.generated.conf. Run `npm run render:nginx` first.');
 
-const port = await new Promise((resolve) => {
-  const server = createServer().listen(0, '127.0.0.1', () => {
-    const { port: free } = server.address();
-    server.close(() => resolve(free));
-  });
-});
-const origin = `http://127.0.0.1:${port}`;
-const preview = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
-  stdio: 'ignore',
-});
-
-async function waitForServer() {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    try {
-      if ((await fetch(origin)).ok) return;
-    } catch {
-      // Server not ready yet.
-    }
-    await new Promise((resolve) => setTimeout(resolve, 200));
-  }
-  throw new Error('vite preview did not start.');
-}
+const server = await preview({ preview: { host: '127.0.0.1', port: 0, headers: { 'Content-Security-Policy': csp } } });
+const origin = new URL(server.resolvedUrls.local[0]).origin;
 
 const VIEWS = [
   { name: 'desktop-dark', width: 1600, height: 1000, theme: 'dark' },
@@ -61,17 +41,11 @@ const PAGES = [
 const failures = [];
 let browser;
 try {
-  await waitForServer();
   browser = await chromium.launch();
+  await checkHome(browser, origin, csp, outDir);
   for (const view of VIEWS) {
     const context = await browser.newContext({ viewport: { width: view.width, height: view.height } });
     await context.addInitScript((theme) => localStorage.setItem('bn.theme', theme), view.theme);
-    await context.route('**/*', async (route) => {
-      if (route.request().resourceType() !== 'document') return route.continue();
-      const response = await route.fetch();
-      await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': csp } });
-    });
-
     for (const page of PAGES) {
       const tab = await context.newPage();
       const errors = [];
@@ -96,15 +70,12 @@ try {
 
       // Verify interactive timeline unified/swimlane switch on desktop dark home
       if (page.name === 'home' && view.name === 'desktop-dark') {
-        const unifiedRadio = tab.locator('input[name="timeline-mode"][value="unified"]');
-        if (await unifiedRadio.count()) {
-          await unifiedRadio.check({ force: true });
-          const unifiedSvg = await tab.locator('.timeline-svg').count();
-          if (unifiedSvg === 0) failures.push('home desktop-dark: unified timeline SVG did not render');
-          await tab.locator('#timeline').scrollIntoViewIfNeeded();
-          await tab.screenshot({ path: join(outDir, 'home-unified-timeline-dark.png'), fullPage: false });
-          await tab.locator('input[name="timeline-mode"][value="lanes"]').check({ force: true });
-        }
+        await tab.locator('.home-nav [data-view=timeline]').click();
+        await tab.locator('label:has([name="timeline-mode"][value="unified"])').click();
+        await tab.locator('.tl-unified-axis').waitFor({ state: 'attached' });
+        await tab.locator('#timeline').scrollIntoViewIfNeeded();
+        await tab.screenshot({ path: join(outDir, 'home-unified-timeline-dark.png'), fullPage: false });
+        await tab.locator('label:has([name="timeline-mode"][value="lanes"])').click();
       }
       const label = `${page.name} ${view.name}`;
       if (errors.length) failures.push(`${label}: ${errors.length} console or CSP error(s): ${errors[0]}`);
@@ -117,7 +88,7 @@ try {
   }
 } finally {
   await browser?.close();
-  preview.kill();
+  server.httpServer.close();
 }
 
 if (failures.length) {
