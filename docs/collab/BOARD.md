@@ -1,46 +1,33 @@
 # Edda — Dual-Agent Collaboration Board
 
-Mode: **Mode A** (two separate Paseo sessions coordinating through committed files in `docs/collab/`).
+Mode: **Mode A** (`docs/collab/` committed blackboard). Worker delegation: **Claude Opus 5.5 (`medium`)** via Paseo (`xreal/skills/dual-agent/SKILL.md` §4).
 
-- **Controller:** Guardrails, data verification, code review, CI/deploy, and integration into `main`.
-- **Explorer (creative agent):** Open-ended product critique, information architecture, UI/UX exploration, and interactive prototypes/implementations on `exp/*` branches.
+## Current Goal
 
-## Session Start Protocol
+Finish the last structural UX blockers (**EXP-03**: Timeline density, true branching lineages, and evidence-first model dossiers) before expanding Edda with Batch 2 (~30 historical models) and the automated source scanner.
 
-1. Read this file (`docs/collab/BOARD.md`).
-2. Read the latest entries in `docs/collab/LOG.md`.
-3. Read the active round brief (`docs/collab/exp-02-home-brief.md`).
-4. Write findings to `docs/collab/exp-XX-<slug>.md` (current report: `exp-02-home-redesign.md`).
-5. Commit prototype and implementation code on a dedicated branch named `exp/<topic>` branched from current `main`. Never commit prototype code to `main`, never push to `origin/main`, and never change Node304 or Unraid live state.
-6. Append a concise handoff entry to `docs/collab/LOG.md` when a round finishes.
+## Baseline (`v0.6.0`, 2026-12-13)
 
-## Current Baseline (`v0.5.0`, 2026-12-13)
+- **Live:** `https://edda.blinkneuron.eu/` · 65 models across 10 labs and 18 families · 65/65 archived with SHA-256 · 87 lifecycle notices across 26 models · 27 Kvasir links.
+- **Shipped:** **EXP-01** (`v0.5.0`, Generation Diff) and **EXP-02** (`v0.6.0`, four-view home, compact Catalog, cross-search compare tray, Changes index, explicit URL routing).
 
-- **Production:** `https://edda.blinkneuron.eu/` (preview: `https://lab.prawdzik.eu/dev/edda/`).
-- **Catalog:** 65 verified models across 10 labs and 18 families (`2024-05-13` GPT-4o to `2026-12-11` GPT-6.3 Astra).
-- **Archive:** 65 / 65 primary vendor sources archived locally with SHA-256 hashes in `src/data/archive-manifest.json`.
-- **Lifecycle data:** 87 sourced availability events across 26 models (including 11 scheduled shutdowns or removals between `2026-12-15` and `2027-04-27`).
-- **Ecosystem bridge:** 27 models linked bidirectionally with Kvasir (`public/kvasir-map.json`).
-- **Latest integrated work:** **EXP-01 ACCEPTED & MERGED (`v0.5.0`)** — Generation Diff now shows sourced release changes beside limitations, primary source links, all 47 direct-successor pairs, lab-grouped pickers, and mode-preserving grouped vendor benchmarks.
+## Guardrails (Controller)
 
-## Non-Negotiable Guardrails
+1. **Primary-source truth:** Every claim cites an official HTTPS source with `verifiedAt`; never invent specs or scores; keep undisclosed fields explicit (`Undisclosed`).
+2. **Strict zero-`unsafe-inline` CSP:** No inline `style=`, `element.style.*`, inline handlers, or `innerHTML`. Relative paths must work at `/` and `/dev/edda/`.
+3. **Zero-framework static stack:** Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas, read-only `nginx` container.
+4. **BlinkNeuron brand & Kvasir boundary:** Preserve `blinkneuron` wordmark, sibling bar (`tests/siblings.test.ts`), `bn.theme`, semantic colors (`--cyan`, `--violet`, `--sky`, `--amber`). Never blend vendor scores with Kvasir live benchmarks.
+5. **Verification gate:** `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, `npm run render:nginx`, and local Chromium checks (360, 390, 1440 px, light and dark).
 
-1. **Primary-source truth:** Every claim cites an official HTTPS vendor source with `verifiedAt`. Never invent specs, cutoff dates, or scores. Keep undisclosed fields explicit (`Undisclosed`).
-2. **Strict zero-`unsafe-inline` CSP:** Never add inline `style="..."`, `element.style.*`, inline event handlers, or `innerHTML`. Keep relative paths working at both `/` and `/dev/edda/`.
-3. **Static zero-framework stack:** Vite 6, TypeScript 5, vanilla DOM/SVG/Canvas, zero frontend framework, zero backend, read-only `nginx` container.
-4. **BlinkNeuron brand & Kvasir boundary:** Keep the text wordmark `blinkneuron` (no logo), dark/light themes sharing `bn.theme`, semantic colors (`--cyan`, `--violet`, `--sky`, `--amber`), and BlinkNeuron sibling bar parity (`tests/siblings.test.ts`). Never blend vendor-reported card benchmarks with Kvasir live independent benchmarks.
-5. **Verification before handoff:** Run `npm test`, `npm run validate:data`, `npm run build`, `npm run check:links`, and `npm run render:nginx` on your `exp/*` branch, plus local Chromium checks at 360, 390, and 1440 px in both themes.
+## Active Items
 
-## Active Exploration Mission (Round 2 — Controller review)
+| ID | Topic | Owner | Status | Artifact |
+|---|---|---|---|---|
+| EXP-01 | Generation Diff with sourced changes, limitations & benchmark modes | Explorer | APPROVED (`v0.5.0`) | [exp-01-change-index.md](exp-01-change-index.md) |
+| EXP-02 | Four-view home, compact Catalog, Changes index & URL intent | Explorer | APPROVED (`v0.6.0`) | [exp-02-home-redesign.md](exp-02-home-redesign.md) |
+| EXP-03 | Timeline crowding, true branching lineages & model dossier lead | Explorer | **BRIEF** | [exp-03-timeline-lineage-brief.md](exp-03-timeline-lineage-brief.md) |
 
-- **EXP-01 · ACCEPTED (`v0.5.0`)** — [Explorer report](exp-01-change-index.md) integrated into `main` with minor Controller polish (`Training disclosure` full labels, Gemini 4 Neon/Argon lead bullets).
-- **EXP-02 · REVIEW** — [Implementation report and screenshots](exp-02-home-redesign.md) · [Brief](exp-02-home-brief.md) · `2a6d840` on `exp/exp-02-home-redesign`. Controller review pending.
+## Owner Decisions (Locked)
 
-| Track | Focus | Status |
-|---|---|---|
-| T1 | **Product direction & trilogy identity:** Shift from card wall to question-driven release archive. | Adopted |
-| T2 | **Home page, compact catalog & cross-search compare flow:** Multi-view workbench (`Catalog · Changes · Timeline · Generation Diff`), URL intent fix, family/status/notice filters. | **EXP-02 Review** |
-| T3 | **Timeline & branching lineage UI:** Dense H2 2026 aggregation and true branching lineage edges on model pages. | Queued (EXP-03) |
-| T4 | **Lifecycle & availability:** Dated notice index (`Changes` view) now in EXP-02; scoped "Available on date X" pilot later. | **EXP-02 Review (Changes)** |
-| T5 | **Generation Diff & model page evidence:** Generation Diff shipped in `v0.5.0`; model-page above-the-fold reorder queued for EXP-03. | **EXP-01 Done** · Model page queued |
-| T6 | **Growth & freshness UX:** Hold full public Batch 2 until EXP-02 + EXP-03 navigation/branch fixes land; source capture and watchlist scanner can proceed independently. | Guiding policy |
+- **2026-12-13:** Accepted EXP-01 Generation Diff (`v0.5.0`) and EXP-02 four-view home/Catalog/Changes (`v0.6.0`), including removal of flaky cross-document `@view-transition` and Catalog-first precedence for ambiguous legacy filtered links.
+- **2026-12-13:** Hold public Batch 2 expansion until EXP-03 Timeline and branching lineage fixes land; source capture and watchlist scanner remain independent.

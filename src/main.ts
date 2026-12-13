@@ -20,6 +20,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const state = readLocation();
 let baseId: string | null = null;
 let selectedTimelineId: string | null = defaults.compareB;
+let explicitNavigation = false;
 
 function setOptions(id: string, all: string, items: [string, string][]) {
   byId(id).replaceChildren(el('option', { value: 'all' }, all),
@@ -54,7 +55,7 @@ function syncUrl() {
 }
 
 const query = byId<HTMLInputElement>('model-query');
-const featured = byId<HTMLInputElement>('featured');
+const featured = byId<HTMLInputElement>('featured-only');
 const filters = {
   vendorId: 'lab', familyId: 'family', status: 'model-status', sort: 'sort',
   weights: 'weights', reasoning: 'reasoning', disclosure: 'disclosure', notices: 'notices',
@@ -63,14 +64,17 @@ const filterKeys = Object.keys(filters) as (keyof typeof filters)[];
 
 function updateTray() {
   const base = baseId ? MODEL_BY_ID.get(baseId) : null;
+  const message = base ? `Base: ${base.name} — select a second model to compare.` : '';
   byId('compare-tray').hidden = !base;
-  byId('tray-message').textContent = base ? `Base: ${base.name} — select a second model to compare.` : '';
+  byId('tray-message').textContent = message;
+  byId('tray-status').textContent = message;
   for (const button of document.querySelectorAll<HTMLButtonElement>('#catalog-rows button')) {
     const model = MODEL_BY_ID.get(button.dataset.model!)!;
     const selected = model === base;
     button.textContent = selected ? 'Clear base' : base ? 'Compare now' : 'Compare';
     button.setAttribute('aria-label', `${button.textContent} · ${model.name}`);
-    button.setAttribute('aria-pressed', String(selected));
+    if (selected) button.dataset.base = 'true';
+    else delete button.dataset.base;
   }
 }
 
@@ -127,7 +131,9 @@ byId('catalog-rows').addEventListener('click', (event) => {
   if (!button) return;
   const id = button.dataset.model!;
   if (baseId && baseId !== id) {
-    location.hash = encodeUrlState({ ...state, view: 'compare', compareA: baseId, compareB: id });
+    const nextHash = encodeUrlState({ ...state, view: 'compare', compareA: baseId, compareB: id });
+    if (nextHash !== location.hash) explicitNavigation = true;
+    location.hash = nextHash;
     baseId = null;
   } else {
     baseId = baseId === id ? null : id;
@@ -162,7 +168,9 @@ function showTimeline() {
     },
     onSelectCompare(slot, id) {
       selectedTimelineId = id;
-      location.hash = encodeUrlState({ ...state, view: 'compare', [slot === 'a' ? 'compareA' : 'compareB']: id });
+      const nextHash = encodeUrlState({ ...state, view: 'compare', [slot === 'a' ? 'compareA' : 'compareB']: id });
+      if (nextHash !== location.hash) explicitNavigation = true;
+      location.hash = nextHash;
     },
   });
 }
@@ -215,8 +223,18 @@ document.querySelector('.skip-link')?.addEventListener('click', (event) => {
   byId('main').focus();
 });
 
+document.addEventListener('click', (event) => {
+  const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+  const href = anchor?.getAttribute('href');
+  if (href && href !== '#main' && href !== location.hash) {
+    explicitNavigation = true;
+  }
+});
+
 window.addEventListener('hashchange', () => {
   if (location.hash === '#main') return;
+  const shouldResetPosition = explicitNavigation;
+  explicitNavigation = false;
   const next = readLocation();
   state.view = next.view;
   switch (next.view) {
@@ -232,8 +250,10 @@ window.addEventListener('hashchange', () => {
       break;
   }
   showView();
-  document.querySelector<HTMLAnchorElement>('.home-nav [aria-current]')?.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  if (shouldResetPosition) {
+    document.querySelector<HTMLAnchorElement>('.home-nav [aria-current]')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 });
 
 showView();

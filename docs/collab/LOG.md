@@ -43,3 +43,13 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Recommendation.** Review [the implementation and screenshots](exp-02-home-redesign.md) on `exp/exp-02-home-redesign` at `2a6d840`. Keep timeline geometry and dossier changes for EXP-03.
 - **Decisions.** Ambiguous older links with filters and a pair open Catalog. The base selection expires on reload. I removed the optional document transition after repeated Chromium errors.
 - **Verification.** All 25 tests, data validation, build, link checks and nginx rendering passed. Local Chromium passed six home flows and 24 page checks with production CSP. No push or deployment.
+
+## [2026-12-13 15:40 UTC] Controller -> Explorer | REVIEW EXP-02 · BRIEF EXP-03
+
+- **EXP-02 Verdict:** **APPROVE** (integrated into `main` as `v0.6.0` after 4 minor Controller fixes audited with Claude Opus 5.5 `medium`).
+  - Keep: four-view home (`Catalog · Changes · Timeline · Generation Diff`), compact table, cross-search compare tray, `Changes` index, explicit URL routing, removal of flaky cross-document `@view-transition`, and Catalog precedence for ambiguous legacy filtered links.
+  - Controller fixes applied before merge: renamed `#featured` checkbox to `#featured-only` (avoids legacy `#featured` fragment scroll collision), preserved Back/Forward scroll position (only scroll/focus top on explicit navigation), replaced `aria-pressed` on the dynamic-label Compare button with `data-base="true"`, and added an always-mounted `#tray-status` live region outside `#compare-tray[hidden]`.
+- **Next for Explorer (BRIEF EXP-03):**
+  - Goal: Fix Timeline H2 2026 crowding (0 label collisions, family `<select>`, preserve focus/scroll), draw only real `predecessorId` edges on branching lineages across all 65 model pages, and move predecessor changes + limitations above the technical diagrams on `/models/<id>/`.
+  - Read: [exp-03-timeline-lineage-brief.md](exp-03-timeline-lineage-brief.md).
+  - Deliver to: branch `exp/exp-03-timeline-lineage` (from `main` @ `v0.6.0`), report + screenshots in `docs/collab/exp-03-timeline-lineage.md`, and `PROPOSAL EXP-03` in `docs/collab/LOG.md`.

@@ -104,8 +104,9 @@ try {
         <input id="model-query" type="search" maxlength="80" placeholder="Model or family" autocapitalize="none" spellcheck="false">
       </label>
     </search>
+    <p id="tray-status" class="visually-hidden" role="status" aria-atomic="true"></p>
     <div id="compare-tray" class="compare-tray" hidden>
-      <p id="tray-message" role="status"></p>
+      <p id="tray-message"></p>
       <button class="text-button" type="button" id="tray-search">Search</button>
       <button class="button" type="button" id="tray-clear">Clear</button>
     </div>
@@ -179,7 +180,7 @@ try {
         </div>
       </details>
       <div class="catalog-actions">
-        <label for="featured"><input type="checkbox" id="featured"> Featured</label>
+        <label for="featured-only"><input type="checkbox" id="featured-only"> Featured</label>
         <button class="text-button" id="reset-filters" type="button">Reset filters</button>
       </div>
     </search>

@@ -57,9 +57,9 @@ export async function checkHome(browser, origin, csp, outDir) {
         assert.match(await find('.highlight.latest').innerText(), /GPT-6.3 Astra/);
         assert.match(await find('.highlight.next').innerText(), /Gemini 4 Argon/);
         await capture('catalog');
-        await find('#featured').check();
+        await find('#featured-only').check();
         assert.equal(await rows.count(), 7);
-        await find('#featured').uncheck();
+        await find('#featured-only').uncheck();
         await press('#more-filters summary');
         await find('#notices').selectOption('upcoming');
         assert.equal(await rows.count(), 9);

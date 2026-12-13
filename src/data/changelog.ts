@@ -6,6 +6,24 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.6.0',
+    date: '2026-12-13',
+    items: [
+      {
+        where: 'Home & Catalog',
+        text: 'Split the home page into four views (Catalog, Changes, Timeline, Generation Diff) with a compact catalog table, status and family filters, all seven Featured picks, and a two-step cross-search compare tray.',
+      },
+      {
+        where: 'Changes Index',
+        text: 'Added a dedicated Changes view listing all 87 sourced lifecycle notices across 26 models, split into upcoming scheduled dates and past documented changes with service and lab filters.',
+      },
+      {
+        where: 'Navigation',
+        text: 'Added explicit view routing in URL hashes so shared catalog searches open directly in Catalog while preserving legacy comparison, lab breadcrumb, and section links.',
+      },
+    ],
+  },
+  {
     version: '0.5.0',
     date: '2026-12-13',
     items: [
