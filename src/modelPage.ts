@@ -254,13 +254,36 @@ function renderModelPage(): void {
   );
   root.appendChild(hero);
 
-  // Interactive visual telemetry strip (context scale + modality flow)
   root.appendChild(
     el(
       'section',
-      { class: 'page-section visuals-grid', 'aria-label': 'Technical visualizations' },
-      renderContextScaleSvg(model, MODELS),
-      renderModalityFlowSvg(model),
+      { class: 'page-section', 'aria-labelledby': 'evidence-heading' },
+      el('h2', { id: 'evidence-heading' }, 'Release evidence'),
+      el('div', { class: 'card-badges' },
+        extLink(model.source.primaryLabel, model.source.primaryUrl),
+        el('span', { class: 'muted' }, `Verified ${model.source.verifiedAt}`),
+        el('a', { href: '#sources-heading' }, 'All sources ↓'),
+      ),
+      el('div', { class: 'two-col-grid' },
+        predecessor && model.deltaFromPredecessor.length > 0
+          ? el(
+              'div',
+              { class: 'notes-box delta-box' },
+              el(
+                'h3',
+                {},
+                `Changes from ${predecessor.name} (+${formatElapsedSpan(predecessor.releaseDate, model.releaseDate)})`,
+              ),
+              el('ul', { class: 'bullet-list' }, ...model.deltaFromPredecessor.map((item) => el('li', {}, item))),
+            )
+          : null,
+        el(
+          'div',
+          { class: 'notes-box limitation-box' },
+          el('h3', {}, 'Vendor-stated limitations & caveats'),
+          el('ul', { class: 'bullet-list' }, ...model.safety.limitations.map((l) => el('li', {}, l))),
+        ),
+      ),
     ),
   );
 
@@ -315,6 +338,12 @@ function renderModelPage(): void {
       el('p', { class: 'eyebrow' }, 'Technical dossier'),
       el('h2', { id: 'specs-heading' }, 'Architecture, parameters & training'),
       el(
+        'div',
+        { class: 'visuals-grid' },
+        renderContextScaleSvg(model, MODELS),
+        renderModalityFlowSvg(model),
+      ),
+      el(
         'dl',
         { class: 'spec-sheet' },
         ...specRows.map(([term, value]) => el('div', { class: 'spec-row' }, el('dt', {}, term), el('dd', {}, value))),
@@ -357,18 +386,6 @@ function renderModelPage(): void {
           ),
         ),
       ),
-      predecessor && model.deltaFromPredecessor.length > 0
-        ? el(
-            'div',
-            { class: 'notes-box delta-box' },
-            el(
-              'h3',
-              {},
-              `Delta from ${predecessor.name} (+${formatElapsedSpan(predecessor.releaseDate, model.releaseDate)})`,
-            ),
-            el('ul', { class: 'bullet-list' }, ...model.deltaFromPredecessor.map((item) => el('li', {}, item))),
-          )
-        : null,
     ),
   );
 
@@ -383,19 +400,10 @@ function renderModelPage(): void {
       el('p', { class: 'safety-level-note' }, el('strong', {}, 'Classification: '), model.safety.level),
       el(
         'div',
-        { class: 'two-col-grid' },
-        el(
-          'div',
-          { class: 'notes-box' },
-          el('h3', {}, 'Behavioral & safety findings'),
-          el('ul', { class: 'bullet-list' }, ...model.safety.findings.map((f) => el('li', {}, f))),
-        ),
-        el(
-          'div',
-          { class: 'notes-box limitation-box' },
-          el('h3', {}, 'Vendor-stated limitations & caveats'),
-          el('ul', { class: 'bullet-list' }, ...model.safety.limitations.map((l) => el('li', {}, l))),
-        ),
+        { class: 'notes-box' },
+        el('h3', {}, 'Behavioral & safety findings'),
+        el('ul', { class: 'bullet-list' }, ...model.safety.findings.map((f) => el('li', {}, f))),
+        el('a', { href: '#evidence-heading' }, 'Review vendor-stated limitations ↑'),
       ),
     ),
   );

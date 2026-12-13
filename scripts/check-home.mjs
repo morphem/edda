@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
+
+const catalog = JSON.parse(readFileSync(new URL('../src/data/models.json', import.meta.url), 'utf8'));
 
 // Exercise the production build with the same CSP as the dossier checks.
 export async function checkHome(browser, origin, csp, outDir) {
@@ -83,9 +86,51 @@ export async function checkHome(browser, origin, csp, outDir) {
 
         await press('.home-nav [data-view="timeline"]');
         await view('timeline');
+        const counts = await find('.tl-node-label').evaluateAll((labels) => {
+          const boxes = labels.map((label) => label.getBoundingClientRect());
+          let overlaps = 0;
+          boxes.forEach((a, i) => {
+            for (const b of boxes.slice(i + 1)) {
+              if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) overlaps++;
+            }
+          });
+          return { overlaps, nodes: labels.length, total: labels.reduce((sum, el) => sum + Number(el.textContent), 0) };
+        });
+        console.log('Timeline', width, theme, counts);
+        assert.equal(counts.overlaps, 0);
+        assert.equal(counts.total, catalog.length);
+        const capture03 = (selector, name) => find(selector).screenshot({
+          path: join(outDir, `exp-03-${name}-${width}-${theme}.png`),
+        });
+        await capture03('#timeline-root', 'timeline');
+        const selected = find('.tl-node[aria-pressed="true"]');
+        const scroll = find('.timeline-scroll');
+        const initialOffset = await scroll.evaluate((el) => el.scrollLeft);
+        await selected.click();
+        assert.equal(await scroll.evaluate((el) => el.scrollLeft), initialOffset);
+        assert.ok(await selected.evaluate((el) => document.activeElement === el));
+        await tab.keyboard.press('ArrowLeft');
+        assert.ok(await selected.evaluate((el) => document.activeElement === el));
+        const cluster = find('.tl-node').filter({ hasText: /^[2-9]/ }).last();
+        await cluster.focus();
+        const offset = () => find('.timeline-scroll').evaluate((el) => el.scrollLeft);
+        const before = await offset();
+        await tab.keyboard.press('Enter');
+        assert.equal(await offset(), before);
+        assert.ok(await cluster.evaluate((el) => document.activeElement === el));
+        await tab.keyboard.press('Tab');
+        assert.ok(await find('#timeline-release:focus').count());
+        assert.equal(await find('#timeline-release option').count(), Number(await cluster.textContent()));
+        await find('#timeline-release').selectOption({ index: 1 });
+        assert.ok((await find('#timeline-release option:checked').textContent()).includes(await find('.inspector-title').textContent()));
         await find('label:has([name="timeline-mode"][value="unified"])').click();
         assert.equal(await find('.tl-unified-axis').count(), 1);
         assert.ok(await find('.timeline-svg').isVisible());
+        const family = catalog[0].familyId;
+        await find('#timeline-family').selectOption(family);
+        assert.ok(await find('#timeline-family:focus').count());
+        const filtered = await find('.tl-node-label').allTextContents();
+        assert.equal(filtered.reduce((sum, n) => sum + Number(n), 0), catalog.filter((m) => m.familyId === family).length);
         await tab.goBack();
         await view('changes');
         assert.equal(await find('#service').inputValue(), 'open-weights');
@@ -104,6 +149,30 @@ export async function checkHome(browser, origin, csp, outDir) {
         assert.equal(await rows.count(), 7);
         await tab.goto(origin + '/#a=gpt-6-2-astra&b=gpt-6-3-astra');
         await view('compare');
+        const sample = ['gemini-4-carbon', 'gpt-5-6-sol', 'gemini-4-neon'];
+        const ids = width === 360 && theme === 'light' ? catalog.map((m) => m.id) : sample;
+        for (const id of ids) {
+          await tab.goto(origin + '/models/' + id + '/');
+          await find('.lineage-strip').waitFor();
+          assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), id);
+          const model = catalog.find((m) => m.id === id);
+          const path = await find('ol.lineage-nodes li').evaluateAll((items) => items.map((li) => li.dataset.model));
+          assert.equal(path.at(-1), id);
+          for (const [i, step] of path.entries()) {
+            assert.equal(catalog.find((m) => m.id === step).predecessorId ?? undefined, path[i - 1], id);
+          }
+          assert.equal(await find('.model-hero + [aria-labelledby="evidence-heading"] a[href="#sources-heading"]').count(), 1);
+          assert.equal(await find('#model-showcase-slot[hidden]:empty').count(), 1);
+          assert.equal(await find('[aria-labelledby="specs-heading"] .visuals-grid').count(), 1);
+          for (const [section, parent] of [['successors', id], ['siblings', model.predecessorId]]) {
+            const expected = catalog.filter((m) => parent && m.predecessorId === parent && m.id !== id);
+            const actual = await find(`.${section} li`).evaluateAll((items) => items.map((li) => li.dataset.model));
+            assert.deepEqual(actual.sort(), expected.map((m) => m.id).sort());
+          }
+          if (!sample.includes(id)) continue;
+          await capture03('.lineage-strip', id);
+          await capture03('[aria-labelledby="evidence-heading"]', id + '-evidence');
+        }
         assert.deepEqual(errors, []);
         console.log(`ok   Home flows · ${width} px · ${theme}`);
       } finally {

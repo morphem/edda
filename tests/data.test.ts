@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
-import { compareModels, getLineageChain } from '../src/core/evolution.ts';
+import { compareModels, getLineageBranches, getLineageChain, groupReleases } from '../src/core/evolution.ts';
 import type { ArchiveManifest, ModelCard } from '../src/core/types.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -105,4 +105,48 @@ test('availability history events are ordered, sourced, and point to cataloged r
   assert.ok(chatgpt.includes('2025-08-07:removed'), 'GPT-4o removal at the GPT-5 launch');
   assert.ok(chatgpt.includes('2025-08-12:restored'), 'GPT-4o restoration after user feedback');
   assert.ok(chatgpt.includes('2026-02-13:removed'), 'GPT-4o retirement from ChatGPT');
+});
+
+test('all paths follow real edges and each branch contains exactly the related models', () => {
+  for (const model of models) {
+    const { path, siblings, children } = getLineageBranches(models, model);
+    assert.equal(path.at(-1), model);
+    assert.ok(!path[0].predecessorId);
+    for (const chain of [path, getLineageChain(models, model.id)]) {
+      for (let i = 1; i < chain.length; i++) {
+        assert.equal(chain[i].predecessorId, chain[i - 1].id, model.id);
+      }
+    }
+    const ids = (list: ModelCard[]) => list.map((m) => m.id).sort();
+    assert.deepEqual(ids(children), ids(models.filter((m) => m.predecessorId === model.id)));
+    assert.deepEqual(ids(siblings), model.predecessorId
+      ? ids(models.filter((m) => m !== model && m.predecessorId === model.predecessorId)) : []);
+  }
+  for (const [parent, a, b] of [
+    ['gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-4-neon'],
+    ['gpt-5-6-sol', 'gpt-6-astra', 'gpt-6-sol'],
+  ]) {
+    const branches = (id: string) => getLineageBranches(models, models.find((m) => m.id === id)!);
+    assert.deepEqual(branches(parent).children.map((m) => m.id), [a, b]);
+    assert.deepEqual(branches(a).siblings.map((m) => m.id), [b]);
+    assert.deepEqual(branches(b).siblings.map((m) => m.id), [a]);
+  }
+});
+
+test('both monthly layouts preserve all releases, empty months and dense clusters', () => {
+  for (const unified of [false, true]) {
+    const groups = groupReleases(models, unified);
+    assert.deepEqual(groups.flatMap((g) => g.releases.map((m) => m.id)).sort(), models.map((m) => m.id).sort());
+    assert.equal(new Set(groups.map((g) => g.month + '/' + g.lab)).size, groups.length);
+    for (const { releases, lab } of groups) {
+      const dates = releases.map((m) => m.releaseDate);
+      assert.deepEqual(dates, [...dates].sort());
+      assert.ok(releases.every((m) => m.releaseDate.startsWith(dates[0].slice(0, 7))));
+      assert.ok(releases.every((m) => lab === (unified ? 'all' : m.vendorId)));
+    }
+    const dense = Array.from({ length: 120 }, (_, i) => ({ ...models[0], id: String(i), releaseDate: '2025-12-01' }));
+    const result = groupReleases([{ ...models[0], releaseDate: '2026-02-01' }, ...dense], unified);
+    assert.deepEqual(result.map((g) => g.releases.length), [120, 1]);
+    assert.equal(result[1].month - result[0].month, 2);
+  }
 });

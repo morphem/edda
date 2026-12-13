@@ -79,44 +79,49 @@ export function formatTokens(tokens: number | null): string {
   return String(tokens);
 }
 
-export function getLineageChain(models: readonly ModelCard[], modelId: string): ModelCard[] {
-  const byId = new Map(models.map((m) => [m.id, m]));
-  const start = byId.get(modelId);
-  if (!start) return [];
+export function groupReleases(models: readonly ModelCard[], unified: boolean) {
+  const groups = new Map<string, { month: number; lab: string; releases: ModelCard[] }>();
+  for (const model of sortChronological(models)) {
+    const date = new Date(parseIsoDateMs(model.releaseDate));
+    const month = date.getUTCFullYear() * 12 + date.getUTCMonth();
+    const lab = unified ? 'all' : model.vendorId;
+    const key = month + '/' + lab;
+    const group = groups.get(key);
+    if (group) group.releases.push(model);
+    else groups.set(key, { month, lab, releases: [model] });
+  }
+  return [...groups.values()];
+}
 
-  // Walk backwards to the oldest ancestor.
+export function getLineageBranches(models: readonly ModelCard[], model: ModelCard) {
+  const byId = new Map(models.map((m) => [m.id, m]));
+  const path: ModelCard[] = [];
   const seen = new Set<string>();
-  const ancestors: ModelCard[] = [];
-  let cursor: ModelCard | undefined = start;
+  let cursor: ModelCard | undefined = model;
   while (cursor && !seen.has(cursor.id)) {
+    path.unshift(cursor);
     seen.add(cursor.id);
-    ancestors.unshift(cursor);
     cursor = cursor.predecessorId ? byId.get(cursor.predecessorId) : undefined;
   }
+  const siblings = models.filter((m) =>
+    model.predecessorId && m.predecessorId === model.predecessorId && m.id !== model.id);
+  const children = models.filter((m) => m.predecessorId === model.id);
+  return { path, siblings: sortChronological(siblings), children: sortChronological(children) };
+}
 
-  // Walk forward to descendants (preferring chronological order if branches exist).
-  const childrenByParent = new Map<string, ModelCard[]>();
-  for (const model of sortChronological(models)) {
-    if (!model.predecessorId) continue;
-    const list = childrenByParent.get(model.predecessorId) ?? [];
-    list.push(model);
-    childrenByParent.set(model.predecessorId, list);
+// A linear chain ends at the first fork after the selected model.
+export function getLineageChain(models: readonly ModelCard[], modelId: string): ModelCard[] {
+  const start = models.find((m) => m.id === modelId);
+  if (!start) return [];
+  const { path } = getLineageBranches(models, start);
+  const seen = new Set(path.map((m) => m.id));
+  while (true) {
+    const parent = path.at(-1)!;
+    const children = models.filter((m) => m.predecessorId === parent.id);
+    if (children.length !== 1 || seen.has(children[0].id)) return path;
+    seen.add(children[0].id);
+    path.push(children[0]);
   }
-
-  const descendants: ModelCard[] = [];
-  const queue = [...(childrenByParent.get(start.id) ?? [])];
-  while (queue.length > 0) {
-    const next = queue.shift()!;
-    if (seen.has(next.id)) continue;
-    seen.add(next.id);
-    descendants.push(next);
-    for (const child of childrenByParent.get(next.id) ?? []) {
-      queue.push(child);
-    }
-  }
-
-  // Branches (for example Astra and Sol tiers) interleave by date, so elapsed spans never run backwards.
-  return [...ancestors, ...sortChronological(descendants)];
 }
 
 export interface CapabilityDelta {

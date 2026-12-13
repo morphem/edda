@@ -1,9 +1,9 @@
 import {
   CAPABILITY_TRACK_LABELS,
   CAPABILITY_TRACK_ORDER,
-  formatElapsedSpan,
+  parseIsoDateMs,
   formatTokens,
-  getLineageChain,
+  getLineageBranches,
 } from '../core/evolution.ts';
 import type { CapabilitySupport, ModelCard } from '../core/types.ts';
 import { badge, el, svg, type SemanticTone } from './dom.ts';
@@ -143,7 +143,25 @@ export function renderModalityFlowSvg(model: ModelCard): HTMLElement {
 }
 
 export function renderLineageStrip(model: ModelCard, allModels: readonly ModelCard[]): HTMLElement {
-  const chain = getLineageChain(allModels, model.id);
+  const { path, siblings, children } = getLineageBranches(allModels, model);
+  const parent = path.at(-2);
+  function card(step: ModelCard, from?: ModelCard) {
+    const current = step.id === model.id;
+    const days = from ? (parseIsoDateMs(step.releaseDate) - parseIsoDateMs(from.releaseDate)) / 86_400_000 : 0;
+    const span = days === 0 ? 'Same day as' : days === 1 ? '1 day after' : `${days} days after`;
+    return el(
+      'li',
+      { class: current ? 'lineage-node lineage-node-current' : 'lineage-node', 'data-model': step.id },
+      el(
+        current ? 'span' : 'a',
+        { class: 'lineage-card', href: current ? undefined : `../${step.id}/`, 'aria-current': current ? 'page' : undefined },
+        el('span', { class: 'mono-small' }, step.releaseDate),
+        el('strong', {}, step.name),
+        from ? el('span', { class: 'lineage-gap' }, `${span} ${from.name}`) : null,
+        el('span', { class: 'lineage-highlight-text' }, step.releaseHighlight),
+      ),
+    );
+  }
   return el(
     'section',
     { class: 'lineage-strip', 'aria-labelledby': 'lineage-heading' },
@@ -159,36 +177,12 @@ export function renderLineageStrip(model: ModelCard, allModels: readonly ModelCa
           )
         : null,
     ),
-    el(
-      'ol',
-      { class: 'lineage-nodes' },
-      ...chain.map((step, index) => {
-        const isCurrent = step.id === model.id;
-        const prev = index > 0 ? chain[index - 1] : null;
-        return el(
-          'li',
-          { class: isCurrent ? 'lineage-node lineage-node-current' : 'lineage-node' },
-          prev
-            ? el('span', { class: 'lineage-gap mono-small' }, `+${formatElapsedSpan(prev.releaseDate, step.releaseDate)}`)
-            : null,
-          isCurrent
-            ? el(
-                'div',
-                { class: 'lineage-card', 'aria-current': 'page' },
-                el('span', { class: 'mono-small muted' }, step.releaseDate),
-                el('strong', {}, step.name),
-                el('span', { class: 'lineage-highlight-text' }, step.releaseHighlight),
-              )
-            : el(
-                'a',
-                { class: 'lineage-card', href: `../${step.id}/` },
-                el('span', { class: 'mono-small muted' }, step.releaseDate),
-                el('strong', {}, step.name),
-                el('span', { class: 'lineage-highlight-text' }, step.releaseHighlight),
-              ),
-        );
-      }),
-    ),
+    el('h3', {}, path.length > 1 ? 'Ancestor path to this model' : 'First model in this lineage'),
+    el('ol', { class: 'lineage-nodes' }, ...path.map((step, i) => card(step, path[i - 1]))),
+    siblings.length ? el('h3', {}, `Parallel branches from ${parent?.name}`) : null,
+    siblings.length ? el('ul', { class: 'lineage-nodes siblings' }, ...siblings.map((step) => card(step, parent))) : null,
+    children.length ? el('h3', {}, `Direct successors of ${model.name}`) : null,
+    children.length ? el('ul', { class: 'lineage-nodes successors' }, ...children.map((step) => card(step, model))) : null,
   );
 }
 

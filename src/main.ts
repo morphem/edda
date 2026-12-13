@@ -156,15 +156,18 @@ for (const control of [service, lab]) {
 
 function showTimeline() {
   renderTimeline(byId('timeline-root'), MODELS, state.timelineFocus, state.timelineMode, selectedTimelineId, {
+    onInspect(id) { selectedTimelineId = id; },
     onFocusChange(family) {
       state.timelineFocus = family;
       syncUrl();
       showTimeline();
+      byId('timeline-family').focus();
     },
     onModeChange(mode) {
       state.timelineMode = mode;
       syncUrl();
       showTimeline();
+      document.querySelector<HTMLInputElement>('[name="timeline-mode"]:checked')?.focus();
     },
     onSelectCompare(slot, id) {
       selectedTimelineId = id;
