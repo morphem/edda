@@ -73,3 +73,9 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Catalog expansion:** Added 15 verified historical landmark cards across Anthropic (`claude-3-opus`, `claude-3-5-sonnet`, `claude-sonnet-4`, `claude-opus-4-5`, `claude-opus-4-8`), OpenAI (`openai-o1`, `gpt-4-5`, `gpt-4-1`, `openai-o4-mini`, `gpt-5-2-thinking`), Google (`gemini-1-5-pro`, `gemini-2-0-flash`, `gemini-2-5-flash`), xAI (`grok-4-1`), and Zhipu AI (`glm-4-5`), plus 11 dependent predecessor links.
 - **Totals:** 80 models across 10 labs (`2024-02-15` to `2026-12-11`), 80/80 primary sources archived with SHA-256, 138 sourced availability notices across 39 models (15 upcoming, 123 past).
 - **Verification:** `27/27` tests, `validate:data`, `build`, `check:links` (81 HTML files), `render:nginx`, and X1-255 Chromium (`scripts/x1-run screens`) passed with 0 Timeline overlaps and 0 false ancestor edges across all 80 dossiers. Research logs persisted in `docs/research/batch2a-*.md`.
+
+## [2026-12-14 00:31 UTC] Controller | RELEASE `v0.9.0` (BATCH 2B — 95 MODELS)
+
+- **Catalog expansion:** Added 15 verified historical cards closing the remaining major multi-generation gaps: `claude-opus-4-1`, `claude-opus-4-7`, `gpt-5-1-thinking`, `gpt-5-4-thinking`, `gpt-6-1-terra`, `gemini-3-flash`, `gemini-3-5-flash`, `grok-4-5`, `deepseek-r1-0528`, `deepseek-v3-1`, `qwen3-5-397b-a17b`, `kimi-k2-thinking`, `glm-4-6`, `minimax-m2`, and `minimax-m2-5`, plus 11 dependent predecessor links.
+- **Totals:** 95 models across 10 labs and 19 families (`2024-02-15` to `2026-12-11`), 95/95 primary sources archived with SHA-256, 178 sourced availability notices across 51 models (22 upcoming, 156 past as of `2026-12-13`).
+- **Verification:** `27/27` tests, `validate:data`, `build`, `check:links` (96 HTML files), `render:nginx`, and X1-255 Chromium (`scripts/x1-run screens`) verified across all 95 dossiers. Research logs persisted in `docs/research/batch2b-*.md`.

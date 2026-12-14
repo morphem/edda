@@ -13,9 +13,9 @@ test('the default catalog includes every status and every editorial pick is reac
   assert.equal(filter({})[0].id, 'gpt-6-3-astra');
   assert.equal(filter({ featured: true }).length, 7);
   assert.ok(filter({ featured: true }).some((model) => model.id === 'grok-4-7'));
-  assert.equal(filter({ status: 'current' }).length, 22);
-  assert.equal(filter({ status: 'legacy' }).length, 36);
-  assert.equal(filter({ status: 'deprecated' }).length, 22);
+  assert.equal(filter({ status: 'current' }).length, 23);
+  assert.equal(filter({ status: 'legacy' }).length, 47);
+  assert.equal(filter({ status: 'deprecated' }).length, 25);
 });
 
 test('family, status, lab and query narrow the same result set', () => {
@@ -28,10 +28,10 @@ test('family, status, lab and query narrow the same result set', () => {
 });
 
 test('notice coverage is independent of model status and uses an inclusive UTC date', () => {
-  assert.equal(filter({ notices: 'any' }).length, 39);
-  assert.equal(filter({ notices: 'upcoming' }).length, 11);
-  assert.equal(filter({ notices: 'upcoming', status: 'legacy' }).length, 6);
-  assert.equal(filter({ notices: 'upcoming' }, '2026-12-15').length, 11);
-  assert.equal(filter({ notices: 'upcoming' }, '2026-12-16').length, 10);
+  assert.equal(filter({ notices: 'any' }).length, 51);
+  assert.equal(filter({ notices: 'upcoming' }).length, 17);
+  assert.equal(filter({ notices: 'upcoming', status: 'legacy' }).length, 10);
+  assert.equal(filter({ notices: 'upcoming' }, '2026-12-15').length, 17);
+  assert.equal(filter({ notices: 'upcoming' }, '2026-12-16').length, 16);
   assert.deepEqual(filter({ notices: 'upcoming' }, '2027-05-24'), []);
 });

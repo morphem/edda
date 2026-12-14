@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.9.0',
+    date: '2026-12-14',
+    items: [
+      {
+        where: 'Catalog (Batch 2b)',
+        text: 'Added fifteen more historical model cards across nine labs: Claude Opus 4.1, Claude Opus 4.7, GPT-5.1 Thinking, GPT-5.4 Thinking, GPT-6.1 Terra, Gemini 3 Flash, Gemini 3.5 Flash, Grok 4.5, DeepSeek-R1-0528, DeepSeek-V3.1, Qwen3.5-397B-A17B, Kimi K2 Thinking, GLM-4.6, MiniMax M2, and MiniMax M2.5. The catalog now covers 95 models with 95/95 primary sources archived.',
+      },
+      {
+        where: 'Lineage & Availability',
+        text: 'Closed the remaining multi-generation gaps across Claude Opus (3 to 5.5), GPT-5/6, Gemini Flash, Grok, DeepSeek, Qwen, Kimi, GLM, and MiniMax, and expanded sourced availability history to 178 notices across 51 models.',
+      },
+    ],
+  },
+  {
     version: '0.8.0',
     date: '2026-12-13',
     items: [

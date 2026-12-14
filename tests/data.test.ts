@@ -12,8 +12,8 @@ const manifest: ArchiveManifest = JSON.parse(
   readFileSync(resolve(ROOT, 'src/data/archive-manifest.json'), 'utf8'),
 );
 
-test('catalog covers 80 models across all 10 independent labs with 80/80 archived sources and 27 Kvasir keys', () => {
-  assert.equal(models.length, 80);
+test('catalog covers 95 models across all 10 independent labs with 95/95 archived sources and 27 Kvasir keys', () => {
+  assert.equal(models.length, 95);
   const vendors = new Set(models.map((m) => m.vendorId));
   assert.deepEqual(
     [...vendors].sort(),
@@ -52,8 +52,10 @@ test('Claude Sonnet and Opus lineages compare cleanly across months', () => {
     [
       'claude-3-opus',
       'claude-opus-4',
+      'claude-opus-4-1',
       'claude-opus-4-5',
       'claude-opus-4-6',
+      'claude-opus-4-7',
       'claude-opus-4-8',
       'claude-opus-5',
       'claude-opus-5-5',
@@ -72,7 +74,9 @@ test('OpenAI, Gemini, Grok, GLM, and Kimi lineages stay chronological', () => {
   assert.equal(gptChain[0].id, 'gpt-4o');
   assert.equal(gptChain[gptChain.length - 1].id, 'gpt-6-3-astra');
   assert.ok(gptChain.some((m) => m.id === 'openai-o1'));
+  assert.ok(gptChain.some((m) => m.id === 'gpt-5-1-thinking'));
   assert.ok(gptChain.some((m) => m.id === 'gpt-5-2-thinking'));
+  assert.ok(gptChain.some((m) => m.id === 'gpt-5-4-thinking'));
   for (let i = 1; i < gptChain.length; i += 1) {
     assert.ok(gptChain[i - 1].releaseDate <= gptChain[i].releaseDate, `${gptChain[i].id} out of order`);
   }
@@ -89,17 +93,17 @@ test('OpenAI, Gemini, Grok, GLM, and Kimi lineages stay chronological', () => {
   const flashChain = getLineageChain(models, 'gemini-3-8-flash');
   assert.deepEqual(
     flashChain.map((m) => m.id),
-    ['gemini-1-5-pro', 'gemini-2-0-flash', 'gemini-2-5-flash', 'gemini-3-8-flash'],
+    ['gemini-1-5-pro', 'gemini-2-0-flash', 'gemini-2-5-flash', 'gemini-3-flash', 'gemini-3-5-flash', 'gemini-3-8-flash'],
   );
 
   const grokChain = getLineageChain(models, 'grok-4-7');
-  assert.deepEqual(grokChain.map((m) => m.id), ['grok-3', 'grok-4', 'grok-4-1', 'grok-4-6', 'grok-4-7']);
+  assert.deepEqual(grokChain.map((m) => m.id), ['grok-3', 'grok-4', 'grok-4-1', 'grok-4-5', 'grok-4-6', 'grok-4-7']);
 
   const glmChain = getLineageChain(models, 'glm-5-4');
-  assert.deepEqual(glmChain.map((m) => m.id), ['glm-4-5', 'glm-5', 'glm-5-2', 'glm-5-3', 'glm-5-4']);
+  assert.deepEqual(glmChain.map((m) => m.id), ['glm-4-5', 'glm-4-6', 'glm-5', 'glm-5-2', 'glm-5-3', 'glm-5-4']);
 
   const kimiChain = getLineageChain(models, 'kimi-k3-1-pro');
-  assert.deepEqual(kimiChain.map((m) => m.id), ['kimi-k2-5', 'kimi-k3', 'kimi-k3-1-pro']);
+  assert.deepEqual(kimiChain.map((m) => m.id), ['kimi-k2-thinking', 'kimi-k2-5', 'kimi-k3', 'kimi-k3-1-pro']);
 });
 
 test('availability history events are ordered, sourced, and point to cataloged replacements', () => {
