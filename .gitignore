@@ -3,6 +3,7 @@ dist/
 publish/
 /models/
 /archive/
+.cache/
 nginx.generated.conf
 .DS_Store
 *.log

@@ -1,0 +1,86 @@
+name: Watch Vendor Sources
+
+on:
+  schedule:
+    # Daily at 06:00 UTC (07:00 Europe/Warsaw winter time)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Where to run. github = ubuntu-latest, for when X1-255 is off.
+        type: choice
+        options: [x1-255, github]
+        default: x1-255
+      dry_run:
+        description: Check sources without creating a GitHub issue.
+        type: boolean
+        default: false
+
+# Read-only on code; only opens watchlist issues. Never opens PRs or commits to main.
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: edda-watch-sources
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ${{ fromJSON(((inputs.runner || vars.EDDA_CI_RUNNER || 'x1-255') == 'github') && '"ubuntu-latest"' || '["self-hosted", "x1-255"]') }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Restore previous watchlist state
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/watchlist-state.json
+          key: edda-watchlist-state-${{ github.run_id }}
+          restore-keys: |
+            edda-watchlist-state-
+
+      - name: Scan official vendor sources
+        id: scan
+        env:
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: |
+          args=(--state .cache/watchlist-state.json --report-out "${RUNNER_TEMP}/edda-watchlist-report.md")
+          if [ "${DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          node scripts/watch-sources.mjs "${args[@]}"
+
+      - name: Save updated watchlist state
+        if: always() && inputs.dry_run != true && hashFiles('.cache/watchlist-state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/watchlist-state.json
+          key: edda-watchlist-state-${{ github.run_id }}
+
+      - name: Create watchlist issue when new items are detected
+        if: steps.scan.outputs.bootstrapped == 'false' && steps.scan.outputs.new_count != '0' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_COUNT: ${{ steps.scan.outputs.new_count }}
+          SOURCE_COUNT: ${{ steps.scan.outputs.source_count }}
+        run: |
+          gh label create watchlist \
+            --repo "${GITHUB_REPOSITORY}" \
+            --description "Automated vendor release and deprecation alert" \
+            --color "0e8a16" 2>/dev/null || true
+          today="$(date -u +%Y-%m-%d)"
+          gh issue create \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "[Watchlist] ${NEW_COUNT} new item(s) across ${SOURCE_COUNT} source(s) (${today})" \
+            --label watchlist \
+            --body-file "${RUNNER_TEMP}/edda-watchlist-report.md"

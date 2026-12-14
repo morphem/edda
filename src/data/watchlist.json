@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "description": "Official primary sources across all 10 Edda labs checked by scripts/watch-sources.mjs for new model cards, releases, and deprecation notices.",
+  "sources": [
+    {
+      "id": "openai-safety-rss",
+      "vendorId": "openai",
+      "category": "model-cards",
+      "label": "OpenAI Deployment Safety Hub RSS",
+      "kind": "rss",
+      "url": "https://deploymentsafety.openai.com/rss.xml",
+      "excludePattern": "\\b(csam|image classifier|chatgpt images)\\b"
+    },
+    {
+      "id": "openai-news-rss",
+      "vendorId": "openai",
+      "category": "releases",
+      "label": "OpenAI News RSS",
+      "kind": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "includePattern": "\\b(gpt-[0-9]|gpt-oss|o[1-9]|codex|system card|model card|retiring|deprecat|astra|sol|terra|luna)\\b"
+    },
+    {
+      "id": "openai-deprecations",
+      "vendorId": "openai",
+      "category": "deprecations",
+      "label": "OpenAI API Deprecations",
+      "kind": "regex-items",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "pattern": "\\b202[5-9]-\\d{2}-\\d{2}\\b"
+    },
+    {
+      "id": "anthropic-transparency",
+      "vendorId": "anthropic",
+      "category": "model-cards",
+      "label": "Anthropic Transparency Hub PDFs & System Cards",
+      "kind": "links",
+      "url": "https://www.anthropic.com/transparency",
+      "includePattern": "(?:assets\\.claude\\.com/[^\"'\\s]+\\.pdf|anthropic\\.com/[^\"'\\s]*(?:system-card|model-card))"
+    },
+    {
+      "id": "anthropic-news",
+      "vendorId": "anthropic",
+      "category": "releases",
+      "label": "Anthropic News (Model Launches)",
+      "kind": "links",
+      "url": "https://www.anthropic.com/news",
+      "includePattern": "^https://www\\.anthropic\\.com/news/[^#?]+$",
+      "matchPattern": "(?:claude|opus|sonnet|haiku|fable|mythos|system-card|model|retir)"
+    },
+    {
+      "id": "anthropic-deprecations",
+      "vendorId": "anthropic",
+      "category": "deprecations",
+      "label": "Anthropic Model Deprecations",
+      "kind": "regex-items",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+      "pattern": "^###\\s+202[5-9]-\\d{2}-\\d{2}:.*$"
+    },
+    {
+      "id": "deepmind-model-cards",
+      "vendorId": "google",
+      "category": "model-cards",
+      "label": "Google DeepMind Model Cards Sitemap",
+      "kind": "sitemap",
+      "url": "https://deepmind.google/sitemap.xml",
+      "includePattern": "/models/model-cards/",
+      "excludePattern": "(?:-image|-audio|-tts|lyria|veo|imagen|robotics|gemma-2)"
+    },
+    {
+      "id": "deepmind-blog-rss",
+      "vendorId": "google",
+      "category": "releases",
+      "label": "Google DeepMind Blog RSS",
+      "kind": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "includePattern": "\\b(gemini|gemma|model card|frontier safety)\\b"
+    },
+    {
+      "id": "gemini-deprecations",
+      "vendorId": "google",
+      "category": "deprecations",
+      "label": "Gemini API Deprecations",
+      "kind": "regex-items",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "pattern": "\\bgemini-[0-9][a-z0-9.-]*\\b",
+      "excludePattern": "(?:-deprecated-models|-image|-tts|-audio|live)"
+    },
+    {
+      "id": "xai-models",
+      "vendorId": "xai",
+      "category": "model-cards",
+      "label": "xAI Models Documentation",
+      "kind": "regex-items",
+      "url": "https://docs.x.ai/docs/models",
+      "pattern": "\\bgrok-[0-9][a-z0-9.-]*\\b"
+    },
+    {
+      "id": "xai-release-notes",
+      "vendorId": "xai",
+      "category": "deprecations",
+      "label": "xAI API Release Notes",
+      "kind": "regex-items",
+      "url": "https://docs.x.ai/docs/release-notes",
+      "pattern": "\\bgrok-[0-9][a-z0-9.-]*\\b"
+    },
+    {
+      "id": "meta-ai-blog",
+      "vendorId": "meta",
+      "category": "releases",
+      "label": "Meta AI Blog (Llama & Muse)",
+      "kind": "regex-items",
+      "url": "https://ai.meta.com/blog/",
+      "pattern": "https://ai\\.meta\\.com/blog/[a-z0-9-]+/?",
+      "includePattern": "(?:llama|muse|model|frontier)"
+    },
+    {
+      "id": "hf-meta-llama",
+      "vendorId": "meta",
+      "category": "model-cards",
+      "label": "Hugging Face: meta-llama",
+      "kind": "hf-org",
+      "url": "https://huggingface.co/api/models?author=meta-llama&sort=createdAt&direction=-1&limit=25",
+      "excludePattern": "(?:Guard|Prompt-Guard|GGUF|FP8|AWQ|GPTQ|Int4|-1B|-3B|-8B)"
+    },
+    {
+      "id": "hf-deepseek",
+      "vendorId": "deepseek",
+      "category": "model-cards",
+      "label": "Hugging Face: deepseek-ai",
+      "kind": "hf-org",
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=25",
+      "excludePattern": "(?:-Base|-FP8|-GGUF|Distill-Qwen-1\\.5B|Distill-Qwen-7B|Distill-Llama-8B|OCR|Janus)"
+    },
+    {
+      "id": "deepseek-updates",
+      "vendorId": "deepseek",
+      "category": "releases",
+      "label": "DeepSeek API News & Updates",
+      "kind": "regex-items",
+      "url": "https://api-docs.deepseek.com/updates",
+      "pattern": "\\b202[5-9][-/]\\d{2}[-/]\\d{2}\\b"
+    },
+    {
+      "id": "hf-qwen",
+      "vendorId": "qwen",
+      "category": "model-cards",
+      "label": "Hugging Face: Qwen",
+      "kind": "hf-org",
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=25",
+      "excludePattern": "(?:-Base|-FP8|-BF16|-GGUF|-AWQ|-GPTQ|-Int4|-Embedding|-Reranker|-TTS|-ASR|-Image|-Omni|-0\\.5B|-0\\.6B|-0\\.8B|-1\\.5B|-1\\.7B|-2B|-3B|-4B|-7B|-8B|-9B|-14B)"
+    },
+    {
+      "id": "hf-moonshot",
+      "vendorId": "moonshot",
+      "category": "model-cards",
+      "label": "Hugging Face: moonshotai",
+      "kind": "hf-org",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=25",
+      "excludePattern": "(?:-Base|-GGUF|-AWQ|-GPTQ|-Int4|Audio|VL-A3B)"
+    },
+    {
+      "id": "hf-zhipu",
+      "vendorId": "zhipu",
+      "category": "model-cards",
+      "label": "Hugging Face: zai-org",
+      "kind": "hf-org",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=25",
+      "excludePattern": "(?:-Base|-FP8|-GGUF|-AWQ|-GPTQ|-Int4|-OCR|-ASR|-Image|-TTS|-9B|-4B)"
+    },
+    {
+      "id": "zhipu-docs-index",
+      "vendorId": "zhipu",
+      "category": "releases",
+      "label": "Z.ai Documentation Index (GLM)",
+      "kind": "regex-items",
+      "url": "https://docs.z.ai/llms.txt",
+      "pattern": "https://docs\\.z\\.ai/guides/llm/glm-[0-9][a-z0-9.-]*\\.md"
+    },
+    {
+      "id": "hf-minimax",
+      "vendorId": "minimax",
+      "category": "model-cards",
+      "label": "Hugging Face: MiniMaxAI",
+      "kind": "hf-org",
+      "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=25",
+      "excludePattern": "(?:-Base|-FP8|-GGUF|-AWQ|-GPTQ|-Int4|Speech|Music|Hailuo)"
+    },
+    {
+      "id": "minimax-release-notes",
+      "vendorId": "minimax",
+      "category": "releases",
+      "label": "MiniMax Model Release Notes",
+      "kind": "regex-items",
+      "url": "https://platform.minimax.io/docs/release-notes/models.md",
+      "pattern": "^#{2,4}\\s+.*202[5-9].*$"
+    }
+  ]
+}
