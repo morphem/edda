@@ -27,9 +27,38 @@ export const DEFAULT_FILTER: CatalogFilter = {
   sort: 'newest',
 };
 
+// Keep digit runs intact so 4.1 and 41 remain different versions.
+function words(value: string) {
+  return value.toLowerCase().match(/\p{L}+|[0-9]+/gu) ?? [];
+}
+
+export function nameMatch(model: ModelCard, query: string): 'exact' | 'partial' | null {
+  const tokens = words(query);
+  if (!tokens.length) return null;
+  const phrase = tokens.join(' ');
+  const names = [model.name, model.id, model.shortName].map(words);
+  if (names.some((name) => name.join(' ') === phrase)) return 'exact';
+  // Allow "sonnet 3.7" for "Claude 3.7 Sonnet". Keep version numbers in order.
+  for (const name of names) {
+    const remaining = [...name];
+    let lastNumber = -1;
+    const matches = tokens.every((token) => {
+      const numeric = /^\d/.test(token);
+      const index = remaining.indexOf(token, numeric ? lastNumber + 1 : 0);
+      if (index < 0) return false;
+      if (numeric) lastNumber = index;
+      remaining[index] = '';
+      return true;
+    });
+    if (matches) return 'partial';
+  }
+  return null;
+}
+
 export function filterModels(models: readonly ModelCard[], filter: CatalogFilter, today = new Date().toISOString().slice(0, 10)): ModelCard[] {
   const needle = filter.query.trim().toLowerCase();
 
+  const rank = new Map<ModelCard, number>();
   const matched = models.filter((model) => {
     if (filter.vendorId !== 'all' && model.vendorId !== filter.vendorId) return false;
     if (filter.familyId !== 'all' && model.familyId !== filter.familyId) return false;
@@ -42,6 +71,11 @@ export function filterModels(models: readonly ModelCard[], filter: CatalogFilter
     if (filter.reasoning !== 'all' && model.specs.reasoningMode !== filter.reasoning) return false;
 
     if (!needle) return true;
+    const match = nameMatch(model, needle);
+    if (match) {
+      rank.set(model, match === 'exact' ? 0 : 1);
+      return true;
+    }
     const haystack = [
       model.id,
       model.name,
@@ -63,6 +97,8 @@ export function filterModels(models: readonly ModelCard[], filter: CatalogFilter
   });
 
   return [...matched].sort((a, b) => {
+    const relevance = (rank.get(a) ?? 2) - (rank.get(b) ?? 2);
+    if (relevance) return relevance;
     if (filter.sort === 'oldest') {
       return a.releaseDate.localeCompare(b.releaseDate) || a.name.localeCompare(b.name);
     }

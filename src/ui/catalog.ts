@@ -1,8 +1,8 @@
 import { formatTokens, sortNewestFirst } from '../core/evolution.ts';
-import { filterModels, type CatalogFilter } from '../core/filter.ts';
+import { DEFAULT_FILTER, filterModels, nameMatch, type CatalogFilter } from '../core/filter.ts';
 import { nextNotice, splitNotices } from '../core/notices.ts';
 import type { ModelCard, ModelStatus } from '../core/types.ts';
-import { ARCHIVE_MANIFEST, MODELS, VENDOR_BY_ID } from '../data/index.ts';
+import { ARCHIVE_MANIFEST, MODEL_BY_ID, MODELS, VENDOR_BY_ID } from '../data/index.ts';
 import { modelLink, NOTICE_KIND, SERVICE } from './changes.ts';
 import { badge, byId, el } from './dom.ts';
 
@@ -49,14 +49,55 @@ function changeLink(model: ModelCard, today: string) {
   );
 }
 
+function statusBadge(model: ModelCard) {
+  return badge(STATUS[model.status], model.status === 'deprecated' ? 'amber' : 'dim');
+}
+
+function showMatch(filter: CatalogFilter, results: ModelCard[], today: string) {
+  const panel = byId('search-match');
+  panel.hidden = true;
+  panel.replaceChildren();
+  if (!filter.query.trim()) return;
+  const [first, second] = results;
+  const match = first && nameMatch(first, filter.query);
+  if (match !== 'exact') {
+    const all = filterModels(MODELS, { ...DEFAULT_FILTER, query: filter.query }, today);
+    const hiddenExact = all.length && nameMatch(all[0], filter.query) === 'exact';
+    if (hiddenExact || (!match && all.length > results.length)) {
+      const hidden = all.length - results.length;
+      panel.append(
+        el('p', {}, hiddenExact ? `Your filters exclude ${all[0].name}.`
+          : `Your filters hide ${hidden} more ${hidden === 1 ? 'result' : 'results'}.`),
+        el('button', { type: 'button', class: 'button', id: 'search-all' }, 'Search all models'),
+      );
+      panel.hidden = false;
+      return;
+    }
+  }
+  if (!match || (second && nameMatch(second, filter.query) === match)) return;
+  const parent = first.predecessorId && MODEL_BY_ID.get(first.predecessorId);
+  panel.append(
+    el('div', { class: 'highlight-meta' }, statusBadge(first), first.releaseDate),
+    el('strong', {}, first.name),
+    el('div', { class: 'highlight-links' },
+      modelLink(first, 'Open card'),
+      parent ? el('a', { id: 'match-parent', href: `#view=compare&a=${parent.id}&b=${first.id}` },
+        `Compare with ${parent.name}`) : null,
+      el('button', { type: 'button', class: 'button', 'data-model': first.id }, 'Set as base'),
+    ),
+  );
+  panel.hidden = false;
+}
+
 export function renderRows(filter: CatalogFilter, today: string) {
   const results = filterModels(MODELS, filter, today);
+  showMatch(filter, results, today);
   byId('archive-highlights').hidden = results.length !== MODELS.length || Boolean(filter.query.trim());
   const extras = [filter.notices, filter.weights, filter.reasoning, filter.disclosure].filter((v) => v !== 'all');
   byId('extra-count').textContent = extras.length ? ` (${extras.length})` : '';
   byId('catalog-count').textContent = results.length
-    ? `${results.length} of ${MODELS.length} model cards`
-    : 'No results. Change the search or reset filters.';
+    ? `${results.length} of ${MODELS.length} model cards${filter.query.trim() ? ' · Name matches first' : ''}`
+    : 'No results with the current search and filters.';
   byId('catalog-table').hidden = !results.length;
   byId('catalog-rows').replaceChildren(...results.map((model) => {
     const vendor = VENDOR_BY_ID.get(model.vendorId)!;
@@ -70,7 +111,7 @@ export function renderRows(filter: CatalogFilter, today: string) {
           filter.sort === 'context' ? ` · Context ${formatTokens(model.specs.contextWindowTokens)}` : null),
       ),
       el('td', { class: 'release-date' }, el('time', { datetime: model.releaseDate }, model.releaseDate)),
-      el('td', { class: 'catalog-status' }, badge(STATUS[model.status], model.status === 'deprecated' ? 'amber' : 'dim')),
+      el('td', { class: 'catalog-status' }, statusBadge(model)),
       el('td', { class: 'catalog-notice' }, changeLink(model, today)),
       el('td', { class: 'compare-cell' },
         el('button', { type: 'button', class: 'button', 'data-model': model.id }, 'Compare')),

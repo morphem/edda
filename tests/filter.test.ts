@@ -35,3 +35,25 @@ test('notice coverage is independent of model status and uses an inclusive UTC d
   assert.equal(filter({ notices: 'upcoming' }, '2026-12-16').length, 16);
   assert.deepEqual(filter({ notices: 'upcoming' }, '2027-05-24'), []);
 });
+
+test('official names, IDs and phone spellings put the requested model first', () => {
+  for (const model of models) {
+    for (const query of [model.name, model.id, model.name.replace(/[-.]/g, ' ')]) {
+      assert.equal(filter({ query })[0]?.id, model.id, query);
+    }
+  }
+});
+
+test('name search tolerates reordered words, keeps version order and retains text hits', () => {
+  for (const [query, id] of [
+    ['sonnet 3.7', 'claude-3-7-sonnet'],
+    ['opus 3', 'claude-3-opus'],
+    ['gpt 4o', 'gpt-4o'],
+    ['gpt6astra', 'gpt-6-astra'],
+    ['deepseek r1', 'deepseek-r1'],
+  ]) assert.equal(filter({ query })[0]?.id, id, query);
+  assert.ok(!filter({ query: 'gpt 1.5' }).some((m) => m.id === 'gpt-5-1-thinking'));
+  assert.ok(!filter({ query: 'gpt 41' }).some((m) => m.id === 'gpt-4-1'));
+  assert.ok(filter({ query: 'Gemini 2.5 Pro' }).some((m) => m.id === 'gemini-3-pro'));
+  assert.deepEqual(filter({ query: 'gpt 4o', vendorId: 'anthropic' }), []);
+});

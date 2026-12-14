@@ -68,10 +68,13 @@ function updateTray() {
   byId('compare-tray').hidden = !base;
   byId('tray-message').textContent = message;
   byId('tray-status').textContent = message;
-  for (const button of document.querySelectorAll<HTMLButtonElement>('#catalog-rows button')) {
+  const parent = document.getElementById('match-parent');
+  if (parent) parent.hidden = Boolean(base);
+  for (const button of document.querySelectorAll<HTMLButtonElement>('#catalog button[data-model]')) {
     const model = MODEL_BY_ID.get(button.dataset.model!)!;
     const selected = model === base;
-    button.textContent = selected ? 'Clear base' : base ? 'Compare now' : 'Compare';
+    const initial = button.closest('#search-match') ? 'Set as base' : 'Compare';
+    button.textContent = selected ? 'Clear base' : base ? 'Compare now' : initial;
     button.setAttribute('aria-label', `${button.textContent} · ${model.name}`);
     if (selected) button.dataset.base = 'true';
     else delete button.dataset.base;
@@ -117,6 +120,15 @@ byId('reset-filters').addEventListener('click', () => {
   showCatalog();
 });
 
+byId('search-match').addEventListener('click', (event) => {
+  if ((event.target as Element).id === 'search-all') {
+    state.filter = { ...DEFAULT_FILTER, query: query.value, sort: state.filter.sort };
+    syncUrl();
+    showCatalog();
+    query.focus();
+  }
+});
+
 byId('tray-search').addEventListener('click', () => {
   query.focus();
   query.select();
@@ -126,7 +138,7 @@ byId('tray-clear').addEventListener('click', () => {
   updateTray();
   query.focus();
 });
-byId('catalog-rows').addEventListener('click', (event) => {
+byId('catalog').addEventListener('click', (event) => {
   const button = (event.target as Element).closest<HTMLButtonElement>('button[data-model]');
   if (!button) return;
   const id = button.dataset.model!;
