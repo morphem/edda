@@ -50,3 +50,12 @@ npm run build:preview      # build dist/ and mirror cleanly into publish/ for /d
 | `scripts/` · `tests/` | Model page generator, source PDF archiver, data validator, dist link/CSP checker, nginx CSP renderer, and `node:test` suite. |
 | `archive/` | Gitignored local vault of downloaded official System Card PDFs and HTML snapshots (tracked by hash in `src/data/archive-manifest.json`). |
 | `Dockerfile` · `deploy/` · `unraid/` · `.github/workflows/` | Hardened `99:100` nginx container, SWAG site-conf, Unraid CA template (port `8694`), and CI/GHCR workflows. |
+
+## Optional product counts
+
+Visitors can use every feature without making a choice. The local usage module reads a
+site-specific preference. Only explicit opt-in permits fixed event names. Never add form
+values, addresses, identifiers or raw URLs. Keep the release constant in usage.js and the
+SWAG allowlist in deploy/ in sync when a measurement cohort changes. Deploy the allowlist
+before the client. Keep prior categories while older clients are active. Run the live browser
+checks documented in the BlinkNeuron landing repository after deployment.

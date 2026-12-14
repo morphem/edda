@@ -6,6 +6,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.10.3',
+    date: '2026-12-14',
+    items: [{ where: 'Privacy', text: 'Choose whether to share feature counts and time on the page. You can withdraw at any time.' }],
+  },
+  {
     version: '0.10.2',
     date: '2026-12-14',
     items: [{ where: 'Catalog', text: 'Open model cards and check sources even when JavaScript is unavailable.' }],
