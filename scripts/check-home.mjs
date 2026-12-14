@@ -36,7 +36,7 @@ export async function checkHome(browser, origin, csp, outDir) {
         await view('catalog');
         assert.equal(await query.inputValue(), 'sonnet');
         assert.ok(await rows.count() > 0 && await rows.count() < catalog.length);
-        const captureMatch = (name) => tab.screenshot({ path: join(outDir, `exp-04-${name}-${width}-${theme}.png`) });
+        const captureMatch = (name) => tab.screenshot({ path: join(outDir, `home-search-${name}-${width}-${theme}.png`) });
         await query.fill('gpt 5 1 thinking');
         await view('catalog');
         assert.equal(await rows.first().locator('button').getAttribute('data-model'), 'gpt-5-1-thinking');
@@ -56,6 +56,8 @@ export async function checkHome(browser, origin, csp, outDir) {
         await tab.keyboard.type('gpt 4o');
         assert.equal(await rows.count(), 0);
         assert.match(await find('#search-match').innerText(), /exclude GPT-4o/);
+        assert.match(await find('#catalog-count').innerText(), /exclude GPT-4o/);
+        assert.equal(await find('#search-match').getAttribute('aria-label'), 'Filter notice');
         await captureMatch('filters');
         await press('#search-all');
         assert.equal(await query.inputValue(), 'gpt 4o');

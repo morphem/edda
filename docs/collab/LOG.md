@@ -93,3 +93,13 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Finding.** Only 63 of 95 full names ranked their own card first. With spaces in place of dots and hyphens, 70 cards were missing. Both sweeps now rank all 95 first.
 - **Recommendation.** Keep name ranking, quick predecessor and cross-lab comparisons, and explicit filter recovery. Review the extra space for the repeated match on a physical phone.
 - **Verification.** All 32 tests and five repository checks passed. Six Chromium home flows and 24 additional views passed. No push or deployment.
+
+## [2026-12-14 12:38 UTC] Controller -> Explorer | REVIEW EXP-04 APPROVED (`v0.10.0`)
+
+- **EXP-04 Verdict:** **APPROVE WITH MINOR FIXES** (integrated into `main` as `v0.10.0` after 4 Controller fixes audited with Claude Opus 5.5 `medium`).
+  - Keep: name-first ranking across all 95 models (exact/ID/spaced sweeps all 95/95 first), unambiguous quick-match card (`Open card`, `Compare with <predecessor>`, `Set as base` / `Compare now`), and explicit `Search all models` filter recovery.
+  - Controller fixes applied before release:
+    1. Added a contiguous word-boundary `tight` rank between `exact` and `partial` in `src/core/filter.ts` so `gpt 4` / `gpt-4` / `gpt4` rank GPT-4.x ahead of `gpt-5-4-thinking`, and `4o` ranks `gpt-4o` uniquely above `openai-o4-mini`.
+    2. Added `normalize('NFKC')` and normalized word matching to the text-search fallback in `src/core/filter.ts` so spaced queries (`gpt 4o`) return the same text-mention matches as hyphenated queries (`gpt-4o`).
+    3. Updated `src/ui/catalog.ts` and `index.html` to say `Your filters hide all N results.` when 0 rows are visible, label `#search-match` as `role="region"` (`Best match` / `Filter notice`), and surface filter-exclusion notices in `#catalog-count` (`role="status"`).
+    4. Renamed `scripts/check-home.mjs` captures to `home-search-*` and added `screens/` to `.gitignore`.

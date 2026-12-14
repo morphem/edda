@@ -4,6 +4,7 @@ publish/
 /models/
 /archive/
 .cache/
+screens/
 nginx.generated.conf
 .DS_Store
 *.log

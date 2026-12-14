@@ -53,11 +53,11 @@ function statusBadge(model: ModelCard) {
   return badge(STATUS[model.status], model.status === 'deprecated' ? 'amber' : 'dim');
 }
 
-function showMatch(filter: CatalogFilter, results: ModelCard[], today: string) {
+function showMatch(filter: CatalogFilter, results: ModelCard[], today: string): string | null {
   const panel = byId('search-match');
   panel.hidden = true;
   panel.replaceChildren();
-  if (!filter.query.trim()) return;
+  if (!filter.query.trim()) return null;
   const [first, second] = results;
   const match = first && nameMatch(first, filter.query);
   if (match !== 'exact') {
@@ -65,17 +65,23 @@ function showMatch(filter: CatalogFilter, results: ModelCard[], today: string) {
     const hiddenExact = all.length && nameMatch(all[0], filter.query) === 'exact';
     if (hiddenExact || (!match && all.length > results.length)) {
       const hidden = all.length - results.length;
+      const notice = hiddenExact
+        ? `Your filters exclude ${all[0].name}.`
+        : results.length === 0
+          ? `Your filters hide ${hidden === 1 ? '1 result' : `all ${hidden} results`}.`
+          : `Your filters hide ${hidden} more ${hidden === 1 ? 'result' : 'results'}.`;
+      panel.setAttribute('aria-label', 'Filter notice');
       panel.append(
-        el('p', {}, hiddenExact ? `Your filters exclude ${all[0].name}.`
-          : `Your filters hide ${hidden} more ${hidden === 1 ? 'result' : 'results'}.`),
+        el('p', {}, notice),
         el('button', { type: 'button', class: 'button', id: 'search-all' }, 'Search all models'),
       );
       panel.hidden = false;
-      return;
+      return notice;
     }
   }
-  if (!match || (second && nameMatch(second, filter.query) === match)) return;
+  if (!match || (second && nameMatch(second, filter.query) === match)) return null;
   const parent = first.predecessorId && MODEL_BY_ID.get(first.predecessorId);
+  panel.setAttribute('aria-label', 'Best match');
   panel.append(
     el('div', { class: 'highlight-meta' }, statusBadge(first), first.releaseDate),
     el('strong', {}, first.name),
@@ -87,17 +93,20 @@ function showMatch(filter: CatalogFilter, results: ModelCard[], today: string) {
     ),
   );
   panel.hidden = false;
+  return null;
 }
 
 export function renderRows(filter: CatalogFilter, today: string) {
   const results = filterModels(MODELS, filter, today);
-  showMatch(filter, results, today);
+  const filterNotice = showMatch(filter, results, today);
   byId('archive-highlights').hidden = results.length !== MODELS.length || Boolean(filter.query.trim());
   const extras = [filter.notices, filter.weights, filter.reasoning, filter.disclosure].filter((v) => v !== 'all');
   byId('extra-count').textContent = extras.length ? ` (${extras.length})` : '';
   byId('catalog-count').textContent = results.length
-    ? `${results.length} of ${MODELS.length} model cards${filter.query.trim() ? ' · Name matches first' : ''}`
-    : 'No results with the current search and filters.';
+    ? `${results.length} of ${MODELS.length} model cards${filter.query.trim() ? ' · Name matches first' : ''}${filterNotice ? ` · ${filterNotice}` : ''}`
+    : filterNotice
+      ? `No results with the current search and filters. ${filterNotice}`
+      : 'No results with the current search and filters.';
   byId('catalog-table').hidden = !results.length;
   byId('catalog-rows').replaceChildren(...results.map((model) => {
     const vendor = VENDOR_BY_ID.get(model.vendorId)!;

@@ -29,15 +29,21 @@ export const DEFAULT_FILTER: CatalogFilter = {
 
 // Keep digit runs intact so 4.1 and 41 remain different versions.
 function words(value: string) {
-  return value.toLowerCase().match(/\p{L}+|[0-9]+/gu) ?? [];
+  return value.normalize('NFKC').toLowerCase().match(/\p{L}+|[0-9]+/gu) ?? [];
 }
 
-export function nameMatch(model: ModelCard, query: string): 'exact' | 'partial' | null {
+export type NameMatchRank = 'exact' | 'tight' | 'partial';
+
+const MATCH_RANK: Record<NameMatchRank, number> = { exact: 0, tight: 1, partial: 2 };
+
+export function nameMatch(model: ModelCard, query: string): NameMatchRank | null {
   const tokens = words(query);
   if (!tokens.length) return null;
   const phrase = tokens.join(' ');
   const names = [model.name, model.id, model.shortName].map(words);
   if (names.some((name) => name.join(' ') === phrase)) return 'exact';
+  const padded = ` ${phrase} `;
+  if (names.some((name) => ` ${name.join(' ')} `.includes(padded))) return 'tight';
   // Allow "sonnet 3.7" for "Claude 3.7 Sonnet". Keep version numbers in order.
   for (const name of names) {
     const remaining = [...name];
@@ -56,7 +62,9 @@ export function nameMatch(model: ModelCard, query: string): 'exact' | 'partial' 
 }
 
 export function filterModels(models: readonly ModelCard[], filter: CatalogFilter, today = new Date().toISOString().slice(0, 10)): ModelCard[] {
-  const needle = filter.query.trim().toLowerCase();
+  const needle = filter.query.normalize('NFKC').trim().toLowerCase();
+  const queryTokens = needle ? words(needle) : [];
+  const paddedQuery = queryTokens.length ? ` ${queryTokens.join(' ')} ` : '';
 
   const rank = new Map<ModelCard, number>();
   const matched = models.filter((model) => {
@@ -73,7 +81,7 @@ export function filterModels(models: readonly ModelCard[], filter: CatalogFilter
     if (!needle) return true;
     const match = nameMatch(model, needle);
     if (match) {
-      rank.set(model, match === 'exact' ? 0 : 1);
+      rank.set(model, MATCH_RANK[match]);
       return true;
     }
     const haystack = [
@@ -93,11 +101,12 @@ export function filterModels(models: readonly ModelCard[], filter: CatalogFilter
     ]
       .join(' ')
       .toLowerCase();
-    return haystack.includes(needle);
+    if (haystack.includes(needle)) return true;
+    return Boolean(paddedQuery) && ` ${words(haystack).join(' ')} `.includes(paddedQuery);
   });
 
   return [...matched].sort((a, b) => {
-    const relevance = (rank.get(a) ?? 2) - (rank.get(b) ?? 2);
+    const relevance = (rank.get(a) ?? 3) - (rank.get(b) ?? 3);
     if (relevance) return relevance;
     if (filter.sort === 'oldest') {
       return a.releaseDate.localeCompare(b.releaseDate) || a.name.localeCompare(b.name);

@@ -6,13 +6,14 @@ Mode: **Mode A** (`docs/collab/` committed blackboard). Worker delegation: **Cla
 
 UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fill key historical lineage gaps (**Batch 2a**, starting with the highest-impact historical anchors across major labs) using verified primary sources and SHA-256 local archiving.
 
-## Baseline (`v0.9.0`, 2026-12-14)
+## Baseline (`v0.10.0`, 2026-12-14)
 
 - **Live:** `https://edda.blinkneuron.eu/` · 95 models across 10 labs and 19 families · 95/95 archived with SHA-256 · 178 lifecycle notices across 51 models · 27 Kvasir links.
 - **Shipped UI Series:**
   - **EXP-01 (`v0.5.0`):** Generation Diff with sourced changes, limitations, 47 direct pairs, and mode-preserving benchmark groups.
   - **EXP-02 (`v0.6.0`):** Four-view home (`Catalog · Changes · Timeline · Generation Diff`), compact Catalog, cross-search compare tray, dated `Changes` index, explicit URL routing.
   - **EXP-03 (`v0.7.0`):** Zero-overlap monthly Timeline, true branching lineages with zero false edges across all 65 dossiers, and evidence-first model pages.
+  - **EXP-04 (`v0.10.0`):** Name-first search ranking across all 95 models (including spaced, punctuated, and reordered queries), quick-match comparison card, and accessible filter recovery.
 
 ## Guardrails (Controller)
 
@@ -29,7 +30,7 @@ UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fil
 | EXP-01 | Generation Diff with sourced changes, limitations & benchmark modes | Explorer | APPROVED (`v0.5.0`) | [exp-01-change-index.md](exp-01-change-index.md) |
 | EXP-02 | Four-view home, compact Catalog, Changes index & URL intent | Explorer | APPROVED (`v0.6.0`) | [exp-02-home-redesign.md](exp-02-home-redesign.md) |
 | EXP-03 | Timeline crowding, true branching lineages & model dossier lead | Explorer | APPROVED (`v0.7.0`) | [exp-03-timeline-lineage.md](exp-03-timeline-lineage.md) |
-| EXP-04 | Discovery and comparison at 95 models | Explorer | **REVIEW** | [exp-04-discovery.md](exp-04-discovery.md) |
+| EXP-04 | Discovery and comparison at 95 models | Explorer | APPROVED (`v0.10.0`) | [exp-04-discovery.md](exp-04-discovery.md) |
 | BATCH-2A | Highest-priority historical model cards (15 cards, 80/80 archived) | Controller | **DONE (`v0.8.0`)** | `docs/research/batch2a-*.md` |
 | BATCH-2B | Remaining multi-generation historical gaps (15 cards, 95/95 archived) | Controller | **DONE (`v0.9.0`)** | `docs/research/batch2b-*.md` |
 | WATCHLIST | Automated 10-lab vendor release & deprecation scanner (1-week GitHub Issues trial) | Controller | **ACTIVE (trial)** | `scripts/watch-sources.mjs` |
@@ -39,3 +40,4 @@ UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fil
 - **2026-12-13:** Accepted EXP-01 (`v0.5.0`), EXP-02 (`v0.6.0`), and EXP-03 (`v0.7.0`).
 - **2026-12-13:** Proceed with historical catalog expansion starting from the highest-priority missing anchors (Batch 2a).
 - **2026-12-14:** Run a 1-week GitHub Actions trial of the vendor source watchlist (`contents: read` + `issues: write`, zero PRs or commits to `main`, silent bootstrap). Keep the standalone CLI portable to a private Paseo schedule if preferred after the trial.
+- **2026-12-14:** Accepted EXP-04 (`v0.10.0`) with four Controller fixes (contiguous `tight` partial rank, normalized text-fallback parity, empty-result wording + region/status accessibility, and neutral `home-search-*` screenshot names).

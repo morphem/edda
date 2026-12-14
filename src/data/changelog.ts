@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.10.0',
+    date: '2026-12-14',
+    items: [
+      {
+        where: 'Catalog Search',
+        text: 'Ranked official model names, IDs, and short names ahead of text references across all 95 models, tolerating spaces, punctuation, full-width characters, and reordered words while preserving contiguous version matches (such as 4o and gpt 4) and full text-mention parity.',
+      },
+      {
+        where: 'Quick Match & Filter Recovery',
+        text: 'Added a quick-match card directly below search for unambiguous hits (Open card, Compare with predecessor, and Set as base / Compare now) plus explicit filter recovery with accessible status announcements when active filters hide matching models.',
+      },
+    ],
+  },
+  {
     version: '0.9.0',
     date: '2026-12-14',
     items: [
