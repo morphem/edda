@@ -78,13 +78,15 @@ ${themeBlock}
 </div>
 
 <main id="model-page-root" class="page-width" tabindex="-1">
-  <noscript>
     <article class="noscript-card">
       <h1>${escapeHtml(model.name)}</h1>
       <p>${description}</p>
+      <p>Context window: ${escapeHtml(model.specs.contextLabel)}. Parameters: ${escapeHtml(model.specs.parametersLabel)}.</p>
+      <p>Card published: ${escapeHtml(model.cardDate)}. Sources checked: ${escapeHtml(model.source.verifiedAt)}.</p>
       <p>Release date: ${escapeHtml(model.releaseDate)}. Primary source: <a href="${escapeHtml(model.source.primaryUrl)}">${escapeHtml(model.source.primaryLabel)}</a>.</p>
+      <ul>${model.source.secondaryUrls.map(({ label, url }) =>
+        `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join('')}</ul>
     </article>
-  </noscript>
 </main>
 
 <footer class="site-footer page-width">
@@ -139,6 +141,20 @@ try {
   }
 
   mkdirSync('models', { recursive: true });
+  const directoryRows = models.map((model) =>
+    `<tr><td><a href="./models/${model.id}/">${escapeHtml(model.name)}</a></td>` +
+    `<td>${escapeHtml(model.releaseDate)}</td><td colspan="3">${escapeHtml(model.familyName)}</td></tr>`);
+  writeFileSync('models/directory.inc', directoryRows.join('\n'));
+  const paths = ['/', ...Array.from(pages.keys(), (id) => `/models/${id}/`)];
+  const entries = paths.map((path) => `  <url><loc>${ORIGIN}${path}</loc></url>`);
+  writeFileSync('public/sitemap.xml', [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    '</urlset>',
+    '',
+  ].join('\n'));
+
   for (const [id, html] of pages) {
     const directory = join('models', id);
     mkdirSync(directory, { recursive: true });
