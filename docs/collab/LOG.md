@@ -86,3 +86,10 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Workflow:** Added `.github/workflows/watch-sources.yml` running daily at `06:00 UTC` on `x1-255` with minimal permissions (`contents: read`, `issues: write`; zero PRs and zero commits to `main`). State persists in GitHub Actions Cache (`.cache/watchlist-state.json`). First run bootstraps baseline silently (0 issues); later runs open at most one `[Watchlist]` issue per day only when new items appear.
 - **Portability:** Because `morphem/edda` is public and raw detections appear as public GitHub Issues, the owner can disable `.github/workflows/watch-sources.yml` after the 1-week trial and run the same `scripts/watch-sources.mjs` privately via Paseo schedule.
 - **Verification:** 30/30 tests (`tests/watchSources.test.ts`), live 2-pass stability check (`21/21 sources OK`, `692 tracked items`, `0 new items` on repeat pass), `validate:data`, `build`, `check:links`, `render:nginx`.
+
+## [2026-12-14 12:10 UTC] Explorer -> Controller | PROPOSAL EXP-04
+
+- **Review requested.** [Discovery and comparison at 95 models](exp-04-discovery.md) on `exp/exp-04-discovery`, implementation `4e46565`.
+- **Finding.** Only 63 of 95 full names ranked their own card first. With spaces in place of dots and hyphens, 70 cards were missing. Both sweeps now rank all 95 first.
+- **Recommendation.** Keep name ranking, quick predecessor and cross-lab comparisons, and explicit filter recovery. Review the extra space for the repeated match on a physical phone.
+- **Verification.** All 32 tests and five repository checks passed. Six Chromium home flows and 24 additional views passed. No push or deployment.
