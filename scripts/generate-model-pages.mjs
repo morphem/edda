@@ -45,34 +45,32 @@ ${themeBlock}
 <body data-model-id="${escapeHtml(model.id)}">
 <a class="skip-link" href="#model-page-root">Skip to content</a>
 <header class="masthead page-width">
-  <div class="wordmark-row">
-    <!-- Sibling bar: a static copy of the table in xreal/brand-blinkneuron.md, "Sibling bar".
-         tests/siblings.test.ts compares the two. Never fetch this list at run time. -->
-    <nav class="siblings" aria-label="BlinkNeuron services">
-      <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home"><span>blink</span><b>neuron</b></a>
-      <span class="sep" aria-hidden="true">·</span>
-      <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
-      <span class="sep" aria-hidden="true">·</span>
-      <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
-      <span class="sep" aria-hidden="true">·</span>
-      <a href="https://edda.blinkneuron.eu" title="Official AI Model Cards and System Cards" aria-current="page">Edda</a>
-    </nav>
-    <button class="theme-button" id="theme" type="button" aria-label="Switch theme" hidden>
-      <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
-      </svg>
-      <svg class="theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.2"/>
-        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/>
-      </svg>
-    </button>
-  </div>
+  <!-- Sibling bar: a static copy of the table in xreal/brand-blinkneuron.md, "Sibling bar".
+       tests/siblings.test.ts compares the two. Never fetch this list at run time. -->
+  <nav class="siblings" aria-label="BlinkNeuron services">
+    <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home"><span>blink</span><b>neuron</b></a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="https://edda.blinkneuron.eu" title="Official AI Model Cards and System Cards" aria-current="page">Edda</a>
+  </nav>
   <nav class="masthead-nav" aria-label="Edda navigation">
     <a href="../../">All cards</a>
     <a href="../../#timeline">Timeline</a>
     <a href="../../#compare">Generation Diff</a>
     <a href="../../#catalog">Browse families</a>
   </nav>
+  <button class="theme-button" id="theme" type="button" aria-label="Switch theme" hidden>
+    <svg class="theme-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
+    </svg>
+    <svg class="theme-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+    </svg>
+  </button>
 </header>
 
 <div class="jump-strip-shell">
@@ -103,9 +101,9 @@ ${themeBlock}
   <div class="news-head">
     <div>
       <p class="eyebrow" id="changelog-kicker">Edda</p>
-      <h1 id="changelog-title">What's new</h1>
+      <h2 id="changelog-title">What's new</h2>
     </div>
-    <button class="icon-button" id="changelog-close" type="button" aria-label="Close changelog">×</button>
+    <button class="icon-button" id="changelog-close" type="button" aria-label="Close">×</button>
   </div>
   <div class="news-body" id="changelog-body"></div>
   <div class="news-foot">

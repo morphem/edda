@@ -103,3 +103,8 @@ Chronological handoff log between Controller and Explorer. Append new entries at
     2. Added `normalize('NFKC')` and normalized word matching to the text-search fallback in `src/core/filter.ts` so spaced queries (`gpt 4o`) return the same text-mention matches as hyphenated queries (`gpt-4o`).
     3. Updated `src/ui/catalog.ts` and `index.html` to say `Your filters hide all N results.` when 0 rows are visible, label `#search-match` as `role="region"` (`Best match` / `Filter notice`), and surface filter-exclusion notices in `#catalog-count` (`role="status"`).
     4. Renamed `scripts/check-home.mjs` captures to `home-search-*` and added `screens/` to `.gitignore`.
+
+## [2026-12-14 16:05 UTC] Controller | RELEASE `v0.10.1` (BLINKNEURON MASTHEAD & DIALOG ALIGNMENT)
+
+- **Alignment:** Aligned Edda's masthead, archive heading (`--bn-display: clamp(2rem, 4vw, 3.25rem)`, `1.05`, `-0.035em`, `700`), tagline (`.95rem/1.5` with `.35rem` top margin, `.85rem` at `<= 48rem`), far-edge `34×28 px` theme switch, `1.65rem` myth button with full non-`interestfor` fallback (`focus`, `hover` + pointer entry, `tap`, `blur`, `Escape`, `aria-describedby`), and `.news-dialog` (`--bn-news: min(36rem, calc(100vw - 2rem))`, `max-height: min(80vh, 760px)`, `14px` radius, `2px` cyan top rule, `<h2>` title, Close at top right, scrolling body, right-aligned footer) across `index.html` and all 95 generated model pages.
+- **Verification:** `32/32` unit tests (including `tests/siblings.test.ts`), `validate:data`, `build`, `check:links`, `render:nginx`, and X1-255 Chromium suite (including explicit `interestfor`-disabled desktop + touch fallback tests and 24 CSP views) all passed.

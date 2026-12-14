@@ -6,6 +6,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.10.1',
+    date: '2026-12-14',
+    items: [
+      {
+        where: 'BlinkNeuron Masthead & Heading',
+        text: 'Aligned the masthead, display title scale, tagline rhythm, and far-edge theme toggle with the shared BlinkNeuron triad standard across the home archive and all 95 model pages while keeping the compact mobile height.',
+      },
+      {
+        where: 'Myth Tooltip & What\'s New Dialog',
+        text: 'Added full keyboard, hover, pointer-entry, tap, and Escape fallback handling for the Why Edda? button when interestfor is unavailable, and aligned the What\'s new dialog chrome (36rem width, 14px radius, 2px cyan top rule, h2 title, scrolling body, and right-aligned footer).',
+      },
+    ],
+  },
+  {
     version: '0.10.0',
     date: '2026-12-14',
     items: [

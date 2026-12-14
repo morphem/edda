@@ -81,27 +81,13 @@ export function initThemeToggle(onThemeChange?: () => void): void {
 
 export function initMythToggletips(): void {
   const probe = document.createElement('div');
-  if ('popover' in probe) {
+  const supportsPopover = 'popover' in probe;
+  let supportsHint = false;
+  if (supportsPopover) {
     (probe as HTMLElement & { popover: string }).popover = 'hint';
-    if ((probe as HTMLElement & { popover: string }).popover !== 'hint') {
-      document.addEventListener(
-        'beforetoggle',
-        (event) => {
-          const target = event.target;
-          const toggleEvent = event as Event & { newState?: string };
-          if (!(target instanceof HTMLElement)) return;
-          if (toggleEvent.newState !== 'open') return;
-          if (target.getAttribute('popover') === 'hint' && target.id) {
-            const hasClicker = document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`);
-            if (hasClicker) {
-              (target as HTMLElement & { popover: string }).popover = 'auto';
-            }
-          }
-        },
-        true,
-      );
-    }
+    supportsHint = (probe as HTMLElement & { popover: string }).popover === 'hint';
   }
+  const supportsInterest = 'interestForElement' in HTMLButtonElement.prototype;
 
   document.addEventListener(
     'toggle',
@@ -117,17 +103,145 @@ export function initMythToggletips(): void {
     },
     true,
   );
+
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>('.myth-trigger')) {
+    const targetId = trigger.getAttribute('popovertarget') ?? trigger.getAttribute('interestfor');
+    const card = targetId ? document.getElementById(targetId) : null;
+    if (!card) continue;
+
+    if (supportsPopover && !supportsHint && card.getAttribute('popover') === 'hint') {
+      (card as HTMLElement & { popover: string }).popover = 'auto';
+    }
+
+    if (supportsInterest) continue;
+    trigger.removeAttribute('interestfor');
+
+    let closeTimer: number | undefined;
+    let pinnedByTap = false;
+    let pointerDownActive = false;
+
+    const isOpen = () => (supportsPopover ? card.matches(':popover-open') : !card.hidden);
+    const cancelClose = () => {
+      if (closeTimer !== undefined) {
+        window.clearTimeout(closeTimer);
+        closeTimer = undefined;
+      }
+    };
+    const openCard = () => {
+      cancelClose();
+      if (isOpen()) return;
+      if (supportsPopover) {
+        try {
+          (card as HTMLElement & { showPopover: (opts?: { source?: HTMLElement }) => void }).showPopover({ source: trigger });
+        } catch {
+          (card as HTMLElement & { showPopover: () => void }).showPopover();
+        }
+      } else {
+        card.hidden = false;
+      }
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+    const closeCard = () => {
+      cancelClose();
+      pinnedByTap = false;
+      if (!isOpen()) return;
+      if (supportsPopover) {
+        (card as HTMLElement & { hidePopover: () => void }).hidePopover();
+      } else {
+        card.hidden = true;
+      }
+      trigger.setAttribute('aria-expanded', 'false');
+    };
+    const scheduleClose = () => {
+      cancelClose();
+      closeTimer = window.setTimeout(() => {
+        closeTimer = undefined;
+        if (pinnedByTap) return;
+        if (document.activeElement === trigger) return;
+        if (trigger.matches(':hover') || card.matches(':hover')) return;
+        closeCard();
+      }, 160);
+    };
+
+    if (!supportsPopover) {
+      card.hidden = true;
+    }
+
+    card.addEventListener('toggle', () => {
+      if (!isOpen()) pinnedByTap = false;
+    });
+
+    trigger.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      openCard();
+    });
+    trigger.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      scheduleClose();
+    });
+    card.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      cancelClose();
+    });
+    card.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      scheduleClose();
+    });
+
+    trigger.addEventListener('pointerdown', () => {
+      pointerDownActive = true;
+    });
+    window.addEventListener('pointerup', () => {
+      queueMicrotask(() => { pointerDownActive = false; });
+    });
+    window.addEventListener('pointercancel', () => {
+      pointerDownActive = false;
+    });
+
+    trigger.addEventListener('focus', () => {
+      if (pointerDownActive) return;
+      openCard();
+    });
+    trigger.addEventListener('blur', () => {
+      pinnedByTap = false;
+      if (!card.matches(':hover')) closeCard();
+    });
+
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      pointerDownActive = false;
+      if (isOpen() && (pinnedByTap || event.detail === 0)) {
+        closeCard();
+      } else if (isOpen() && !trigger.matches(':hover')) {
+        closeCard();
+      } else {
+        pinnedByTap = true;
+        openCard();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        event.preventDefault();
+        closeCard();
+      }
+    });
+  }
 }
 
 export function initChangelogDialog(): void {
   const dialog = document.getElementById('changelog-dialog') as HTMLDialogElement | null;
   const body = document.getElementById('changelog-body');
+  const kicker = document.getElementById('changelog-kicker');
   const triggerFooter = document.getElementById('changelog-link');
   const triggerVersion = document.getElementById('version-link');
   const closeBtn = document.getElementById('changelog-close');
   const okBtn = document.getElementById('changelog-ok');
   if (!dialog || !body) return;
 
+  if (kicker) {
+    kicker.textContent = `Edda · v${VERSION}`;
+  }
   if (triggerVersion) {
     triggerVersion.textContent = `v${VERSION}`;
     triggerVersion.hidden = false;
@@ -172,7 +286,10 @@ export function initChangelogDialog(): void {
     }
   };
 
-  const openDialog = () => {
+  let lastTrigger: HTMLElement | null = null;
+
+  const openDialog = (trigger?: HTMLElement | null) => {
+    lastTrigger = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     renderEntries();
     if (!dialog.open) dialog.showModal();
   };
@@ -188,10 +305,14 @@ export function initChangelogDialog(): void {
     } catch {
       // Ignore storage failures.
     }
+    if (lastTrigger && lastTrigger.isConnected) {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
   });
 
-  triggerFooter?.addEventListener('click', openDialog);
-  triggerVersion?.addEventListener('click', openDialog);
+  triggerFooter?.addEventListener('click', () => openDialog(triggerFooter));
+  triggerVersion?.addEventListener('click', () => openDialog(triggerVersion));
   closeBtn?.addEventListener('click', closeDialog);
   okBtn?.addEventListener('click', closeDialog);
 

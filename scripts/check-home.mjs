@@ -99,6 +99,82 @@ export async function checkHome(browser, origin, csp, outDir) {
         assert.match(await find('.highlight.latest').innerText(), /GPT-6.3 Astra/);
         assert.match(await find('.highlight.next').innerText(), /Gemini 4 Argon/);
         await capture('catalog');
+        const mastheadCheck = await tab.evaluate(() => {
+          const masthead = document.querySelector('.masthead').getBoundingClientRect();
+          const siblings = document.querySelector('.siblings').getBoundingClientRect();
+          const themeBtn = document.getElementById('theme').getBoundingClientRect();
+          const h1 = document.querySelector('.archive-heading h1');
+          const h1Style = getComputedStyle(h1);
+          const tag = document.querySelector('.archive-tagline');
+          const tagStyle = getComputedStyle(tag);
+          const myth = document.getElementById('myth-trigger');
+          const mythBox = myth.getBoundingClientRect();
+          return {
+            mastheadRight: masthead.right,
+            themeRight: themeBtn.right,
+            themeTop: themeBtn.top,
+            siblingsTop: siblings.top,
+            h1Weight: h1Style.fontWeight,
+            h1Size: parseFloat(h1Style.fontSize),
+            h1Line: parseFloat(h1Style.lineHeight),
+            tagSize: parseFloat(tagStyle.fontSize),
+            tagMarginTop: parseFloat(tagStyle.marginTop),
+            mythWidth: mythBox.width,
+            mythHeight: mythBox.height,
+            mythDescribedBy: myth.getAttribute('aria-describedby'),
+          };
+        });
+        assert.ok(Math.abs(mastheadCheck.themeRight - mastheadCheck.mastheadRight) <= 2, `theme at far edge (${width})`);
+        assert.ok(Math.abs(mastheadCheck.themeTop - mastheadCheck.siblingsTop) <= 14, `theme on top row (${width})`);
+        assert.equal(mastheadCheck.h1Weight, '700');
+        assert.ok(Math.abs(mastheadCheck.h1Line - mastheadCheck.h1Size * 1.05) <= 1.2);
+        assert.ok(Math.abs(mastheadCheck.tagSize - (width <= 768 ? 13.6 : 15.2)) <= 0.6);
+        assert.ok(Math.abs(mastheadCheck.tagMarginTop - 5.6) <= 0.6);
+        assert.ok(Math.abs(mastheadCheck.mythWidth - 26.4) <= 1 && Math.abs(mastheadCheck.mythHeight - 26.4) <= 1);
+        assert.equal(mastheadCheck.mythDescribedBy, 'edda-myth');
+
+        await find('#version-link').click();
+        await find('#changelog-dialog[open]').waitFor();
+        const dialogCheck = await tab.evaluate(() => {
+          const dlg = document.getElementById('changelog-dialog');
+          const style = getComputedStyle(dlg);
+          const box = dlg.getBoundingClientRect();
+          const title = document.getElementById('changelog-title');
+          const head = dlg.querySelector('.news-head').getBoundingClientRect();
+          const close = document.getElementById('changelog-close').getBoundingClientRect();
+          const foot = dlg.querySelector('.news-foot').getBoundingClientRect();
+          const okBtn = document.getElementById('changelog-ok').getBoundingClientRect();
+          const bodyStyle = getComputedStyle(dlg.querySelector('.news-body'));
+          return {
+            tagName: title.tagName,
+            width: box.width,
+            expectedWidth: Math.min(36 * 16, window.innerWidth - 32),
+            height: box.height,
+            maxHeight: Math.min(window.innerHeight * 0.8, 760),
+            radius: style.borderTopLeftRadius,
+            topBorder: style.borderTopWidth,
+            closeRightGap: head.right - close.right,
+            closeTopGap: close.top - head.top,
+            bodyOverflowY: bodyStyle.overflowY,
+            okRightGap: foot.right - okBtn.right,
+          };
+        });
+        assert.equal(dialogCheck.tagName, 'H2');
+        assert.ok(Math.abs(dialogCheck.width - dialogCheck.expectedWidth) <= 2);
+        assert.ok(dialogCheck.height <= dialogCheck.maxHeight + 2);
+        assert.equal(dialogCheck.radius, '14px');
+        assert.equal(dialogCheck.topBorder, '2px');
+        assert.ok(dialogCheck.closeRightGap >= 0 && dialogCheck.closeRightGap <= 28);
+        assert.ok(dialogCheck.closeTopGap >= 0 && dialogCheck.closeTopGap <= 28);
+        assert.equal(dialogCheck.bodyOverflowY, 'auto');
+        assert.ok(dialogCheck.okRightGap >= 0 && dialogCheck.okRightGap <= 28);
+        if (width === 1440 || width === 360) {
+          await tab.screenshot({ path: join(outDir, `home-news-dialog-${width}-${theme}.png`) });
+        }
+        await tab.keyboard.press('Escape');
+        assert.equal(await find('#changelog-dialog[open]').count(), 0);
+        assert.ok(await find('#version-link').evaluate((el) => document.activeElement === el));
+
         await find('#featured-only').check();
         assert.equal(await rows.count(), 7);
         await find('#featured-only').uncheck();
@@ -219,6 +295,78 @@ export async function checkHome(browser, origin, csp, outDir) {
       } finally {
         await tab.close();
       }
+    }
+  }
+
+  // Verify myth button interactions explicitly without native interestfor support.
+  for (const touch of [false, true]) {
+    const context = await browser.newContext({
+      viewport: touch ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      hasTouch: touch,
+      colorScheme: 'dark',
+    });
+    const tab = await context.newPage();
+    const errors = [];
+    tab.on('pageerror', (e) => errors.push(e.message));
+    tab.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await tab.addInitScript(() => {
+      try {
+        delete HTMLButtonElement.prototype.interestForElement;
+      } catch {
+        // Ignore if non-configurable.
+      }
+    });
+    try {
+      await tab.goto(origin + '/');
+      const trigger = tab.locator('#myth-trigger');
+      const card = tab.locator('#edda-myth');
+      await trigger.waitFor();
+      assert.equal(await trigger.getAttribute('interestfor'), null);
+      assert.equal(await trigger.getAttribute('aria-describedby'), 'edda-myth');
+      assert.equal(await card.isVisible(), false);
+
+      // Focus -> opens, Escape -> dismisses.
+      await trigger.focus();
+      assert.equal(await card.isVisible(), true);
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+      await tab.keyboard.press('Escape');
+      assert.equal(await card.isVisible(), false);
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+
+      // Focus -> opens, loss of focus -> dismisses.
+      await tab.locator('#version-link').focus();
+      await trigger.focus();
+      assert.equal(await card.isVisible(), true);
+      await tab.locator('#version-link').focus();
+      assert.equal(await card.isVisible(), false);
+
+      if (!touch) {
+        // Hover trigger -> opens; move pointer into tooltip -> stays open; leave -> closes.
+        await trigger.hover();
+        assert.equal(await card.isVisible(), true);
+        await card.hover();
+        await tab.waitForTimeout(220);
+        assert.equal(await card.isVisible(), true);
+        await tab.mouse.move(4, 4);
+        await tab.waitForTimeout(260);
+        assert.equal(await card.isVisible(), false);
+      } else {
+        // Tap opens, second tap closes, tap + Escape closes.
+        await trigger.tap();
+        assert.equal(await card.isVisible(), true);
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+        await trigger.tap();
+        assert.equal(await card.isVisible(), false);
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+        await trigger.tap();
+        assert.equal(await card.isVisible(), true);
+        await tab.keyboard.press('Escape');
+        assert.equal(await card.isVisible(), false);
+      }
+      assert.deepEqual(errors, []);
+      console.log(`ok   Myth fallback without interestfor · ${touch ? 'touch 390 px' : 'desktop 1440 px'}`);
+    } finally {
+      await context.close();
     }
   }
 }
