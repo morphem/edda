@@ -6,6 +6,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.10.5',
+    date: '2026-12-15',
+    items: [{ where: 'Privacy', text: 'Find usage settings in the footer after you choose. Privacy stays in place when you open it.' }],
+  },
+  {
     version: '0.10.4',
     date: '2026-12-15',
     items: [{ where: 'Catalog', text: 'Added DeepSeek-V4.1-Flash-1214 with its vendor-reported agent results. The deepseek-flash API name now points to it instead of 1017.' }],
