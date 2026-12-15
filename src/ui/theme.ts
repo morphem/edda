@@ -4,78 +4,68 @@ import { clear, el } from './dom.ts';
 const THEME_KEY = 'bn.theme';
 const SEEN_KEY = 'edda.seen';
 
-type ThemeChoice = 'light' | 'dark' | null;
+type Theme = 'light' | 'dark';
+type ThemeChoice = Theme | null;
+
+function validTheme(value: string | null | undefined): ThemeChoice {
+  return value === 'light' || value === 'dark' ? value : null;
+}
 
 function readStoredTheme(): ThemeChoice {
   try {
-    const raw = localStorage.getItem(THEME_KEY);
-    return raw === 'light' || raw === 'dark' ? raw : null;
+    return validTheme(localStorage.getItem(THEME_KEY));
   } catch {
     return null;
   }
 }
 
-function systemTheme(): 'light' | 'dark' {
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-}
-
-function applyTheme(choice: ThemeChoice): void {
-  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-  if (choice === 'light' || choice === 'dark') {
-    document.documentElement.dataset.theme = choice;
-    if (meta) meta.content = choice;
-  } else {
-    delete document.documentElement.dataset.theme;
-    if (meta) meta.content = 'light dark';
+function storeTheme(choice: ThemeChoice): void {
+  try {
+    if (choice === null) localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, choice);
+  } catch {
+    // Keep the in-memory choice when browser storage is unavailable.
   }
 }
 
 export function initThemeToggle(onThemeChange?: () => void): void {
   const button = document.getElementById('theme');
   if (!button) return;
-  button.hidden = false;
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const system = window.matchMedia('(prefers-color-scheme: light)');
+  const systemTheme = (): Theme => (system.matches ? 'light' : 'dark');
+  let override: ThemeChoice = validTheme(root.dataset.theme) ?? readStoredTheme();
 
-  const updateLabel = () => {
-    const rendered = readStoredTheme() ?? systemTheme();
-    const next = rendered === 'dark' ? 'light' : 'dark';
+  const apply = () => {
+    if (override) root.dataset.theme = override;
+    else delete root.dataset.theme;
+    if (meta) meta.content = override ?? 'light dark';
+    const effective = override ?? systemTheme();
+    const next = effective === 'dark' ? 'light' : 'dark';
+    button.dataset.effective = effective;
     button.setAttribute('aria-label', `Switch to ${next} theme`);
     button.setAttribute('title', `Switch to ${next} theme`);
+    onThemeChange?.();
   };
 
-  applyTheme(readStoredTheme());
-  updateLabel();
-  onThemeChange?.();
+  apply();
+  button.hidden = false;
 
   button.addEventListener('click', () => {
-    const rendered = readStoredTheme() ?? systemTheme();
-    const target = rendered === 'dark' ? 'light' : 'dark';
-    try {
-      // Revert to system default when target matches current OS preference.
-      if (target === systemTheme()) {
-        localStorage.removeItem(THEME_KEY);
-        applyTheme(null);
-      } else {
-        localStorage.setItem(THEME_KEY, target);
-        applyTheme(target);
-      }
-    } catch {
-      applyTheme(target);
-    }
-    updateLabel();
-    onThemeChange?.();
+    const effective = override ?? systemTheme();
+    const target = effective === 'dark' ? 'light' : 'dark';
+    override = target === systemTheme() ? null : target;
+    storeTheme(override);
+    apply();
   });
+
+  system.addEventListener('change', apply);
 
   window.addEventListener('storage', (event) => {
-    if (event.key !== THEME_KEY) return;
-    applyTheme(readStoredTheme());
-    updateLabel();
-    onThemeChange?.();
-  });
-
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
-    // Keep any explicit stored override intact; only refresh button aria-label and theme art.
-    updateLabel();
-    onThemeChange?.();
+    if (event.key !== THEME_KEY && event.key !== null) return;
+    override = validTheme(event.newValue);
+    apply();
   });
 }
 

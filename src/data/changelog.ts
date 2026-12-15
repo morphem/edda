@@ -6,6 +6,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.10.6',
+    date: '2026-12-15',
+    items: [{ where: 'Navigation', text: 'The service links stay in place. The button on the right shows the theme you can switch to.' }],
+  },
+  {
     version: '0.10.5',
     date: '2026-12-15',
     items: [{ where: 'Privacy', text: 'Find usage settings in the footer after you choose. Privacy stays in place when you open it.' }],

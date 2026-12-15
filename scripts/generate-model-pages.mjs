@@ -52,11 +52,11 @@ ${themeBlock}
   <nav class="siblings" aria-label="BlinkNeuron services">
     <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home"><span>blink</span><b>neuron</b></a>
     <span class="sep" aria-hidden="true">·</span>
-    <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
+    <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks" data-name="Kvasir">Kvasir</a>
     <span class="sep" aria-hidden="true">·</span>
-    <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
+    <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared" data-name="Bifrost">Bifrost</a>
     <span class="sep" aria-hidden="true">·</span>
-    <a href="https://edda.blinkneuron.eu" title="Official AI Model Cards and System Cards" aria-current="page">Edda</a>
+    <a href="https://edda.blinkneuron.eu" title="Official AI Model Cards and System Cards" aria-current="page" data-name="Edda">Edda</a>
   </nav>
   <nav class="masthead-nav" aria-label="Edda navigation">
     <a href="../../">All cards</a>
