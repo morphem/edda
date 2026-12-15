@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "entries": {
     "gpt-4o": {
       "modelId": "gpt-4o",
@@ -1138,6 +1138,18 @@
       "bytes": 395786,
       "sha256": "b81b63aad7c1fc5dda5cc6800967d576157313e277e9029f5e68ef1ee5b66961",
       "fetchedAt": "2026-12-14",
+      "status": "archived",
+      "httpStatus": 200
+    },
+    "deepseek-v4-1-flash-1214": {
+      "modelId": "deepseek-v4-1-flash-1214",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "finalUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "filename": "deepseek-v4-1-flash-1214.html",
+      "contentType": "text/html",
+      "bytes": 364045,
+      "sha256": "e21751e865e6f74091f20e8e3b97815382ca043c5ffc82c31c6f01e9288d17fd",
+      "fetchedAt": "2026-12-15",
       "status": "archived",
       "httpStatus": 200
     }

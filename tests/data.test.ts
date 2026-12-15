@@ -12,8 +12,8 @@ const manifest: ArchiveManifest = JSON.parse(
   readFileSync(resolve(ROOT, 'src/data/archive-manifest.json'), 'utf8'),
 );
 
-test('catalog covers 95 models across all 10 independent labs with 95/95 archived sources and 27 Kvasir keys', () => {
-  assert.equal(models.length, 95);
+test('catalog covers 96 models across all 10 independent labs with 96/96 archived sources and 27 Kvasir keys', () => {
+  assert.equal(models.length, 96);
   const vendors = new Set(models.map((m) => m.vendorId));
   assert.deepEqual(
     [...vendors].sort(),

@@ -11,15 +11,15 @@ const argon = models.find((model) => model.id === 'gemini-4-argon')!;
 
 test('notices are divided at the given date and retain all source events', () => {
   const { upcoming, past } = splitNotices(models, '2026-12-13');
-  assert.equal(upcoming.length, 22);
+  assert.equal(upcoming.length, 23);
   assert.equal(past.length, 156);
   assert.ok(upcoming.every((item) => item.event.date >= '2026-12-13'));
   assert.ok(past.every((item) => item.event.date < '2026-12-13'));
   assert.ok(upcoming.every((item, index) => index === 0 || upcoming[index - 1].event.date <= item.event.date));
   assert.ok(past.every((item, index) => index === 0 || past[index - 1].event.date >= item.event.date));
   assert.deepEqual(upcoming.slice(0, 2).map(({ model, event }) => [model.id, event.kind]), [
+    ['deepseek-v4-1-flash-1017', 'routed'],
     ['gemini-4-argon', 'routed'],
-    ['gemini-4-argon', 'removed'],
   ]);
 });
 

@@ -96,8 +96,8 @@ export async function checkHome(browser, origin, csp, outDir) {
         await view('catalog');
         await find('#reset-filters').click();
         assert.equal(await rows.count(), catalog.length);
-        assert.match(await find('.highlight.latest').innerText(), /GPT-6.3 Astra/);
-        assert.match(await find('.highlight.next').innerText(), /Gemini 4 Argon/);
+        assert.match(await find('.highlight.latest').innerText(), /DeepSeek-V4\.1-Flash-1214/);
+        assert.match(await find('.highlight.next').innerText(), /DeepSeek-V4\.1-Flash-1017/);
         await capture('catalog');
         const mastheadCheck = await tab.evaluate(() => {
           const masthead = document.querySelector('.masthead').getBoundingClientRect();
@@ -180,19 +180,19 @@ export async function checkHome(browser, origin, csp, outDir) {
         await find('#featured-only').uncheck();
         await press('#more-filters summary');
         await find('#notices').selectOption('upcoming');
-        assert.equal(await rows.count(), 17);
+        assert.equal(await rows.count(), 18);
         await view('catalog');
         await find('.home-nav [data-view="catalog"]').focus();
         await tab.keyboard.press('Tab');
         await tab.keyboard.press('Enter');
         await view('changes');
-        assert.match(await find('#coverage').innerText(), /178 sourced notices across 51 of 95 models/);
-        assert.equal(await find('#upcoming .notice-row').count(), 22);
+        assert.match(await find('#coverage').innerText(), /179 sourced notices across 52 of 96 models/);
+        assert.equal(await find('#upcoming .notice-row').count(), 23);
         assert.equal(await find('#past .notice-row').count(), 156);
-        assert.equal(await find('#upcoming time').first().innerText(), '2026-12-15');
+        assert.equal(await find('#upcoming time').first().innerText(), '2026-12-14');
         await capture('changes');
         await find('#service').selectOption('api');
-        assert.equal(await find('.notice-row').count(), 81);
+        assert.equal(await find('.notice-row').count(), 82);
         await find('#change-lab').selectOption('google');
         assert.equal(await find('#upcoming .notice-row').count(), 2);
         assert.equal(new URL(tab.url()).hash, '#view=changes&lab=google&service=api');

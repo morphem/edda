@@ -5994,7 +5994,7 @@
     "predecessorId": "deepseek-v4-pro-0813",
     "releaseDate": "2026-10-17",
     "cardDate": "2026-10-17",
-    "status": "current",
+    "status": "legacy",
     "featured": false,
     "summary": "DeepSeek updates its multimodal V4.1 Flash checkpoint for longer and more efficient agent workflows.",
     "releaseHighlight": "DeepSeek reports stronger software and vision benchmarks than September V4.1 Flash, with shorter generated outputs.",
@@ -6118,7 +6118,18 @@
         "mode": "With tools"
       }
     ],
-    "lifecycleEvents": [],
+    "lifecycleEvents": [
+      {
+        "date": "2026-12-14",
+        "kind": "routed",
+        "surface": "api",
+        "note": "DeepSeek moved the deepseek-flash API name from V4.1-Flash-1017 to V4.1-Flash-1214. The calling method and price did not change.",
+        "sourceLabel": "DeepSeek API changelog",
+        "sourceUrl": "https://api-docs.deepseek.com/updates",
+        "verifiedAt": "2026-12-15",
+        "replacementId": "deepseek-v4-1-flash-1214"
+      }
+    ],
     "source": {
       "cardType": "web-model-card",
       "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -17743,6 +17754,171 @@
         }
       ],
       "verifiedAt": "2026-12-14"
+    }
+  },
+  {
+    "id": "deepseek-v4-1-flash-1214",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "shortName": "V4.1 Flash 1214",
+    "vendorId": "deepseek",
+    "familyId": "deepseek",
+    "familyName": "DeepSeek",
+    "generation": "V4.1 1214",
+    "predecessorId": "deepseek-v4-1-flash-1017",
+    "releaseDate": "2026-12-14",
+    "cardDate": "2026-12-14",
+    "status": "current",
+    "featured": false,
+    "summary": "DeepSeek updates V4.1 Flash for long-horizon agent tasks, computer use, and parallel tool calls.",
+    "releaseHighlight": "DeepSeek reports large agent benchmark gains over 1017 and shorter end-to-end task time at a comparable output length.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "The 1214 config keeps the V4.1 Flash layout: 40 layers, 384 routed experts, six active routed experts per token, and one shared expert. The Hugging Face registry counts the same 763,205,315,794 stored tensor elements as the 1017 package.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 552,
+      "parametersActiveBillions": null,
+      "parametersLabel": "The V4.1 Flash report gives 552B backbone and 196B Engram parameters. It reports 8B active per token during prefill and 16B during decode. A 1214-only architecture count and a single active figure are Undisclosed.",
+      "weights": "open-weights",
+      "license": "MIT",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1M context in the card and API. The checkpoint configuration specifies 1,048,576 positions.",
+      "maxOutputTokens": 393216,
+      "outputLabel": "Hosted 384K maximum. The checkpoint card recommends a local token budget of at least 256K.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The API supports thinking (default) and non-thinking modes. The local reference encoder also describes numeric effort.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The DeepSeek changelog says V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT accelerators.",
+        "DeepSeek says 1214 strengthens skills for its own training, such as kernel and framework development, measured on two internal benchmarks.",
+        "The token count and compute cost for the 1214 update are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Long-horizon computer use",
+        "detail": "With an agent harness and granted permissions, the model reads the screen and operates the computer in the background.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Parallel tool calls",
+        "detail": "Parallel tool calls reduce waits for tool results and shorten end-to-end task time at a comparable output length.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Project building from few references",
+        "detail": "DeepSeek reports stronger project building from minimal prompts, including 3D scenes reconstructed from video.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "In the 1214 card, Terminal-Bench 4.1 rose from 39.2 (1017) to 61.1 and Terminal-Bench Science 0.1 rose from 11.3 to 46.5.",
+      "In the same card, SWE-sweep rose from 4.9 to 13.1 and THU-ResearchMath rose from 42.7 to 65.7.",
+      "On the 82-task offline OSWorld V2.1 subset, the score rose from 74.9 to 83.3.",
+      "The 1017 card reported Terminal-Bench 4.0, not 4.1. Do not compare its 42.3% with the 1214 Terminal-Bench 4.1 result.",
+      "DeepSeek now documents computer use with an agent harness. The 1017 sources did not."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The 1214 card and release announcement publish no safety evaluation."
+      ],
+      "limitations": [
+        "DeepSeek says a gap remains between 1214 and leading proprietary models.",
+        "Computer use requires an agent harness, granted permissions, and clear instructions."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 4.1",
+        "value": 61.1,
+        "unit": "%",
+        "mode": "Claude Code harness"
+      },
+      {
+        "name": "Terminal-Bench Science 0.1",
+        "value": 46.5,
+        "unit": "%",
+        "note": "The card states that coding-agent results use the Claude Code harness."
+      },
+      {
+        "name": "SWE-sweep",
+        "value": 13.1,
+        "unit": "score",
+        "mode": "Claude Code harness",
+        "note": "The card gives no unit for this score."
+      },
+      {
+        "name": "OSWorld V2.1",
+        "value": 83.3,
+        "unit": "%",
+        "mode": "Official offline subset, 82 tasks",
+        "note": "Not comparable with full-set OSWorld V2.1 scores. The same card mixes subset and full-set results across models."
+      },
+      {
+        "name": "THU-ResearchMath",
+        "value": 65.7,
+        "unit": "score",
+        "mode": "Private Tsinghua set, 65 research-level problems",
+        "note": "The card gives no unit for this score."
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "primaryLabel": "DeepSeek-V4.1-Flash-1214 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Release announcement",
+          "url": "https://api-docs.deepseek.com/news/news261214/"
+        },
+        {
+          "label": "API changelog",
+          "url": "https://api-docs.deepseek.com/updates"
+        },
+        {
+          "label": "Release commit history",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commits/main"
+        },
+        {
+          "label": "1214 checkpoint configuration",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/config.json"
+        },
+        {
+          "label": "API model limits",
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+        },
+        {
+          "label": "V4.1 Flash architecture report",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
     }
   }
 ]

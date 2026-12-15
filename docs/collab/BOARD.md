@@ -6,9 +6,10 @@ Mode: **Mode A** (`docs/collab/` committed blackboard). Worker delegation: **Cla
 
 UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fill key historical lineage gaps (**Batch 2a**, starting with the highest-impact historical anchors across major labs) using verified primary sources and SHA-256 local archiving.
 
-## Baseline (`v0.10.0`, 2026-12-14)
+## Baseline (`v0.10.4`, 2026-12-15)
 
-- **Live:** `https://edda.blinkneuron.eu/` · 95 models across 10 labs and 19 families · 95/95 archived with SHA-256 · 178 lifecycle notices across 51 models · 27 Kvasir links.
+- **Live:** `https://edda.blinkneuron.eu/` · 96 models across 10 labs and 19 families · 96/96 archived with SHA-256 · 179 lifecycle notices across 52 models · 27 Kvasir links.
+- **Search and counts (`v0.10.2`–`v0.10.3`):** crawlable static model directory, `sitemap.xml` (home + all model pages), `robots.txt`, Google site verification, day-level SWAG document counts, and opt-in product counts (`src/usage.js` release `0.10.3` matches the `deploy/` allowlist).
 - **Shipped UI Series:**
   - **EXP-01 (`v0.5.0`):** Generation Diff with sourced changes, limitations, 47 direct pairs, and mode-preserving benchmark groups.
   - **EXP-02 (`v0.6.0`):** Four-view home (`Catalog · Changes · Timeline · Generation Diff`), compact Catalog, cross-search compare tray, dated `Changes` index, explicit URL routing.
