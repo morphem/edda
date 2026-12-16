@@ -7439,6 +7439,7 @@
         "kind": "routed",
         "surface": "consumer-app",
         "note": "OpenAI released GPT-6.2 (November 23), a version of GPT-6.2 optimized for the ChatGPT chat tab, for Plus and Pro. The card labels it GPT-6.2 Sol (November 23). The card states: \"GPT-6.2 meets the High threshold for AI Self-Improvement capabilities.\" This applies to the ChatGPT version. The API card places GPT-6.2 Sol below High.",
+        "replacementName": "GPT-6.2 Sol (November 23)",
         "sourceLabel": "GPT-6.2 in ChatGPT System Card",
         "sourceUrl": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
         "verifiedAt": "2026-12-15"

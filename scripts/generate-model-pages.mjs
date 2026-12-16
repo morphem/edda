@@ -6,6 +6,11 @@ import { themeScript } from './check-links.mjs';
 const ORIGIN = 'https://edda.blinkneuron.eu';
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
+/** Ends a label with one period, so labels that already end with a period do not get a second one. */
+function sentence(value) {
+  return /[.!?]$/.test(value) ? value : value + '.';
+}
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => entities[character]);
 }
@@ -83,7 +88,7 @@ ${themeBlock}
     <article class="noscript-card">
       <h1>${escapeHtml(model.name)}</h1>
       <p>${description}</p>
-      <p>Context window: ${escapeHtml(model.specs.contextLabel)}. Parameters: ${escapeHtml(model.specs.parametersLabel)}.</p>
+      <p>Context window: ${escapeHtml(sentence(model.specs.contextLabel))} Parameters: ${escapeHtml(sentence(model.specs.parametersLabel))}</p>
       <p>Card published: ${escapeHtml(model.cardDate)}. Sources checked: ${escapeHtml(model.source.verifiedAt)}.</p>
       <p>Release date: ${escapeHtml(model.releaseDate)}. Primary source: <a href="${escapeHtml(model.source.primaryUrl)}">${escapeHtml(model.source.primaryLabel)}</a>.</p>
       <ul>${model.source.secondaryUrls.map(({ label, url }) =>
