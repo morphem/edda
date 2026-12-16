@@ -186,13 +186,13 @@ export async function checkHome(browser, origin, csp, outDir) {
         await tab.keyboard.press('Tab');
         await tab.keyboard.press('Enter');
         await view('changes');
-        assert.match(await find('#coverage').innerText(), /203 sourced notices across 66 of 132 models/);
+        assert.match(await find('#coverage').innerText(), /208 sourced notices across 70 of 155 models/);
         assert.equal(await find('#upcoming .notice-row').count(), 25);
-        assert.equal(await find('#past .notice-row').count(), 178);
+        assert.equal(await find('#past .notice-row').count(), 183);
         assert.equal(await find('#upcoming time').first().innerText(), '2026-12-14');
         await capture('changes');
         await find('#service').selectOption('api');
-        assert.equal(await find('.notice-row').count(), 97);
+        assert.equal(await find('.notice-row').count(), 102);
         await find('#change-lab').selectOption('google');
         assert.equal(await find('#upcoming .notice-row').count(), 2);
         assert.equal(new URL(tab.url()).hash, '#view=changes&lab=google&service=api');

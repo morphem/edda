@@ -6,9 +6,10 @@ Mode: **Mode A** (`docs/collab/` committed blackboard). Worker delegation: **Cla
 
 UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fill key historical lineage gaps (**Batch 2a**, starting with the highest-impact historical anchors across major labs) using verified primary sources and SHA-256 local archiving.
 
-## Baseline (`v0.11.0`, 2026-12-16, working tree, not yet committed or deployed)
+## Baseline (`v0.12.0`, 2026-12-16, working tree, not yet committed or deployed)
 
-- **Catalog:** 132 models across 10 labs and 26 families · 132/132 archived with SHA-256 · 203 lifecycle notices across 66 models · 28 Kvasir links.
+- **Catalog:** 155 models across 10 labs and 29 families · 155/155 archived with SHA-256 · 208 lifecycle notices across 70 models · 28 Kvasir links.
+- **Prior working-tree baseline (`v0.11.0`, Batch 3, commit `2bffd59`, not deployed):** 132 models across 10 labs and 26 families · 132/132 archived · 203 lifecycle notices across 66 models · 28 Kvasir links.
 - **Previous baseline (`v0.10.4`, live at `https://edda.blinkneuron.eu/`):** 96 models across 10 labs and 19 families · 96/96 archived · 179 lifecycle notices across 52 models · 27 Kvasir links.
 - **Search and counts (`v0.10.2`–`v0.10.3`):** crawlable static model directory, `sitemap.xml` (home + all model pages), `robots.txt`, Google site verification, day-level SWAG document counts, and opt-in product counts (`src/usage.js` release `0.10.3` matches the `deploy/` allowlist).
 - **Shipped UI Series:**
@@ -37,7 +38,7 @@ UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fil
 | BATCH-2B | Remaining multi-generation historical gaps (15 cards, 95/95 archived) | Controller | **DONE (`v0.9.0`)** | `docs/research/batch2b-*.md` |
 | BATCH-3 | Gap-audit additions: 36 cards (OpenAI 18, Google 12, Anthropic 6), voice families, lineage fixes, GPT-6.2 ChatGPT notice (132/132 archived) | Controller | **DONE, awaiting review (`v0.11.0`, uncommitted)** | `docs/research/batch3-*.md` |
 | PARKED-DECISION | Decision models (Gemini Decision 1 and 2, Decisions API): separate step, owner wants to try them first | Owner | **PARKED** | watchlist issue #1 |
-| BATCH-4 | Gap audit of DeepSeek, Qwen, Meta, xAI, Zhipu, Moonshot, MiniMax | Controller | **AUDIT** | `docs/research/batch4-gap-audit-2026-12-16.md` |
+| BATCH-4 | Gap audit of DeepSeek, Qwen, Meta, xAI, Zhipu, Moonshot, MiniMax. 4a (2026 additions, 23 cards, lineage and source fixes): **DONE, awaiting review (`v0.12.0`, uncommitted)**. 4b (2024–2025 additions, older null predecessors, 2025 snapshot events): **PENDING** | Controller | **4a DONE · 4b PENDING** | `docs/research/batch4-gap-audit-2026-12-16.md` · `docs/research/batch4a-implementation-2026-12-16.md` |
 | WATCHLIST | Automated 10-lab vendor release & deprecation scanner (1-week GitHub Issues trial) | Controller | **ACTIVE (trial)** | `scripts/watch-sources.mjs` |
 
 ## Owner Decisions (Locked)

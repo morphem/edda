@@ -12,7 +12,7 @@ const argon = models.find((model) => model.id === 'gemini-4-argon')!;
 test('notices are divided at the given date and retain all source events', () => {
   const { upcoming, past } = splitNotices(models, '2026-12-13');
   assert.equal(upcoming.length, 25);
-  assert.equal(past.length, 178);
+  assert.equal(past.length, 183);
   assert.ok(upcoming.every((item) => item.event.date >= '2026-12-13'));
   assert.ok(past.every((item) => item.event.date < '2026-12-13'));
   assert.ok(upcoming.every((item, index) => index === 0 || upcoming[index - 1].event.date <= item.event.date));

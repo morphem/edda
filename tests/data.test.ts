@@ -12,8 +12,8 @@ const manifest: ArchiveManifest = JSON.parse(
   readFileSync(resolve(ROOT, 'src/data/archive-manifest.json'), 'utf8'),
 );
 
-test('catalog covers 132 models across all 10 independent labs with 132/132 archived sources and 28 Kvasir keys', () => {
-  assert.equal(models.length, 132);
+test('catalog covers 155 models across all 10 independent labs with 155/155 archived sources and 28 Kvasir keys', () => {
+  assert.equal(models.length, 155);
   const vendors = new Set(models.map((m) => m.vendorId));
   assert.deepEqual(
     [...vendors].sort(),
@@ -110,13 +110,16 @@ test('OpenAI, Gemini, Grok, GLM, and Kimi lineages stay chronological', () => {
   );
 
   const grokChain = getLineageChain(models, 'grok-4-7');
-  assert.deepEqual(grokChain.map((m) => m.id), ['grok-3', 'grok-4', 'grok-4-1', 'grok-4-5', 'grok-4-6', 'grok-4-7']);
+  assert.deepEqual(grokChain.map((m) => m.id), ['grok-3', 'grok-4', 'grok-4-1', 'grok-4-20', 'grok-4-5', 'grok-4-6', 'grok-4-7']);
 
   const glmChain = getLineageChain(models, 'glm-5-4');
-  assert.deepEqual(glmChain.map((m) => m.id), ['glm-4-5', 'glm-4-6', 'glm-5', 'glm-5-2', 'glm-5-3', 'glm-5-4']);
+  assert.deepEqual(
+    glmChain.map((m) => m.id),
+    ['glm-4-5', 'glm-4-6', 'glm-4-7', 'glm-5', 'glm-5-1', 'glm-5-2', 'glm-5-3', 'glm-5-4'],
+  );
 
   const kimiChain = getLineageChain(models, 'kimi-k3-1-pro');
-  assert.deepEqual(kimiChain.map((m) => m.id), ['kimi-k2-thinking', 'kimi-k2-5', 'kimi-k3', 'kimi-k3-1-pro']);
+  assert.deepEqual(kimiChain.map((m) => m.id), ['kimi-k2-thinking', 'kimi-k2-5', 'kimi-k2-6', 'kimi-k3', 'kimi-k3-1-pro']);
 });
 
 test('availability history events are ordered, sourced, and point to cataloged replacements', () => {

@@ -6,6 +6,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.12.0',
+    date: '2026-12-16',
+    items: [
+      { where: 'Catalog', text: 'Added 23 models with sourced cards or reports: 6 from Meta, 4 from Qwen, 3 from xAI, 3 from Zhipu, 3 from MiniMax, 2 from DeepSeek, and 2 from Moonshot. New lines include Muse Spark, Muse Ember 1.0, Muse Glimmer, and Qwen3-Coder-Next.' },
+      { where: 'Voice models', text: 'Added Grok Voice 1.0 and 2.0 as a separate voice family with audio input and output.' },
+      { where: 'Lineage', text: 'Added the skipped releases GLM-4.7, GLM-5.1, Kimi K2.6, MiniMax M2.1, MiniMax M2.7, and Grok 4.20 into their chains. DeepSeek-V4.1-Flash-1017, Qwen4-35B-A3B, Qwen3.8-2.4T-A95B, Muse Ember 1.1, and Muse Wonder now follow their named base models.' },
+      { where: 'Sources', text: 'xAI news links now go to their current address. Llama 4 links go to the current official model page. Terminal-Bench rows use one spelling and show when the source does not state the version.' },
+    ],
+  },
+  {
     version: '0.11.0',
     date: '2026-12-16',
     items: [

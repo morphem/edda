@@ -13,9 +13,9 @@ test('the default catalog includes every status and every editorial pick is reac
   assert.equal(filter({})[0].id, 'deepseek-v4-1-flash-1214');
   assert.equal(filter({ featured: true }).length, 7);
   assert.ok(filter({ featured: true }).some((model) => model.id === 'grok-4-7'));
-  assert.equal(filter({ status: 'current' }).length, 29);
-  assert.equal(filter({ status: 'legacy' }).length, 61);
-  assert.equal(filter({ status: 'deprecated' }).length, 42);
+  assert.equal(filter({ status: 'current' }).length, 34);
+  assert.equal(filter({ status: 'legacy' }).length, 78);
+  assert.equal(filter({ status: 'deprecated' }).length, 43);
 });
 
 test('family, status, lab and query narrow the same result set', () => {
@@ -28,7 +28,7 @@ test('family, status, lab and query narrow the same result set', () => {
 });
 
 test('notice coverage is independent of model status and uses an inclusive UTC date', () => {
-  assert.equal(filter({ notices: 'any' }).length, 66);
+  assert.equal(filter({ notices: 'any' }).length, 70);
   assert.equal(filter({ notices: 'upcoming' }).length, 20);
   assert.equal(filter({ notices: 'upcoming', status: 'legacy' }).length, 12);
   assert.equal(filter({ notices: 'upcoming' }, '2026-12-15').length, 19);

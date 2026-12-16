@@ -126,3 +126,11 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Search:** A version query now prefers the name with fewer extra words, so `4o` ranks GPT-4o before GPT-4o mini (`src/core/filter.ts`).
 - **Kvasir:** `deepseek-v4-1-flash-1214` has `kvasirKey` `deepseek-v4.1-flash-1214`. `public/kvasir-map.json` regenerated.
 - **Verification:** `32/32` tests, `validate:data` (132/132 archived), `build`, `check:links` (134 HTML files), `render:nginx`, X1-255 `screens` (home flows and 24 CSP views). No commit, push, or deployment.
+
+## [2026-12-16 UTC] Controller | BATCH-4A IMPLEMENTED (`v0.12.0`, uncommitted)
+
+- **Catalog:** Added 23 models from the [Batch 4 gap audit](../research/batch4-gap-audit-2026-12-16.md): DeepSeek 2, Qwen 4, Meta 6, xAI 3, Zhipu 3, Moonshot 2, MiniMax 3. Per-model sources, traps, and skipped items: [batch4a-implementation-2026-12-16.md](../research/batch4a-implementation-2026-12-16.md). New families: `qwen-coder`, `muse-glimmer`, `grok-voice`.
+- **Lineage:** Inserted GLM-4.7, GLM-5.1, Kimi K2.6, MiniMax M2.1, MiniMax M2.7, and Grok 4.20 into their chains. `deepseek-v4-1-flash-1017` ← `deepseek-v4-1-flash` ← `deepseek-v4-flash`; `qwen4-35b-a3b` ← `qwen3-8-flash-next`; `qwen3-8-2-4t-a95b` ← `qwen3-7-max`; `muse-ember-1-1` ← `muse-ember`; `muse-wonder` ← `muse-spark-1-3` (review flag). The 7 older null predecessors stay null for Batch 4b.
+- **Sources:** `x.ai/news` links moved to `spacexsi.com/news` (content verified, `grok-3` re-archived). Llama 4 links go to `dev.meta.ai/llama/models/llama-4`. Fixed the `muse-wonder` blog URL and the `minimax-m4` tool-calling doc URL.
+- **Terminal-Bench:** One spelling with the source version. 6 rows without a version in the source have the note "The source does not state the Terminal-Bench version." No score changed.
+- **Verification:** `32/32` tests, `validate:data` (155/155 archived), `build`, `check:links` (157 HTML files), `render:nginx`, X1-255 `screens`. No commit, push, or deployment.

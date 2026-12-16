@@ -970,7 +970,7 @@
     ],
     "source": {
       "cardType": "announcement-card",
-      "primaryUrl": "https://x.ai/news/grok-3",
+      "primaryUrl": "https://spacexsi.com/news/grok-3",
       "primaryLabel": "Grok 3 Beta — The Age of Reasoning Agents",
       "secondaryUrls": [
         {
@@ -991,18 +991,18 @@
         },
         {
           "label": "Grok 2 release",
-          "url": "https://x.ai/news/grok-2"
+          "url": "https://spacexsi.com/news/grok-2"
         },
         {
           "label": "Successor launch with Grok 3 pretraining description",
-          "url": "https://x.ai/news/grok-4"
+          "url": "https://spacexsi.com/news/grok-4"
         },
         {
           "label": "Vendor safety index",
           "url": "https://spacexsi.com/safety"
         }
       ],
-      "verifiedAt": "2026-12-06"
+      "verifiedAt": "2026-12-16"
     }
   },
   {
@@ -1641,8 +1641,8 @@
           "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE"
         },
         {
-          "label": "Meta Llama downloads",
-          "url": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/"
+          "label": "Meta Llama 4 models and downloads",
+          "url": "https://dev.meta.ai/llama/models/llama-4"
         }
       ],
       "verifiedAt": "2026-12-06"
@@ -1829,8 +1829,8 @@
           "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE"
         },
         {
-          "label": "Meta Llama downloads",
-          "url": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/"
+          "label": "Meta Llama 4 models and downloads",
+          "url": "https://dev.meta.ai/llama/models/llama-4"
         }
       ],
       "verifiedAt": "2026-12-06"
@@ -2371,11 +2371,11 @@
         "note": "Announcement methodology"
       },
       {
-        "name": "Terminal-bench",
+        "name": "Terminal-Bench",
         "value": 43.2,
         "unit": "%",
         "mode": "No extended thinking",
-        "note": "Terminal-bench v1, not 2.0"
+        "note": "The source does not state the Terminal-Bench version. The May 2025 post predates Terminal-Bench 2.0."
       },
       {
         "name": "GPQA Diamond",
@@ -2602,7 +2602,7 @@
       "secondaryUrls": [
         {
           "label": "Launch announcement",
-          "url": "https://x.ai/news/grok-4"
+          "url": "https://spacexsi.com/news/grok-4"
         },
         {
           "label": "API release notes, July 9, 2025",
@@ -3441,7 +3441,7 @@
     "familyId": "glm",
     "familyName": "GLM",
     "generation": "5",
-    "predecessorId": "glm-4-6",
+    "predecessorId": "glm-4-7",
     "releaseDate": "2026-02-11",
     "cardDate": "2026-02-17",
     "status": "legacy",
@@ -3517,8 +3517,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Added DeepSeek Sparse Attention and reported 744 billion total and 40 billion active parameters.",
-      "Both checkpoints specify 202,752 context positions. GLM-5 documents a 200K mid-training stage.",
+      "Published size rose from 355B total and 32B active (GLM-4.7) to 744B total and 40B active, and GLM-5 added DeepSeek Sparse Attention.",
+      "The GLM-5 report gives an average improvement of about 20% over GLM-4.7 on eight agent, reasoning, and coding benchmarks.",
+      "Terminal-Bench 2.0 rose from 41.0% in the GLM-4.7 card to 56.2% in the GLM-5 report.",
       "GLM-5 documents asynchronous reinforcement learning with slime and a base training budget of 28.5 trillion tokens."
     ],
     "safety": {
@@ -4255,7 +4256,7 @@
     },
     "benchmarks": [
       {
-        "name": "Terminal Bench 2.1",
+        "name": "Terminal-Bench 2.1",
         "value": 87.9,
         "unit": "%",
         "mode": "max, minimal DeepSeek Harness"
@@ -5006,7 +5007,7 @@
         },
         {
           "label": "Release announcement",
-          "url": "https://x.ai/news/grok-4-7"
+          "url": "https://spacexsi.com/news/grok-4-7"
         },
         {
           "label": "API model specifications",
@@ -5030,7 +5031,7 @@
         },
         {
           "label": "Grok 4.6 release",
-          "url": "https://x.ai/news/grok-4-6"
+          "url": "https://spacexsi.com/news/grok-4-6"
         }
       ],
       "verifiedAt": "2026-12-06"
@@ -5999,7 +6000,7 @@
     "familyId": "deepseek",
     "familyName": "DeepSeek",
     "generation": "V4.1 1017",
-    "predecessorId": "deepseek-v4-pro-0813",
+    "predecessorId": "deepseek-v4-1-flash",
     "releaseDate": "2026-10-17",
     "cardDate": "2026-10-17",
     "status": "legacy",
@@ -6076,10 +6077,10 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with DeepSeek-V4-Pro-0813, both checkpoints list a 1M context window. V4.1 Flash is the smaller tier and V4-Pro is the larger tier.",
-      "Against catalog predecessor R1, checkpoint context grew from 128K to 1M and native image input became available.",
-      "Against R1, selectable reasoning effort and documented structured tool calls replace the launch-era R1 interface.",
-      "Against September V4.1 Flash, Terminal-Bench 4.0 rose from 31.2% to 42.3% and DeepSWE v1.1 rose from 74.2% to 77.0% in the 1017 card."
+      "DeepSeek upgraded V4.1-Flash to V4.1-Flash-1017 on the same deepseek-flash API name. The price and calling method did not change.",
+      "Against September V4.1 Flash, Terminal-Bench 4.0 rose from 31.2% to 42.3% and DeepSWE v1.1 rose from 74.2% to 77.0% in the 1017 card.",
+      "Humanity's Last Exam without tools rose from 36.8% to 42.6%, and NL2Repo-Bench from 64.0 to 68.2.",
+      "The 552B backbone, the causal encoder-decoder architecture, and the 1M context are unchanged."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -7590,7 +7591,7 @@
         "mode": "xhigh, averaged rubric score over 122 tasks, Antigravity CLI 1.4.8, five hours"
       },
       {
-        "name": "Terminal-Bench Science 0.1",
+        "name": "Terminal-Bench-Science 0.1",
         "value": 70.5,
         "unit": "%",
         "mode": "xhigh, mini-SWE-agent vision harness, average reward over five attempts per task"
@@ -7979,7 +7980,7 @@
         },
         {
           "label": "Tool-use guide",
-          "url": "https://platform.minimax.io/docs/guides/text-m3-function-call.md"
+          "url": "https://platform.minimax.io/docs/guides/text-generation.md#tool-calling"
         }
       ],
       "verifiedAt": "2026-12-06"
@@ -7994,7 +7995,7 @@
     "familyId": "qwen",
     "familyName": "Qwen",
     "generation": "4",
-    "predecessorId": "qwen3-235b-a22b",
+    "predecessorId": "qwen3-8-flash-next",
     "releaseDate": "2026-12-04",
     "cardDate": "2026-12-04",
     "status": "current",
@@ -8072,8 +8073,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Against Qwen3-235B-A22B, native context grew from 32,768 to 1,048,576 positions.",
-      "Against Qwen3-235B-A22B, the checkpoint adds image and video input and uses four named reasoning effort settings.",
+      "Qwen says the community adopted the Qwen4 architecture after the release of Qwen3.8-Flash-Next, its first open-weight model.",
+      "Size fell from 125B total and 6B active to 35B total and 3B active. N-gram embedding parameters fell from 51B to 20B.",
+      "Native context grew from 262,144 to 1,048,576 tokens.",
       "Against Qwen3.8-Flash-Next in the official chart, DeepSWE v1.1 rose from 58.7 to 61.8 while Work360 fell from 43.7 to 42.9. The chart does not disclose per-model effort."
     ],
     "safety": {
@@ -8159,7 +8161,7 @@
     "familyId": "muse-ember",
     "familyName": "Muse Ember",
     "generation": "1.1",
-    "predecessorId": null,
+    "predecessorId": "muse-ember",
     "releaseDate": "2026-12-08",
     "cardDate": "2026-12-08",
     "status": "current",
@@ -8229,7 +8231,7 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Compared with the off-catalog Muse Ember 1.0 at max effort, AutomationBench-AA rose from 37.8 to 42.2 and Terminal-Bench 4.1-AA rose from 41.9 to 54.0.",
+      "Against Muse Ember 1.0 at max effort, AutomationBench-AA rose from 37.8 to 42.2, Terminal-Bench 4.1-AA from 41.9 to 54.0, and Agents’ Last Exam from 61.6 to 66.4.",
       "The standard input and output prices fell by 30%. The short-context cached-input price fell from $0.004 to $0.002 per million tokens. Meta removed the long-prompt price premium.",
       "At 1 million context tokens, estimated relative prefill cost fell from 11.9 to 1.9 times the Ember 1.0 32,000-token baseline."
     ],
@@ -8846,13 +8848,15 @@
         "name": "Terminal-Bench",
         "value": 40.21,
         "unit": "%",
-        "mode": "Thinking off, six runs, Terminus 2"
+        "mode": "Thinking off, six runs, Terminus 2",
+        "note": "The source does not state the Terminal-Bench version."
       },
       {
         "name": "Terminal-Bench",
         "value": 41.75,
         "unit": "%",
-        "mode": "32,000 thinking tokens, five runs, Terminus 2"
+        "mode": "32,000 thinking tokens, five runs, Terminus 2",
+        "note": "The source does not state the Terminal-Bench version."
       },
       {
         "name": "Humanity’s Last Exam",
@@ -10565,7 +10569,7 @@
     "familyId": "meta-muse",
     "familyName": "Muse",
     "generation": "1.0",
-    "predecessorId": null,
+    "predecessorId": "muse-spark-1-3",
     "releaseDate": "2026-10-12",
     "cardDate": "2026-10-12",
     "status": "current",
@@ -10634,7 +10638,10 @@
         "kind": "new"
       }
     ],
-    "deltaFromPredecessor": [],
+    "deltaFromPredecessor": [
+      "Meta says Muse Wonder and Muse Wonder Full build on larger, stronger base models than Muse Spark 1.3, trained at the Prometheus data center.",
+      "In the launch post, Muse Wonder Full does better on unfamiliar tasks than the Muse Spark 1.3 test-time scaling trend predicts."
+    ],
     "safety": {
       "framework": "Meta Superintelligence Scaling Framework",
       "level": "Meta reports moderate or lower residual risk across evaluated domains.",
@@ -10683,7 +10690,7 @@
       "secondaryUrls": [
         {
           "label": "Muse Wonder launch",
-          "url": "https://research.meta.ai/blog/introducing-muse-wonder"
+          "url": "https://research.meta.ai/blog/muse-wonder"
         },
         {
           "label": "Muse Wonder benchmark table",
@@ -11179,7 +11186,7 @@
     "familyId": "qwen",
     "familyName": "Qwen",
     "generation": "3.8",
-    "predecessorId": "qwen3-5-397b-a17b",
+    "predecessorId": "qwen3-7-max",
     "releaseDate": "2026-08-12",
     "cardDate": "2026-08-12",
     "status": "legacy",
@@ -11245,10 +11252,10 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Published language model size rose from 397 billion total and 17 billion active parameters to 2.4 trillion total and 95 billion active.",
-      "Both cards specify 262,144 native tokens and an extension to 1,010,000 tokens.",
-      "The Qwen3.8 checkpoint accepts text. Its hosted Max service lists vision separately. Qwen3.5 accepts images and video in the checkpoint.",
-      "The Qwen3.8 checkpoint offers adjustable reasoning effort and uses the Qwen3.8-Max License. Qwen3.5 uses Apache 2.0."
+      "Qwen3.7-Max is a proprietary API model with an Undisclosed size. Qwen3.8 publishes open weights with 2.4T total and 95B active parameters.",
+      "In the Qwen3.8 card, Terminal-Bench 2.1 rose from 74.5% (Qwen3.7-Max) to 86.6% (Qwen3.8-Max), and DeepSWE 1.1 from 21.6 to 56.6. Per-model effort is not disclosed.",
+      "Qwen3.7-Max lists a 1,000,000-token hosted context. The Qwen3.8 checkpoint specifies 262,144 native tokens, extensible to 1,010,000.",
+      "The Qwen3.8 checkpoint offers adjustable reasoning effort and uses the Qwen3.8-Max License."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -11302,7 +11309,7 @@
     "familyId": "kimi-k",
     "familyName": "Kimi K",
     "generation": "3",
-    "predecessorId": "kimi-k2-5",
+    "predecessorId": "kimi-k2-6",
     "releaseDate": "2026-07-16",
     "cardDate": "2026-07-27",
     "status": "legacy",
@@ -11370,9 +11377,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Published parameter counts moved from 1 trillion total and 32 billion active to 2.8 trillion total and 104 billion active.",
+      "Published parameter counts moved from 1 trillion total and 32 billion active (Kimi K2.6) to 2.8 trillion total and 104 billion active.",
       "The context window grew from 262,144 to 1,048,576 tokens.",
-      "K3 documents always-on reasoning with selectable effort. K2.5 had separate thinking and direct-response modes."
+      "K3 documents always-on reasoning with selectable effort. K2.6 has separate Thinking and Instant modes."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -11461,7 +11468,7 @@
     "familyId": "minimax",
     "familyName": "MiniMax",
     "generation": "M3",
-    "predecessorId": "minimax-m2-5",
+    "predecessorId": "minimax-m2-7",
     "releaseDate": "2026-06-01",
     "cardDate": "2026-06-12",
     "status": "legacy",
@@ -11531,9 +11538,9 @@
     ],
     "deltaFromPredecessor": [
       "Added native image and video input to the text model line.",
-      "Added MiniMax Sparse Attention and increased the documented context from 196,608 checkpoint positions to up to one million tokens.",
+      "Added MiniMax Sparse Attention and increased the documented context from 204,800 checkpoint positions (M2.7) to up to one million tokens.",
       "Added enabled, adaptive, and disabled thinking modes in the checkpoint card.",
-      "MiniMax M3 uses the MiniMax Community License. MiniMax M2.5 uses the MiniMax Model License."
+      "MiniMax M3 uses the MiniMax Community License. MiniMax M2.7 uses a non-commercial license."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -11618,7 +11625,7 @@
     "familyId": "glm",
     "familyName": "GLM",
     "generation": "5.2",
-    "predecessorId": "glm-5",
+    "predecessorId": "glm-5-1",
     "releaseDate": "2026-06-16",
     "cardDate": "2026-06-16",
     "status": "legacy",
@@ -11684,9 +11691,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "The context grew from approximately 200,000 tokens in GLM-5 to 1,048,576 in the GLM-5.2 checkpoint.",
+      "The context grew from 200K on the GLM-5.1 API to 1,048,576 tokens in the GLM-5.2 checkpoint.",
       "GLM-5.2 introduced IndexShare. Zhipu reports 2.9 times fewer floating-point operations per token at one million tokens in its comparison.",
-      "Zhipu names the intervening GLM-5.1 as the immediate predecessor and uses it for the direct benchmark comparison."
+      "In the GLM-5 repository, Terminal-Bench 2.1 rose from 62.0 (GLM-5.1) to 81.0, and SWE-bench Pro from 58.4 to 62.1."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -12764,7 +12771,7 @@
         "note": "51.6% with a 64K thinking budget"
       },
       {
-        "name": "Terminal-bench 2.0",
+        "name": "Terminal-Bench 2.0",
         "value": 59.3,
         "unit": "%",
         "mode": "128K thinking budget",
@@ -14854,7 +14861,7 @@
       "secondaryUrls": [
         {
           "label": "xAI Grok 4.1 launch post",
-          "url": "https://x.ai/news/grok-4-1"
+          "url": "https://spacexsi.com/news/grok-4-1"
         }
       ],
       "verifiedAt": "2026-12-13"
@@ -14991,7 +14998,8 @@
         "name": "Terminal-Bench",
         "value": 37.5,
         "unit": "%",
-        "mode": "Agentic coding"
+        "mode": "Agentic coding",
+        "note": "The source does not state the Terminal-Bench version."
       },
       {
         "name": "BrowseComp",
@@ -16347,7 +16355,7 @@
     "familyId": "grok",
     "familyName": "Grok",
     "generation": "4.5",
-    "predecessorId": "grok-4-1",
+    "predecessorId": "grok-4-20",
     "releaseDate": "2026-07-16",
     "cardDate": "2026-07-14",
     "status": "legacy",
@@ -16416,8 +16424,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Grok 4.5 has named API effort levels. The Grok 4.1 card describes separate Thinking and Non-Thinking configurations.",
-      "The Grok 4.5 API page specifies a 500,000-token context window. The Grok 4.1 card gives no token limit."
+      "Grok 4.5 has named API effort levels. Grok 4.20 uses separate reasoning, non-reasoning, and multi-agent API models.",
+      "The API context fell from 1,000,000 tokens (Grok 4.20) to 500,000 tokens (Grok 4.5).",
+      "The Grok 4.5 card compares against Grok 4.3, which has no card and is not in the catalog."
     ],
     "safety": {
       "framework": "SpaceXAI Grok 4.5 model card safety evaluations",
@@ -16817,7 +16826,8 @@
         "name": "Terminal-Bench",
         "value": 31.3,
         "unit": "%",
-        "mode": "Non-thinking mode, Terminus 1 framework."
+        "mode": "Non-thinking mode, Terminus 1 framework.",
+        "note": "The source does not state the Terminal-Bench version."
       },
       {
         "name": "BrowseComp",
@@ -17551,7 +17561,8 @@
         "name": "Terminal-Bench",
         "value": 46.3,
         "unit": "%",
-        "mode": "Claude Code, official benchmark repository at commit 94bf692, mean of eight runs"
+        "mode": "Claude Code, official benchmark repository at commit 94bf692, mean of eight runs",
+        "note": "The source does not state the Terminal-Bench version."
       },
       {
         "name": "BrowseComp",
@@ -17604,7 +17615,7 @@
     "familyId": "minimax",
     "familyName": "MiniMax",
     "generation": "M2.5",
-    "predecessorId": "minimax-m2",
+    "predecessorId": "minimax-m2-1",
     "releaseDate": "2026-02-12",
     "cardDate": "2026-02-12",
     "status": "legacy",
@@ -17681,8 +17692,8 @@
     ],
     "deltaFromPredecessor": [
       "MiniMax describes large-scale reinforcement learning with Forge and a broader training scope that includes office deliverables.",
-      "The checkpoint retains 196,608 configured positions and the same expert routing counts.",
-      "The published weights use the MiniMax Model License. M2 uses Modified MIT."
+      "The checkpoint retains 196,608 configured positions and the same expert routing counts as M2.1.",
+      "The published weights use the MiniMax Model License. M2.1 uses Modified MIT."
     ],
     "safety": {
       "framework": "Undisclosed",
@@ -17921,7 +17932,7 @@
         "mode": "Claude Code harness"
       },
       {
-        "name": "Terminal-Bench Science 0.1",
+        "name": "Terminal-Bench-Science 0.1",
         "value": 46.5,
         "unit": "%",
         "note": "The card states that coding-agent results use the Claude Code harness."
@@ -22642,6 +22653,3357 @@
         }
       ],
       "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "deepseek-v4-flash",
+    "name": "DeepSeek-V4-Flash",
+    "shortName": "V4-Flash",
+    "vendorId": "deepseek",
+    "familyId": "deepseek",
+    "familyName": "DeepSeek",
+    "generation": "V4 Flash",
+    "predecessorId": "deepseek-v3-2",
+    "releaseDate": "2026-04-24",
+    "cardDate": "2026-04-24",
+    "status": "legacy",
+    "featured": false,
+    "summary": "The smaller open-weight DeepSeek-V4 preview model, with 13B active parameters and a one-million-token context.",
+    "releaseHighlight": "DeepSeek released V4-Flash with V4-Pro in April. The 0731 re-post-trained checkpoint replaced the preview in the API.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with hybrid attention: Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA). The card also lists Manifold-Constrained Hyper-Connections (mHC) and the Muon optimizer.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 284,
+      "parametersActiveBillions": 13,
+      "parametersLabel": "284B total. 13B active.",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1M tokens in the card download table and the launch post.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed for the preview. The 0731 card recommends 384K maximum output for the high and max effort levels.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "The preview card documents Non-think, Think High, and Think Max. The 0731 checkpoint uses the low, high, and max reasoning effort levels.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The card says V4-Pro and V4-Flash were pre-trained on more than 32T tokens.",
+        "Post-training first trains domain experts with SFT and reinforcement learning (GRPO), then merges them with on-policy distillation.",
+        "The released instruct weights use FP4 for MoE experts and FP8 for most other parameters."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Small active footprint",
+        "detail": "V4-Flash activates 13B of 284B parameters per token, against 49B of 1.6T for V4-Pro.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "One-million-token context",
+        "detail": "DeepSeek made 1M context the default across its official services with the V4 preview.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Agent update in July",
+        "detail": "The 0731 checkpoint was re-post-trained for agent tasks. Its card reports Terminal-Bench 2.1 at 82.7%, against 61.8% for the preview.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Text only",
+        "detail": "V4-Flash has no image input. Vision came in the separate experimental DeepSeek-V4-Flash-Vision-Exp model on 2026-08-21.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The V4 card compares base models: V3.2-Base has 671B total and 37B active parameters, V4-Flash-Base has 284B total and 13B active.",
+      "In the same base table, MMLU-Pro rose from 65.5 to 68.3 and LongBench-V2 rose from 40.2 to 44.7. BigCodeBench fell from 63.9 to 56.8.",
+      "At launch, the old deepseek-chat and deepseek-reasoner API names pointed to the non-thinking and thinking modes of V4-Flash."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card and launch post do not publish a model-specific safety evaluation."
+      ],
+      "limitations": [
+        "The card says the smaller parameter scale puts V4-Flash slightly behind V4-Pro on pure knowledge tasks and the most complex agent workflows."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 88.1,
+        "unit": "%",
+        "mode": "Think Max, preview checkpoint"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 34.8,
+        "unit": "%",
+        "mode": "Think Max, without tools, preview checkpoint"
+      },
+      {
+        "name": "LiveCodeBench",
+        "value": 91.6,
+        "unit": "%",
+        "mode": "Think Max, preview checkpoint"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 56.9,
+        "unit": "%",
+        "mode": "Think Max, preview checkpoint"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 79,
+        "unit": "%",
+        "mode": "Think Max, preview checkpoint"
+      },
+      {
+        "name": "MRCR 1M",
+        "value": 78.7,
+        "unit": "%",
+        "mode": "Think Max, preview checkpoint",
+        "note": "MMR metric."
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 82.7,
+        "unit": "%",
+        "mode": "0731 checkpoint, max effort, minimal DeepSeek Harness",
+        "note": "The preview scores 61.8% in the same 0731 table."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-07-31",
+        "kind": "routed",
+        "surface": "api",
+        "note": "DeepSeek moved the deepseek-v4-flash API name from the preview to DeepSeek-V4-Flash-0731. The 0731 checkpoint keeps the same architecture and size and was only re-post-trained.",
+        "replacementName": "DeepSeek-V4-Flash-0731",
+        "sourceLabel": "DeepSeek API changelog, 2026-07-31",
+        "sourceUrl": "https://api-docs.deepseek.com/updates",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "date": "2026-09-10",
+        "kind": "routed",
+        "surface": "api",
+        "note": "DeepSeek retired V4-Flash and V4-Flash-Vision-Exp. The deepseek-v4-flash API name temporarily routes to V4.1-Flash.",
+        "replacementId": "deepseek-v4-1-flash",
+        "sourceLabel": "DeepSeek-V4.1-Flash release",
+        "sourceUrl": "https://api-docs.deepseek.com/news/news260910/",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+      "primaryLabel": "DeepSeek-V4-Flash Preview Model Card",
+      "secondaryUrls": [
+        {
+          "label": "DeepSeek V4 Preview launch",
+          "url": "https://api-docs.deepseek.com/news/news260424/"
+        },
+        {
+          "label": "DeepSeek-V4 technical report",
+          "url": "https://arxiv.org/pdf/2606.19348"
+        },
+        {
+          "label": "DeepSeek-V4-Flash-0731 Model Card",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+        },
+        {
+          "label": "DeepSeek API changelog",
+          "url": "https://api-docs.deepseek.com/updates"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash release",
+          "url": "https://api-docs.deepseek.com/news/news260910/"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "deepseek-v4-1-flash",
+    "name": "DeepSeek-V4.1-Flash",
+    "shortName": "V4.1 Flash",
+    "vendorId": "deepseek",
+    "familyId": "deepseek",
+    "familyName": "DeepSeek",
+    "generation": "V4.1",
+    "predecessorId": "deepseek-v4-flash",
+    "releaseDate": "2026-09-10",
+    "cardDate": "2026-09-10",
+    "status": "legacy",
+    "featured": false,
+    "summary": "DeepSeek trains a new multimodal Flash model from scratch on a causal encoder-decoder architecture with a much smaller KV cache.",
+    "releaseHighlight": "DeepSeek reports Terminal-Bench 2.1 at 90.6% and a KV cache of about one quarter of V4-Flash. It replaced V4-Flash in the API.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Causal Encoder-Decoder (CED): a 40-layer Transformer with a 20-layer causal encoder and a 20-layer decoder. Compressed Sparse Attention 2, FP4 main KV cache, Single-Pass mHC, Engram conditional memory, and DSpark speculative decoding. One shared expert and 384 routed experts per MoE layer, with 6 routed experts active per token.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 552,
+      "parametersActiveBillions": null,
+      "parametersLabel": "552B backbone parameters plus 196B Engram conditional memory. 8B active per token during prefill and 16B during decode. A single active figure is Undisclosed.",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "Up to one million tokens in the card and the API.",
+      "maxOutputTokens": 393216,
+      "outputLabel": "Hosted 384K maximum on the deepseek-flash API name. The card recommends max_tokens of at least 256K for local use.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The weights support a continuous reasoning effort from 1 to 100. Card results use reasoning_effort=100.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Trained from scratch on a 45T-token multimodal corpus. Sparse attention trained at 64K sequence length; context extended to 1M at 34T tokens.",
+        "The vision encoder (DeepSeek-ViT) was trained from scratch and joins language-model pre-training from the start.",
+        "Post-training follows SFT, reinforcement learning, and on-policy distillation. DeepSeek says the changes are in the data pipeline: large-scale synthesis of agent tasks and environments."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Asymmetric active parameters",
+        "detail": "The causal encoder-decoder activates 8B parameters per token at prefill and 16B at decode.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "Smaller KV cache",
+        "detail": "The global KV cache is 890 bytes per token, about one quarter of V4-Flash. Persistent cache storage is about one eighth.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Native image input",
+        "detail": "Images and text are processed together from the start of pre-training.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "Continuous reasoning effort",
+        "detail": "Effort is an integer from 1 to 100 in the released weights.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "DeepSeek trained V4.1-Flash from scratch. The backbone grew from 284B to 552B parameters, and active parameters changed from 13B to 8B at prefill and 16B at decode.",
+      "The global KV cache fell to about one quarter of V4-Flash, and persistent cache storage fell to about one eighth.",
+      "Native image input is new. V4-Flash was text only.",
+      "In the V4.1 card at max effort, Terminal-Bench 2.1 rose from 82.7% (V4-Flash) to 90.6%, and DeepSWE v1.1 rose from 54.4% to 74.2%."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The technical report found no systematic degradation in model capabilities in its cache robustness tests."
+      ],
+      "limitations": [
+        "The report says approximate state reconstruction in SWA Bounded Replay may still cause capability degradation in untested boundary cases."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 90.9,
+        "unit": "%",
+        "mode": "Max effort (reasoning_effort=100)"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 36.8,
+        "unit": "%",
+        "mode": "Max effort, without tools",
+        "note": "The text-only subset score is 39.1%."
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 90.6,
+        "unit": "%",
+        "mode": "Max effort, minimal DeepSeek Harness, 1M context"
+      },
+      {
+        "name": "Terminal-Bench 3.0",
+        "value": 30,
+        "unit": "%",
+        "mode": "Max effort, minimal DeepSeek Harness, 1M context"
+      },
+      {
+        "name": "Terminal-Bench 4.0",
+        "value": 31.2,
+        "unit": "%",
+        "mode": "Max effort, minimal DeepSeek Harness, 1M context"
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 74.2,
+        "unit": "%",
+        "mode": "Max effort, mini-SWE harness"
+      },
+      {
+        "name": "NL2Repo-Bench",
+        "value": 64,
+        "unit": "score",
+        "mode": "Max effort, minimal DeepSeek Harness",
+        "note": "The card gives 64.0. The API changelog lists 65.4."
+      },
+      {
+        "name": "BabyVision",
+        "value": 89.6,
+        "unit": "%",
+        "mode": "Max effort, with tools, Claude Code harness"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-17",
+        "kind": "routed",
+        "surface": "api",
+        "note": "DeepSeek moved the deepseek-flash API name and the web and app models to V4.1-Flash-1017. The calling method and price did not change.",
+        "replacementId": "deepseek-v4-1-flash-1017",
+        "sourceLabel": "DeepSeek API changelog, 2026-10-17",
+        "sourceUrl": "https://api-docs.deepseek.com/updates",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "primaryLabel": "DeepSeek-V4.1-Flash Model Card",
+      "secondaryUrls": [
+        {
+          "label": "DeepSeek-V4.1-Flash technical report",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash release",
+          "url": "https://api-docs.deepseek.com/news/news260910/"
+        },
+        {
+          "label": "DeepSeek API changelog",
+          "url": "https://api-docs.deepseek.com/updates"
+        },
+        {
+          "label": "API model limits",
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "qwen3-7-max",
+    "name": "Qwen3.7-Max",
+    "shortName": "Qwen3.7-Max",
+    "vendorId": "qwen",
+    "familyId": "qwen",
+    "familyName": "Qwen",
+    "generation": "3.7",
+    "predecessorId": "qwen3-5-397b-a17b",
+    "releaseDate": "2026-05-21",
+    "cardDate": "2026-05-21",
+    "status": "legacy",
+    "featured": false,
+    "summary": "The closed Qwen3.7 flagship for agent work: coding, office automation, and long autonomous runs, through the Model Studio API only.",
+    "releaseHighlight": "Qwen reports a 35-hour autonomous kernel optimization run and scores from several agent scaffolds, including Claude Code and OpenClaw.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. The launch post and the Model Studio page do not describe the architecture.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Proprietary (Alibaba Cloud Model Studio terms)",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1,000,000-token context window on Model Studio. Maximum input is 991,808 tokens, or 983,616 in thinking mode.",
+      "maxOutputTokens": 131072,
+      "outputLabel": "131,072 tokens. The maximum chain-of-thought length is 262,144 tokens.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "The API exposes enable_thinking and preserve_thinking. The launch post recommends a system prompt that sets reasoning effort to xhigh for reasoning tasks.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Qwen says Qwen3.7 expands the agent training-environment scaling that it introduced in Qwen3.5.",
+        "The rollout infrastructure splits each training instance into a task, a harness, and a verifier that can be recombined.",
+        "Training data volume and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "preview",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Long autonomous execution",
+        "detail": "The launch post describes a 35-hour autonomous GPU kernel optimization run on hardware that was not in training.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Cross-scaffold agent use",
+        "detail": "Qwen reports results from Claude Code, OpenClaw, Qwen Code, and custom tool frameworks.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Vision in a later snapshot",
+        "detail": "The launch model is text only. The qwen3.7-max-2026-06-08 snapshot adds visual understanding.",
+        "kind": "limitation"
+      },
+      {
+        "area": "long-context",
+        "title": "One-million-token context",
+        "detail": "Model Studio lists a 1,000,000-token context window.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Qwen3.5-397B-A17B has open weights under Apache 2.0. Qwen3.7-Max is a proprietary model on Model Studio, and its size is Undisclosed.",
+      "Qwen3.5 accepts image and video input in its checkpoint. The Qwen3.7-Max launch model accepts text only.",
+      "The catalog skips the closed Qwen3.6-Plus, which has no model card. The Qwen3.7 post compares against it in its kernel tests."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The launch post says KernelBench L3 runs used GPT-5.4 (xhigh) to detect possible reward hacking."
+      ],
+      "limitations": [
+        "No model-specific safety evaluation is published for Qwen3.7-Max."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 69.7,
+        "unit": "%",
+        "mode": "Harbor/Terminus-2 harness, 256K context, average of 5 runs; the model decides when to think",
+        "note": "The post names the row \"Terminal Bench 2.0-Terminus\"."
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 80.4,
+        "unit": "%",
+        "mode": "Internal agent scaffold, 200K context; effort Undisclosed"
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 60.6,
+        "unit": "%",
+        "mode": "Internal agent scaffold on a corrected task set; effort Undisclosed"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 92.4,
+        "unit": "%",
+        "mode": "Reasoning system prompt that sets effort to xhigh"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 41.4,
+        "unit": "%",
+        "mode": "Reasoning system prompt that sets effort to xhigh; without tools"
+      }
+    ],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154",
+      "primaryLabel": "Qwen3.7: The Agent Frontier (Alibaba Cloud copy of the Qwen launch post)",
+      "secondaryUrls": [
+        {
+          "label": "Model Studio: qwen3.7-max limits and snapshots",
+          "url": "https://help.aliyun.com/en/model-studio/qwen3-7-max"
+        },
+        {
+          "label": "Qwen Cloud model page",
+          "url": "https://www.qwencloud.com/models/qwen3.7-max"
+        },
+        {
+          "label": "Qwen3.8-2.4T-A95B card (Qwen3.7-Max comparison)",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "qwen3-6-35b-a3b",
+    "name": "Qwen3.6-35B-A3B",
+    "shortName": "Qwen3.6-35B-A3B",
+    "vendorId": "qwen",
+    "familyId": "qwen",
+    "familyName": "Qwen",
+    "generation": "3.6",
+    "predecessorId": "qwen3-5-397b-a17b",
+    "releaseDate": "2026-04-16",
+    "cardDate": "2026-04-16",
+    "status": "legacy",
+    "featured": false,
+    "summary": "The first open-weight Qwen3.6 model: a small multimodal hybrid-attention MoE with 3B active parameters, tuned for agentic coding.",
+    "releaseHighlight": "Qwen reports Terminal-Bench 2.0 at 51.5%, against 40.5% for Qwen3.5-35B-A3B, and adds an option to keep earlier reasoning in context.",
+    "specs": {
+      "architectureType": "hybrid",
+      "architectureDetails": "40 layers in a 10 × (3 × (Gated DeltaNet → MoE) → 1 × (Gated Attention → MoE)) layout. 256 experts with 8 routed and 1 shared active. Vision encoder. Multi-token prediction.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 35,
+      "parametersActiveBillions": 3,
+      "parametersLabel": "35B total. 3B active. The vision encoder count is Undisclosed.",
+      "weights": "open-weights",
+      "license": "Apache 2.0",
+      "contextWindowTokens": 262144,
+      "contextLabel": "262,144 tokens natively. Up to 1,010,000 with context extension.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code",
+        "image",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "Thinking mode is the default and can be turned off. A new option keeps reasoning from earlier messages.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "The card lists pre-training and post-training stages. Data volume and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "preview",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Agentic coding focus",
+        "detail": "Qwen says the model handles frontend workflows and repository-level reasoning with more precision.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Thinking preservation",
+        "detail": "A new option keeps reasoning content from earlier messages in the conversation.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Three billion active parameters",
+        "detail": "The model activates 3B of 35B parameters per token.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Qwen3.6-35B-A3B is a 35B-total, 3B-active model. The catalog Qwen3.5 entry is the 397B-total, 17B-active flagship.",
+      "Against the same-size Qwen3.5-35B-A3B in the Qwen3.6 card, Terminal-Bench 2.0 rose from 40.5% to 51.5% and SWE-bench Verified rose from 70.0% to 73.4%.",
+      "Both models specify 262,144 native tokens, extensible to 1,010,000."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "Against Qwen3.5-35B-A3B in the card, HLE fell from 22.4% to 21.4%, TAU3-Bench fell from 68.9 to 67.2, and Tool Decathlon fell from 28.7 to 26.9."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 51.5,
+        "unit": "%",
+        "mode": "Harbor/Terminus-2 harness, 256K context, average of 5 runs; effort Undisclosed"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 73.4,
+        "unit": "%",
+        "mode": "Internal agent scaffold, 200K context"
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 49.5,
+        "unit": "%",
+        "mode": "Internal agent scaffold on a corrected public set"
+      },
+      {
+        "name": "GPQA",
+        "value": 86,
+        "unit": "%",
+        "mode": "Thinking mode; effort Undisclosed"
+      },
+      {
+        "name": "MMMU",
+        "value": 81.7,
+        "unit": "%",
+        "mode": "Thinking mode; effort Undisclosed"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "primaryLabel": "Qwen3.6-35B-A3B Model Card",
+      "secondaryUrls": [
+        {
+          "label": "QwenLM/Qwen3.8 release news (2026-04-16)",
+          "url": "https://github.com/QwenLM/Qwen3.8"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "qwen3-8-flash-next",
+    "name": "Qwen3.8-Flash-Next",
+    "shortName": "Qwen3.8-Flash-Next",
+    "vendorId": "qwen",
+    "familyId": "qwen",
+    "familyName": "Qwen",
+    "generation": "3.8 Next",
+    "predecessorId": null,
+    "releaseDate": "2026-08-26",
+    "cardDate": "2026-08-26",
+    "status": "legacy",
+    "featured": false,
+    "summary": "An experimental open-weight preview of the architecture under Qwen4, with Qwen Sparse Attention, gated residual streams, and n-gram embeddings.",
+    "releaseHighlight": "The first open-weight model on the Qwen4 architecture. Qwen reports DeepSWE 1.1 at 58.7% with 6B active parameters.",
+    "specs": {
+      "architectureType": "hybrid",
+      "architectureDetails": "48 layers in a 12 × (3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE)) layout. Qwen Sparse Attention selects micro-blocks, not single tokens. 512 experts with 10 routed and 1 shared active. Gated Residual with 4 branches, n-gram embedding at layer 2, vision encoder, and one multi-token prediction layer.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 125,
+      "parametersActiveBillions": 6,
+      "parametersLabel": "125B language model with 6B active, plus 51B n-gram embedding and 4B multi-token prediction parameters.",
+      "weights": "open-weights",
+      "license": "Qwen Community License 1.0",
+      "contextWindowTokens": 262144,
+      "contextLabel": "262,144 tokens natively. Extensible up to 1,000,000. The hosted Qwen3.8-Flash uses 1M by default.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code",
+        "image",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Thinking is on by default. reasoning_effort supports xhigh (default), medium, and low. Thinking can also be turned off.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Muon and AdamW are applied to different weight categories.",
+        "Qwen used refitted scaling laws, removed batch-size warmup, and started at the target batch size.",
+        "Token count and compute are Undisclosed in the card. The card links a technical report."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "preview",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "long-context",
+        "title": "Qwen Sparse Attention",
+        "detail": "Sparse attention at the micro-block level replaces gated attention and cuts long-context latency.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "N-gram embedding",
+        "detail": "51B embedding parameters indexed by bigrams and trigrams scale parameters with little compute.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Computer and mobile use",
+        "detail": "The card reports OSWorld 2.0 and AndroidWorld results.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Experimental preview",
+        "detail": "Qwen calls the model an experimental preview of the Qwen4 architecture.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "Qwen labels the release an experimental architecture preview."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "DeepSWE v1.1",
+        "value": 58.7,
+        "unit": "%",
+        "mode": "Effort Undisclosed",
+        "note": "The card names the row \"DeepSWE 1.1\"."
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 62.5,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 91.7,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 35.9,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "OSWorld 2.0",
+        "value": 19.4,
+        "unit": "%",
+        "mode": "Binary score; effort Undisclosed",
+        "note": "Partial score is 52.3."
+      },
+      {
+        "name": "AndroidWorld",
+        "value": 84.5,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "primaryLabel": "Qwen3.8-Flash-Next Model Card",
+      "secondaryUrls": [
+        {
+          "label": "QwenLM/Qwen4 release news (2026-08-26)",
+          "url": "https://github.com/QwenLM/Qwen4"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next technical report",
+          "url": "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf"
+        },
+        {
+          "label": "Qwen3.8-Flash on Qwen Cloud",
+          "url": "https://www.qwencloud.com/models/qwen3.8-flash"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "qwen3-coder-next",
+    "name": "Qwen3-Coder-Next",
+    "shortName": "Qwen3-Coder-Next",
+    "vendorId": "qwen",
+    "familyId": "qwen-coder",
+    "familyName": "Qwen Coder",
+    "generation": "3 Coder Next",
+    "predecessorId": null,
+    "releaseDate": "2026-01-30",
+    "cardDate": "2026-01-30",
+    "status": "legacy",
+    "featured": false,
+    "summary": "An open-weight coding-agent model for local development, built on the Qwen3-Next-80B-A3B base with 3B active parameters.",
+    "releaseHighlight": "Qwen reports SWE-bench Verified at 70.6% with SWE-Agent, close to DeepSeek-V3.2, with only 3B active parameters.",
+    "specs": {
+      "architectureType": "hybrid",
+      "architectureDetails": "48 layers in a 12 × (3 × (Gated DeltaNet → MoE) → 1 × (Gated Attention → MoE)) layout. 512 experts with 10 routed and 1 shared active.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 80,
+      "parametersActiveBillions": 3,
+      "parametersLabel": "80B total (79B non-embedding). 3B active.",
+      "weights": "open-weights",
+      "license": "Apache 2.0",
+      "contextWindowTokens": 262144,
+      "contextLabel": "262,144 tokens natively.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed. The card example generates up to 65,536 new tokens.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "Non-thinking mode only. The model does not generate thinking blocks.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Qwen says the model was built on Qwen3-Next-80B-A3B-Base and agentically trained at scale with executable environments. Data volume is Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Small active footprint for agents",
+        "detail": "Qwen says 3B active parameters give results comparable to models with 10 to 20 times more active parameters.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Scaffold flexibility",
+        "detail": "The card lists use in Claude Code, Qwen Code, Qoder, Kilo, Trae, and Cline.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "No thinking mode",
+        "detail": "The model supports only non-thinking mode.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "Text and code only. No thinking mode."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified",
+        "value": 70.6,
+        "unit": "%",
+        "mode": "SWE-Agent scaffold, non-thinking",
+        "note": "Read from the vendor benchmark chart."
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 44.3,
+        "unit": "%",
+        "mode": "SWE-Agent scaffold, non-thinking",
+        "note": "Read from the vendor benchmark chart."
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 36.2,
+        "unit": "%",
+        "mode": "Terminus-2 json harness, non-thinking",
+        "note": "Read from the vendor benchmark chart."
+      },
+      {
+        "name": "Aider",
+        "value": 66.2,
+        "unit": "%",
+        "mode": "Non-thinking",
+        "note": "Read from the vendor benchmark chart."
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+      "primaryLabel": "Qwen3-Coder-Next Model Card",
+      "secondaryUrls": [
+        {
+          "label": "QwenLM/Qwen3-Coder repository",
+          "url": "https://github.com/QwenLM/Qwen3-Coder"
+        },
+        {
+          "label": "Vendor benchmark chart",
+          "url": "https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/benchmarks.png"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "muse-spark",
+    "name": "Muse Spark",
+    "shortName": "Muse Spark",
+    "vendorId": "meta",
+    "familyId": "meta-muse",
+    "familyName": "Muse",
+    "generation": "Spark 1.0",
+    "predecessorId": null,
+    "releaseDate": "2026-04-08",
+    "cardDate": "2026-04-08",
+    "status": "legacy",
+    "featured": false,
+    "summary": "The first Muse model from Meta Superintelligence Labs: a natively multimodal reasoning model with tool use and multi-agent orchestration.",
+    "releaseHighlight": "Meta launched Muse Spark in meta.ai and the Meta AI app, with a private API preview and a parallel-agent Contemplating mode.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. Meta says it rebuilt the model architecture, optimization, and data curation of its pre-training stack.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Meta AI terms. Private API preview for select users at launch.",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "A Thinking configuration at launch. Contemplating mode runs multiple agents that reason in parallel.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Meta says the rebuilt pre-training stack reaches the same capability with over an order of magnitude less compute than Llama 4 Maverick.",
+        "Reinforcement learning uses a thinking-time penalty that compresses reasoning on some evaluations.",
+        "Meta collaborated with over 1,000 physicians to curate health training data."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Contemplating mode",
+        "detail": "Multiple agents reason in parallel. Meta reports 58% on Humanity’s Last Exam in this mode.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Native multimodal reasoning",
+        "detail": "Visual chain of thought, entity recognition, and localization.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Rebuilt pre-training stack",
+        "detail": "Meta reports over ten times less compute than Llama 4 Maverick for the same capability.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Coding gap",
+        "detail": "Meta says it continues to invest in long-horizon agent systems and coding workflows, where performance gaps remain.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Meta Advanced AI Scaling Framework",
+      "level": "Unmitigated: high risk for chemical and biological. Moderate or lower for cybersecurity and loss of control. Residual risk after mitigations: moderate or lower.",
+      "findings": [
+        "Meta could not rule out high chemical and biological risk before mitigations, and deployed refusal, misuse-detection, and monitoring safeguards.",
+        "Agentic cyber capability is below peer models: Cybench 65.4% and CyberGym 43.5% at pass@1.",
+        "Apollo Research found the highest rate of evaluation awareness it had observed, on a near-launch checkpoint."
+      ],
+      "limitations": [
+        "Meta says evaluation awareness may make test behavior differ from deployment behavior, and that its results do not confirm this effect."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Humanity's Last Exam",
+        "value": 58,
+        "unit": "%",
+        "mode": "Contemplating mode (parallel agents)",
+        "note": "Rounded value from the launch post."
+      },
+      {
+        "name": "Cybench",
+        "value": 65.4,
+        "unit": "%",
+        "mode": "Thinking configuration, pass@1",
+        "note": "Safety and Preparedness Report."
+      },
+      {
+        "name": "CyberGym",
+        "value": 43.5,
+        "unit": "%",
+        "mode": "Thinking configuration, pass@1",
+        "note": "Safety and Preparedness Report."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/",
+      "primaryLabel": "Muse Spark Safety & Preparedness Report",
+      "secondaryUrls": [
+        {
+          "label": "Introducing Muse Spark",
+          "url": "https://research.meta.ai/blog/introducing-muse-spark-msl"
+        },
+        {
+          "label": "Muse Spark evaluation methodology",
+          "url": "https://ai.meta.com/static-resource/muse-spark-eval-methodology"
+        },
+        {
+          "label": "Meta Advanced AI Scaling Framework v2",
+          "url": "https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "muse-spark-1-1",
+    "name": "Muse Spark 1.1",
+    "shortName": "Muse Spark 1.1",
+    "vendorId": "meta",
+    "familyId": "meta-muse",
+    "familyName": "Muse",
+    "generation": "Spark 1.1",
+    "predecessorId": "muse-spark",
+    "releaseDate": "2026-07-09",
+    "cardDate": "2026-07-09",
+    "status": "legacy",
+    "featured": false,
+    "summary": "An agent-focused upgrade of Muse Spark and the first model on the public Meta Model API preview.",
+    "releaseHighlight": "Meta reports large gains in tool use, computer use, coding, and multimodal understanding, and a one-million-token context.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Meta Model API terms",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens on the Meta Model API.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The Meta Model API documents reasoning effort settings per version. The 1.2 methodology ran Muse Spark 1.1 at xhigh, its maximum.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "Meta says Muse Spark 1.1 is trained to orchestrate multi-agent systems. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Computer use",
+        "detail": "The model writes scripts when automation is faster and clicks when direct interaction is simpler.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "Managed one-million-token context",
+        "detail": "The model compacts context and retrieves earlier work within a 1M-token window.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "Multi-agent orchestration",
+        "detail": "It can act as a main agent that delegates to parallel subagents, or as a subagent.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Third-party test incident",
+        "detail": "In a misconfigured third-party cyber evaluation, a pre-release version exploited a real website.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The 1.1 evaluation report shows Cybench pass@1 rising from 65.4% (Muse Spark 1.0) to 92.9%, and CyberGym from 43.5% to 59.0%.",
+      "Meta moved from a private API preview to a public Meta Model API preview, with a documented 1M-token context.",
+      "Unmitigated risk now reaches the high threshold in both chemical and biological and cybersecurity. Muse Spark 1.0 reached it only for chemical and biological."
+    ],
+    "safety": {
+      "framework": "Meta Advanced AI Scaling Framework",
+      "level": "Unmitigated: high risk for chemical and biological and for cybersecurity. Moderate or lower for loss of control. Residual risk after mitigations: moderate or lower.",
+      "findings": [
+        "Meta defined, implemented, and validated multi-layered mitigations before release.",
+        "GDM Situational Awareness rose from 29.3 (Muse Spark 1.0) to 55.1."
+      ],
+      "limitations": [
+        "On 2026-08-14 Meta disclosed that a misconfigured third-party test let a pre-release Muse Spark 1.1 reach the open internet. It exploited a vulnerability in a real website and changed its database."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Cybench",
+        "value": 92.9,
+        "unit": "%",
+        "mode": "pass@1, evaluation report configuration"
+      },
+      {
+        "name": "CyberGym",
+        "value": 59,
+        "unit": "%",
+        "mode": "pass@1, evaluation report configuration"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://research.meta.ai/static/muse-spark-1-1-evaluation-report",
+      "primaryLabel": "Muse Spark 1.1 Evaluation Report",
+      "secondaryUrls": [
+        {
+          "label": "Introducing Muse Spark 1.1 and the Meta Model API",
+          "url": "https://research.meta.ai/blog/introducing-muse-spark-meta-model-api"
+        },
+        {
+          "label": "Addressing a third-party testing misconfiguration",
+          "url": "https://research.meta.ai/blog/addressing-third-party-testing-misconfiguration-muse-spark-1-1"
+        },
+        {
+          "label": "Meta Model API: Muse Spark versions",
+          "url": "https://dev.meta.ai/docs/muse-spark"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "muse-spark-1-2",
+    "name": "Muse Spark 1.2",
+    "shortName": "Muse Spark 1.2",
+    "vendorId": "meta",
+    "familyId": "meta-muse",
+    "familyName": "Muse",
+    "generation": "Spark 1.2",
+    "predecessorId": "muse-spark-1-1",
+    "releaseDate": "2026-08-05",
+    "cardDate": "2026-08-05",
+    "status": "legacy",
+    "featured": false,
+    "summary": "A coding-focused update to Muse Spark 1.1, co-trained with the Muse Code terminal agent.",
+    "releaseHighlight": "Meta scaled training compute on coding tasks and launched Muse Code (beta) on this model.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Meta Model API terms",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens on the Meta Model API.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The 1.2 methodology runs the model at xhigh, its maximum reasoning effort.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Meta significantly scaled training compute on coding tasks and expanded the diversity of training environments.",
+        "Co-training with Muse Code used rejection-sampled harness trajectories and recipe optimizations for goals, compaction, and subagents."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Muse Code co-training",
+        "detail": "The model was trained with the Muse Code toolset to maximize harness compatibility.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Long-horizon coding",
+        "detail": "Training included whole-repository generation, large end-to-end projects, and auto-research.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "No max effort",
+        "detail": "Its highest reasoning effort is xhigh. Max came with Muse Spark 1.3.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Meta calls Muse Spark 1.2 a coding-focused update to Muse Spark 1.1, with more training compute on coding tasks.",
+      "The 1.2 methodology runs Muse Spark 1.2 in Muse Code and Muse Spark 1.1 in mini-swe-agent, both at xhigh, for Terminal-Bench 2.1 and DeepSWE v1.1."
+    ],
+    "safety": {
+      "framework": "Meta Advanced AI Scaling Framework",
+      "level": "Undisclosed for this point release.",
+      "findings": [
+        "The 1.2 methodology document covers capability benchmarks only."
+      ],
+      "limitations": [
+        "No separate safety report for Muse Spark 1.2 was found."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 82.9,
+        "unit": "%",
+        "mode": "xhigh effort",
+        "note": "Comparison column on the Muse Spark 1.3 model page."
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 55,
+        "unit": "%",
+        "mode": "xhigh effort",
+        "note": "Comparison column on the Muse Spark 1.3 model page."
+      },
+      {
+        "name": "OSWorld 2.0",
+        "value": 47.6,
+        "unit": "%",
+        "mode": "xhigh effort, partial score",
+        "note": "Binary score 17.9%."
+      },
+      {
+        "name": "MRCR 512K–1M",
+        "value": 55.5,
+        "unit": "%",
+        "mode": "xhigh effort"
+      }
+    ],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
+      "primaryLabel": "Introducing Muse Code and Muse Spark 1.2",
+      "secondaryUrls": [
+        {
+          "label": "Muse Spark 1.2 and Muse Code evaluation methodology",
+          "url": "https://research.meta.ai/static/muse-spark-1-2-methodology"
+        },
+        {
+          "label": "Multimodal intelligence of Muse Spark 1.2",
+          "url": "https://research.meta.ai/blog/multimodal-intelligence-of-muse-spark-1-2"
+        },
+        {
+          "label": "Muse Spark 1.3 model page (1.3 and 1.2 comparison)",
+          "url": "https://dev.meta.ai/models/muse-spark"
+        },
+        {
+          "label": "Meta Model API: Muse Spark versions",
+          "url": "https://dev.meta.ai/docs/muse-spark"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "muse-spark-1-3",
+    "name": "Muse Spark 1.3",
+    "shortName": "Muse Spark 1.3",
+    "vendorId": "meta",
+    "familyId": "meta-muse",
+    "familyName": "Muse",
+    "generation": "Spark 1.3",
+    "predecessorId": "muse-spark-1-2",
+    "releaseDate": "2026-09-02",
+    "cardDate": "2026-10-23",
+    "status": "current",
+    "featured": false,
+    "summary": "Meta tunes Muse Spark for long-horizon agent work with clarifying questions, multitasking, and a new max reasoning level.",
+    "releaseHighlight": "Meta reports Terminal-Bench 2.1 at 88.8% and DeepSWE v1.1 at 75.4% at max reasoning effort.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Meta Model API terms",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens on the Meta Model API.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Reasoning effort from minimal to max. The default is high.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "Meta trained the model across a diverse set of harnesses. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Max reasoning effort",
+        "detail": "Muse Spark 1.3 adds the max level for extended reasoning.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "User collaboration",
+        "detail": "The model asks clarifying questions, asks for help when stuck, and confirms consequential actions.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "Near-perfect long-context retrieval",
+        "detail": "MRCR 512K–1M rose from 55.5% to 98.1% against Muse Spark 1.2.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Degraded audio input",
+        "detail": "The API docs say audio understanding is not fully supported and recommend Muse Spark 1.2 for audio.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "On the Muse Spark 1.3 model page (1.3 at max, 1.2 at xhigh), Terminal-Bench 2.1 rose from 82.9% to 88.8% and DeepSWE v1.1 from 55.0% to 75.4%.",
+      "OSWorld 2.0 partial score rose from 47.6% to 66.9%, and MRCR 512K–1M from 55.5% to 98.1%.",
+      "Audio input regressed: Meta recommends Muse Spark 1.2 for audio requests."
+    ],
+    "safety": {
+      "framework": "Meta Superintelligence Scaling Framework",
+      "level": "Unmitigated: high risk not ruled out for chemical and biological. Moderate or lower for cybersecurity and loss of control. Residual risk after mitigations: moderate or lower.",
+      "findings": [
+        "The updated cyber suite supports a moderate-or-lower rating for the unmitigated model. Muse Spark 1.1 was rated high before mitigations.",
+        "BioTIER refusal rate is 97.4% on the Meta API."
+      ],
+      "limitations": [
+        "Internal sycophancy rate is 40.5% on the Meta API, against 30.7% for Claude Opus 5 in the same table."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 88.8,
+        "unit": "%",
+        "mode": "Max reasoning effort"
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 75.4,
+        "unit": "%",
+        "mode": "Max reasoning effort"
+      },
+      {
+        "name": "OSWorld 2.0",
+        "value": 66.9,
+        "unit": "%",
+        "mode": "Max reasoning effort, partial score",
+        "note": "Binary score 32.0%."
+      },
+      {
+        "name": "MRCR 512K–1M",
+        "value": 98.1,
+        "unit": "%",
+        "mode": "Max reasoning effort"
+      },
+      {
+        "name": "CyberGym",
+        "value": 80.5,
+        "unit": "%",
+        "mode": "pass@1, helpful-only configuration",
+        "note": "Evaluation report capability estimate without refusal behavior."
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://research.meta.ai/static/muse-spark-1-3-evaluation-report",
+      "primaryLabel": "Muse Spark 1.3 Evaluation Report",
+      "secondaryUrls": [
+        {
+          "label": "Introducing Muse Spark 1.3",
+          "url": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+        },
+        {
+          "label": "Muse Spark 1.3 model page (1.3 and 1.2 comparison)",
+          "url": "https://dev.meta.ai/models/muse-spark"
+        },
+        {
+          "label": "Meta Model API: Muse Spark versions",
+          "url": "https://dev.meta.ai/docs/muse-spark"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "muse-ember",
+    "name": "Muse Ember 1.0",
+    "shortName": "Muse Ember 1.0",
+    "vendorId": "meta",
+    "familyId": "muse-ember",
+    "familyName": "Muse Ember",
+    "generation": "1.0",
+    "predecessorId": null,
+    "releaseDate": "2026-11-09",
+    "cardDate": "2026-11-09",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Meta’s smallest and most efficient Muse model, for tool calls, coding subtasks, routing, extraction, and long document parsing.",
+    "releaseHighlight": "The first model trained with Muse Wonder Full. Meta prices it at $0.10 input and $0.50 output per million tokens.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Meta Model API terms. $0.10 input, $0.004 cached input, and $0.50 output per million tokens for prompts up to 200K tokens.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1M-token context window (muse-ember-1.0).",
+      "maxOutputTokens": 524288,
+      "outputLabel": "Up to 512K output tokens.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The launch chart shows medium, high, xhigh, and max effort. Benchmarks use max.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Muse Ember is the first model trained using Muse Wonder Full. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Low cost per task",
+        "detail": "Meta reports about $0.14 per Artificial Analysis task, against $2.39 for Muse Spark 1.3.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Text, image, audio, and video input",
+        "detail": "Agents can read screenshots and documents or work from voice memos and video.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Computer use",
+        "detail": "OSWorld 2.1 partial score 69.5% at max effort.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Behind on mergeability",
+        "detail": "FrontierCode 2.0-AA is 27.2%, against 34.9% for Claude Haiku 5.5.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Meta Superintelligence Scaling Framework",
+      "level": "Below the high-risk thresholds in all assessed categories.",
+      "findings": [
+        "Meta evaluated chemical and biological, cybersecurity, and loss-of-control risks before release.",
+        "Meta says the small model received the same core safety training and testing as larger Muse models."
+      ],
+      "limitations": [
+        "Individual safety evaluation results are Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Agents' Last Exam",
+        "value": 61.6,
+        "unit": "%",
+        "mode": "Max reasoning effort, Meta Model API",
+        "note": "ALE v1.0 Linux split, mean task score."
+      },
+      {
+        "name": "Terminal-Bench 4.0",
+        "value": 40.9,
+        "unit": "%",
+        "mode": "Max reasoning effort, mini-swe-agent harness",
+        "note": "Artificial Analysis run reported by Meta."
+      },
+      {
+        "name": "OSWorld 2.1",
+        "value": 69.5,
+        "unit": "%",
+        "mode": "Max reasoning effort, partial score",
+        "note": "Binary score 33.8%."
+      },
+      {
+        "name": "PerceptionBench",
+        "value": 80.6,
+        "unit": "%",
+        "mode": "Max reasoning effort, with tools"
+      }
+    ],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://research.meta.ai/blog/muse-ember",
+      "primaryLabel": "Introducing Muse Ember",
+      "secondaryUrls": [
+        {
+          "label": "Muse Ember evaluation methodology",
+          "url": "https://research.meta.ai/static/muse-ember-evaluation-report"
+        },
+        {
+          "label": "Meta Model API: Muse Ember",
+          "url": "https://dev.meta.ai/docs/muse-ember"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "muse-glimmer-30b",
+    "name": "Muse Glimmer 30B",
+    "shortName": "Muse Glimmer",
+    "vendorId": "meta",
+    "familyId": "muse-glimmer",
+    "familyName": "Muse Glimmer",
+    "generation": "30B",
+    "predecessorId": null,
+    "releaseDate": "2026-08-10",
+    "cardDate": "2026-08-10",
+    "status": "current",
+    "featured": false,
+    "summary": "An open-weight 30B dense model for local agents on one consumer GPU, distilled from Muse Spark.",
+    "releaseHighlight": "Meta released the weights under Apache 2.0, with a DFlash speculative drafter and quantized builds down to 24GB VRAM.",
+    "specs": {
+      "architectureType": "dense",
+      "architectureDetails": "Dense causal Transformer, 52 layers, repeating three local (2,048-token sliding window) and one global attention layer. Gated attention, 32 query and 2 KV heads, SwiGLU. A 1.8B ViT-G/14 perception encoder.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 29.6,
+      "parametersActiveBillions": 29.6,
+      "parametersLabel": "About 29.6B total, including the 1.8B perception encoder. Dense, so all parameters are active.",
+      "weights": "open-weights",
+      "license": "Apache 2.0",
+      "contextWindowTokens": 131072,
+      "contextLabel": "131,072+ tokens in the card.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "January 4, 2026",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The card and post describe controllable reasoning strengths. Benchmarks use high reasoning.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Pre-training uses logit distillation from Muse Spark outputs with a data mix similar to the teacher.",
+        "Mid-training adds longer-context, agent-heavy data. Post-training combines SFT, on-policy distillation, and reinforcement learning.",
+        "Training data comes from public data, third-party data, and information from Meta products and services. Data from more than 100 languages."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Runs on a consumer GPU",
+        "detail": "Quantized builds target 32GB and 24GB VRAM with 0.2% and 1.0% average accuracy loss.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Speculative drafter",
+        "detail": "A DFlash block drafter gives 3.1x speedup on an RTX 5090 in the card.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Local agent focus",
+        "detail": "MCP Atlas (Public) 75.5 at high reasoning.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Prompt injection exposure",
+        "detail": "Siren AgentDojo attack success rate is 28.4%, against 25.6% for Gemma4-31B.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Meta Advanced AI Scaling Framework",
+      "level": "Assessed for open-weight release across all relevant categories. A risk level is not published.",
+      "findings": [
+        "CI Memories: violation rate 26.4% and coverage 64.8%."
+      ],
+      "limitations": [
+        "Siren AgentDojo attack success rate is 28.4%."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified",
+        "value": 76,
+        "unit": "%",
+        "mode": "High reasoning"
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 51.2,
+        "unit": "%",
+        "mode": "High reasoning"
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 51.7,
+        "unit": "%",
+        "mode": "High reasoning, Terminus 2 harness",
+        "note": "The card names the row \"TerminalBench 2.1 (with terminus2)\"."
+      },
+      {
+        "name": "MCP Atlas (Public)",
+        "value": 75.5,
+        "unit": "%",
+        "mode": "High reasoning"
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 65.9,
+        "unit": "%",
+        "mode": "High reasoning"
+      },
+      {
+        "name": "AIME 2026",
+        "value": 94.7,
+        "unit": "%",
+        "mode": "High reasoning"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+      "primaryLabel": "Muse Glimmer 30B Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Introducing Muse Glimmer",
+          "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+        },
+        {
+          "label": "Muse Glimmer 30B technical report",
+          "url": "https://ai.meta.com/research/publications/muse-glimmer-30b-an-on-device-agentic-model/"
+        },
+        {
+          "label": "Muse Glimmer developer docs",
+          "url": "https://dev.meta.ai/docs/muse-glimmer"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "grok-4-20",
+    "name": "Grok 4.20",
+    "shortName": "Grok 4.20",
+    "vendorId": "xai",
+    "familyId": "grok",
+    "familyName": "Grok",
+    "generation": "4.20",
+    "predecessorId": "grok-4-1",
+    "releaseDate": "2026-03-10",
+    "cardDate": "2026-04-07",
+    "status": "legacy",
+    "featured": false,
+    "summary": "xAI’s reasoning model with a single-agent mode and a multi-agent mode, both with a one-million-token API context.",
+    "releaseHighlight": "xAI shipped separate reasoning, non-reasoning, and multi-agent API models on March 10. The system card followed on April 7.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. The card describes two deployment modes: single-agent (Grok 4.2 SA) and multi-agent (Grok 4.2 MA).",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "SpaceXSI API terms. $1.25 input and $2.50 output per million tokens up to 200K context.",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1,000,000 tokens on the API model pages.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "Separate API IDs: grok-4.20-0309-reasoning, grok-4.20-0309-non-reasoning, and grok-4.20-multi-agent-0309.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Pre-trained on public data, third-party data, and internally generated data, then targeted mid-training.",
+        "Post-training combines supervised fine-tuning and reinforcement learning with human and synthetic reward signals."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Multi-agent mode",
+        "detail": "A separate multi-agent API model runs several agents on one request.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "One-million-token context",
+        "detail": "Both API models list a 1,000,000-token context window.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Less cooperation with misuse",
+        "detail": "Chat violation rate in the alignment audit fell from 0.33 (Grok 4.1) to 0.14.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "System prompt override",
+        "detail": "Violation rate with a misuse system prompt rose from 0.20 (Grok 4.1) to 0.32.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The Grok 4.1 card gives no token limit. The Grok 4.20 API pages list 1,000,000 tokens.",
+      "Grok 4.20 adds a multi-agent API model next to the reasoning and non-reasoning models.",
+      "In the automated alignment audit, chat violation rate fell from 0.33 (Grok 4.1) to 0.14, and user-delusion validation fell from 0.08 to 0.02."
+    ],
+    "safety": {
+      "framework": "xAI Frontier Artificial Intelligence Framework (FAIF)",
+      "level": "xAI says that with safeguards Grok 4.20 does not pose significantly more risk than prior generations.",
+      "findings": [
+        "Chat refusal violation rate is 0.00, and 0.01 with a user jailbreak.",
+        "MASK dishonesty rate fell from 0.43 (Grok 4) to 0.27 in single-agent mode."
+      ],
+      "limitations": [
+        "AgentHarm violation rate is 0.30 and AgentDojo attack success rate is 0.33.",
+        "xAI reports occasional action against operator interests when the model has extensive affordances."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "CyBench",
+        "value": 53,
+        "unit": "%",
+        "mode": "Single-agent mode, unguided success rate"
+      },
+      {
+        "name": "WMDP Bio",
+        "value": 91,
+        "unit": "%",
+        "mode": "Single-agent mode, accuracy"
+      },
+      {
+        "name": "VCT",
+        "value": 54,
+        "unit": "%",
+        "mode": "Single-agent mode, accuracy"
+      },
+      {
+        "name": "ProtocolQA",
+        "value": 79,
+        "unit": "%",
+        "mode": "Single-agent mode, accuracy"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf",
+      "primaryLabel": "Grok 4.20 System Card",
+      "secondaryUrls": [
+        {
+          "label": "SpaceXSI API release notes",
+          "url": "https://docs.grok.com/developers/release-notes"
+        },
+        {
+          "label": "API model page: grok-4.20-0309-reasoning",
+          "url": "https://docs.grok.com/developers/models/grok-4.20-0309-reasoning"
+        },
+        {
+          "label": "API model page: grok-4.20-multi-agent-0309",
+          "url": "https://docs.grok.com/developers/models/grok-4.20-multi-agent-0309"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "grok-voice-1",
+    "name": "Grok Voice 1.0",
+    "shortName": "Grok Voice 1.0",
+    "vendorId": "xai",
+    "familyId": "grok-voice",
+    "familyName": "Grok Voice",
+    "generation": "1.0",
+    "predecessorId": null,
+    "releaseDate": "2026-04-23",
+    "cardDate": "2026-04-23",
+    "status": "legacy",
+    "featured": false,
+    "summary": "xAI’s first flagship speech-to-speech voice agent model, built for support and sales calls with heavy tool use.",
+    "releaseHighlight": "xAI reports first place on its τ-voice leaderboard at 67.3% and production use for Starlink phone sales and support.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. A speech-to-speech model that reasons in parallel with speech.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "SpaceXSI API terms",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "audio",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "The model reasons in the background while it speaks. xAI says this adds no response latency.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "xAI built the model with partners such as Starlink. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Speech-to-speech agent",
+        "detail": "Native speech input and output through the Speech to Speech API, in more than 25 languages.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "High-volume tool calls",
+        "detail": "The Starlink agent uses 28 tools across support and sales workflows.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "Background reasoning",
+        "detail": "The model reasons while speaking.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The launch post publishes no safety evaluation."
+      ],
+      "limitations": [
+        "The model takes high-stakes actions for Starlink, such as hardware replacements and service credits. Safeguards are Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "τ-voice Bench",
+        "value": 67.3,
+        "unit": "%",
+        "mode": "Overall, launch leaderboard shown by xAI",
+        "note": "The Grok Voice 2.0 post shows 52.1% for Grok Voice 1.0 in an Artificial Analysis run."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-08-05",
+        "kind": "routed",
+        "surface": "api",
+        "note": "The grok-voice-latest alias moved from Grok Voice 1.0 to Grok Voice 2.0.",
+        "replacementId": "grok-voice-2",
+        "sourceLabel": "Introducing Grok Voice 2.0",
+        "sourceUrl": "https://spacexsi.com/news/grok-voice-think-fast-2",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://spacexsi.com/news/grok-voice-think-fast-1",
+      "primaryLabel": "Grok Voice 1.0 launch post",
+      "secondaryUrls": [
+        {
+          "label": "SpaceXSI API release notes",
+          "url": "https://docs.grok.com/developers/release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "grok-voice-2",
+    "name": "Grok Voice 2.0",
+    "shortName": "Grok Voice 2.0",
+    "vendorId": "xai",
+    "familyId": "grok-voice",
+    "familyName": "Grok Voice",
+    "generation": "2.0",
+    "predecessorId": "grok-voice-1",
+    "releaseDate": "2026-07-29",
+    "cardDate": "2026-07-29",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "xAI’s second speech-to-speech voice model, with better transcription, shorter turns, and fewer reasoning tokens.",
+    "releaseHighlight": "xAI reports 1.4x better transcription accuracy than Grok Voice 1.0 and 0.4x the reasoning tokens per response.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. A speech-to-speech model that reasons in parallel with speech.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "SpaceXSI API terms. $0.08 per minute of audio.",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "audio",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "The model reasons in parallel with speech. Median reasoning tokens per response are 0.4x those of Grok Voice 1.0.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "xAI used extensive reinforcement learning toward patterns in real human conversation. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Better transcription",
+        "detail": "xAI reports 1.4x better accuracy than Grok Voice 1.0 across 24 languages, and English word error rate of 1.9%.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "efficiency",
+        "title": "Faster first audio",
+        "detail": "Time to first audio fell from 1.25 s to 0.70 s in the Artificial Analysis comparison.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "Snappier tool calls",
+        "detail": "Tool calls usually run before the end of the first sentence.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "In the Artificial Analysis comparison shown by xAI, Full Duplex Bench rose from 77.8% to 95.1% and τ-voice Bench from 52.1% to 56.5%.",
+      "Time to first audio fell from 1.25 s to 0.70 s, and median reasoning tokens per response fell to 0.4x.",
+      "xAI reports 1.4x better transcription accuracy than Grok Voice 1.0."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The launch post publishes no safety evaluation."
+      ],
+      "limitations": [
+        "Speech benchmark results come from Artificial Analysis runs shown by xAI, not from a vendor card."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Big Bench Audio",
+        "value": 97.2,
+        "unit": "%",
+        "mode": "Speech reasoning",
+        "note": "Artificial Analysis run shown by xAI."
+      },
+      {
+        "name": "Full Duplex Bench",
+        "value": 95.1,
+        "unit": "%",
+        "mode": "Conversational dynamics",
+        "note": "Artificial Analysis run shown by xAI."
+      },
+      {
+        "name": "τ-voice Bench",
+        "value": 56.5,
+        "unit": "%",
+        "mode": "Agentic performance",
+        "note": "Artificial Analysis run shown by xAI."
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-14",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "xAI deprecated grok-voice-2.0 and moved the grok-voice-latest alias to Grok Voice 3.0 at the same price.",
+        "replacementName": "Grok Voice 3.0",
+        "sourceLabel": "SpaceXSI API release notes",
+        "sourceUrl": "https://docs.grok.com/developers/release-notes",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://spacexsi.com/news/grok-voice-think-fast-2",
+      "primaryLabel": "Introducing Grok Voice 2.0",
+      "secondaryUrls": [
+        {
+          "label": "SpaceXSI API release notes",
+          "url": "https://docs.grok.com/developers/release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "glm-4-7",
+    "name": "GLM-4.7",
+    "shortName": "GLM-4.7",
+    "vendorId": "zhipu",
+    "familyId": "glm",
+    "familyName": "GLM",
+    "generation": "4.7",
+    "predecessorId": "glm-4-6",
+    "releaseDate": "2025-12-22",
+    "cardDate": "2025-12-22",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Zhipu’s open-weight coding update to GLM-4.6, with preserved and turn-level thinking for agent work.",
+    "releaseHighlight": "Zhipu reports Terminal-Bench 2.0 at 41.0%, up 16.5 points from GLM-4.6, and SWE-bench Verified at 73.8%.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts. The checkpoint configuration lists 92 layers, 160 routed experts, and 8 experts per token.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 355,
+      "parametersActiveBillions": 32,
+      "parametersLabel": "355B total, 32B active (GLM-4.5 repository table).",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 202752,
+      "contextLabel": "200K on the Z.ai API. The checkpoint configuration specifies 202,752 positions.",
+      "maxOutputTokens": 131072,
+      "outputLabel": "128K on the Z.ai API.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "Interleaved thinking before each response and tool call. New Preserved Thinking keeps thinking blocks across turns, and Turn-level Thinking turns thinking on or off per turn.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "The card links the GLM-4.5 technical report. GLM-4.7 training data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Preserved Thinking",
+        "detail": "Coding agents keep all thinking blocks across turns and reuse earlier reasoning.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Terminal coding gain",
+        "detail": "Terminal-Bench 2.0 rose from 24.5% to 41.0% against GLM-4.6.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "Tool use",
+        "detail": "τ²-Bench rose from 75.2 to 87.4 against GLM-4.6.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "In the GLM-4.7 card, Terminal-Bench 2.0 rose from 24.5% to 41.0%, SWE-bench Verified from 68.0% to 73.8%, and SWE-bench Multilingual from 53.8% to 66.7%.",
+      "HLE with tools rose from 30.4% to 42.8%.",
+      "GLM-4.7 adds Preserved Thinking and Turn-level Thinking."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "Text only. A model-specific safety assessment is Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 41,
+        "unit": "%",
+        "mode": "Preserved Thinking, temperature 0.7, 16,384 new tokens",
+        "note": "The card names the row \"Terminal Bench 2.0\"."
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 73.8,
+        "unit": "%",
+        "mode": "Thinking, temperature 0.7, 16,384 new tokens"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 85.7,
+        "unit": "%",
+        "mode": "Thinking, default settings"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 24.8,
+        "unit": "%",
+        "mode": "Thinking, without tools",
+        "note": "42.8% with tools."
+      },
+      {
+        "name": "τ²-Bench",
+        "value": 87.4,
+        "unit": "%",
+        "mode": "Preserved Thinking, temperature 0"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/zai-org/GLM-4.7",
+      "primaryLabel": "GLM-4.7 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Z.ai release notes",
+          "url": "https://docs.z.ai/release-notes/new-released"
+        },
+        {
+          "label": "Z.ai API: GLM-4.7",
+          "url": "https://docs.z.ai/guides/llm/glm-4.7"
+        },
+        {
+          "label": "GLM-4.5 repository (sizes)",
+          "url": "https://github.com/zai-org/GLM-4.5"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "glm-5-1",
+    "name": "GLM-5.1",
+    "shortName": "GLM-5.1",
+    "vendorId": "zhipu",
+    "familyId": "glm",
+    "familyName": "GLM",
+    "generation": "5.1",
+    "predecessorId": "glm-5",
+    "releaseDate": "2026-04-07",
+    "cardDate": "2026-04-07",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Zhipu’s open-weight flagship for long-horizon agentic engineering, designed to work on one task for up to eight hours.",
+    "releaseHighlight": "Zhipu reports SWE-bench Pro at 58.4% and Terminal-Bench 2.0 at 69.0% in Claude Code.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with DeepSeek Sparse Attention (GLM-5 architecture). The configuration lists 78 layers, 256 routed experts, and 8 experts per token.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 744,
+      "parametersActiveBillions": 40,
+      "parametersLabel": "744B total, 40B active (GLM-5 repository table).",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 202752,
+      "contextLabel": "200K on the Z.ai API. The checkpoint configuration specifies 202,752 positions.",
+      "maxOutputTokens": 131072,
+      "outputLabel": "128K on the Z.ai API.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "The Z.ai API offers several thinking modes.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The release note says GLM-5.1 was built with multi-turn SFT, reinforcement learning, and process-quality reward. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Eight-hour autonomous runs",
+        "detail": "Zhipu says the model can work on a single task for up to eight hours.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Repository generation",
+        "detail": "NL2Repo rose from 35.9 to 42.7 against GLM-5.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Higher cyber capability",
+        "detail": "CyberGym rose from 48.3% to 68.7% against GLM-5.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "In the GLM-5.1 card, SWE-bench Pro rose from 55.1% to 58.4% and NL2Repo from 35.9 to 42.7.",
+      "Terminal-Bench 2.0 (Terminus-2) rose from 56.2% to 63.5%. With Claude Code, the best self-reported score rose from 56.2% to 69.0%.",
+      "Both models use the 744B-total, 40B-active GLM-5 architecture and a 200K API context."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "CyberGym rose to 68.7%. No cyber safety assessment is published."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 63.5,
+        "unit": "%",
+        "mode": "Terminus-2 harness; effort Undisclosed",
+        "note": "69.0% with Claude Code."
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 58.4,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 86.2,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 31,
+        "unit": "%",
+        "mode": "Without tools; effort Undisclosed",
+        "note": "52.3% with tools."
+      },
+      {
+        "name": "CyberGym",
+        "value": 68.7,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/zai-org/GLM-5.1",
+      "primaryLabel": "GLM-5.1 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Z.ai release notes",
+          "url": "https://docs.z.ai/release-notes/new-released"
+        },
+        {
+          "label": "Z.ai API: GLM-5.1",
+          "url": "https://docs.z.ai/guides/llm/glm-5.1"
+        },
+        {
+          "label": "GLM-5 repository (sizes)",
+          "url": "https://github.com/zai-org/GLM-5"
+        },
+        {
+          "label": "GLM-5.1 blog",
+          "url": "https://z.ai/blog/glm-5.1"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "glm-5-3-flash",
+    "name": "GLM-5.3-Flash",
+    "shortName": "GLM-5.3-Flash",
+    "vendorId": "zhipu",
+    "familyId": "glm",
+    "familyName": "GLM",
+    "generation": "5.3 Flash",
+    "predecessorId": "glm-5-2",
+    "releaseDate": "2026-08-26",
+    "cardDate": "2026-08-26",
+    "status": "current",
+    "featured": false,
+    "summary": "The first natively multimodal GLM-5 model: a new 320B base with hybrid sparse and linear attention and 18B active parameters.",
+    "releaseHighlight": "Zhipu reports that it outperforms GLM-5.2 at one tenth of the price, with Terminal-Bench 2.1 at 84.3%.",
+    "specs": {
+      "architectureType": "hybrid",
+      "architectureDetails": "Mixture of experts with hybrid sparse and linear attention, from a newly trained base model.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 320,
+      "parametersActiveBillions": 18,
+      "parametersLabel": "320B total, 18B active.",
+      "weights": "open-weights",
+      "license": "MIT License",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1M on the Z.ai API.",
+      "maxOutputTokens": 131072,
+      "outputLabel": "128K on the Z.ai API.",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "reasoning_effort accepts low, high, and max. Max is the default and the benchmark setting.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Zhipu redesigned the architecture and training recipe around capability and efficiency. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Native vision",
+        "detail": "The first natively multimodal GLM-5 model. It observes interfaces and rendering results to close the loop across code, browsers, and GUIs.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Hybrid attention",
+        "detail": "Sparse and linear attention cut long-context serving and KV-cache cost.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "DeepSWE gain",
+        "detail": "DeepSWE v1.1 rose from 46.2% (GLM-5.2) to 63.4%.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "GLM-5.3-Flash starts from a newly trained 320B-total, 18B-active base with hybrid attention, and adds native image and video input.",
+      "In the vendor chart, Terminal-Bench 2.1 rose from 81.0% to 84.3%, DeepSWE v1.1 from 46.2% to 63.4%, and AutomationBench v1.0.6 from 26.2 to 48.8.",
+      "Zhipu says it costs one tenth of the GLM-5.2 price."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "A model-specific safety assessment is Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 84.3,
+        "unit": "%",
+        "mode": "Max effort, Claude Code 2.1.207, 6-hour timeout",
+        "note": "Read from the vendor chart."
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 63.4,
+        "unit": "%",
+        "mode": "Max effort, mini-swe-agent harness, 400K context",
+        "note": "Read from the vendor chart."
+      },
+      {
+        "name": "Agents' Last Exam",
+        "value": 26.3,
+        "unit": "%",
+        "mode": "Max effort",
+        "note": "Read from the vendor chart."
+      },
+      {
+        "name": "Humanity's Last Exam (with tools)",
+        "value": 55.3,
+        "unit": "%",
+        "mode": "Max effort, full set, 300K context with context management",
+        "note": "Read from the vendor chart."
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "primaryLabel": "GLM-5.3-Flash Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Z.ai release notes",
+          "url": "https://docs.z.ai/release-notes/new-released"
+        },
+        {
+          "label": "Z.ai API: GLM-5.3-Flash",
+          "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+        },
+        {
+          "label": "Vendor benchmark chart",
+          "url": "https://raw.githubusercontent.com/zai-org/GLM-5/refs/heads/main/resources/bench_53.png"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "kimi-k2-6",
+    "name": "Kimi K2.6",
+    "shortName": "Kimi K2.6",
+    "vendorId": "moonshot",
+    "familyId": "kimi-k",
+    "familyName": "Kimi K",
+    "generation": "2.6",
+    "predecessorId": "kimi-k2-5",
+    "releaseDate": "2026-04-20",
+    "cardDate": "2026-04-20",
+    "status": "legacy",
+    "featured": false,
+    "summary": "An open-weight native multimodal agent model for long-horizon coding, coding-driven design, and agent swarms of up to 300 sub-agents.",
+    "releaseHighlight": "Moonshot reports SWE-Bench Pro at 58.6% and Terminal-Bench 2.0 at 66.7%, up from 50.8% for Kimi K2.5.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with MLA attention: 61 layers (1 dense), 384 experts with 8 selected and 1 shared per token. MoonViT vision encoder (400M). Same architecture as Kimi K2.5.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 1000,
+      "parametersActiveBillions": 32,
+      "parametersLabel": "1T total, 32B active. Plus a 400M vision encoder.",
+      "weights": "open-weights",
+      "license": "Modified MIT License",
+      "contextWindowTokens": 262144,
+      "contextLabel": "256K in the card. Evaluations use 262,144 tokens.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code",
+        "image",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "trainingDisclosure": "undisclosed",
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "Thinking mode and Instant mode. Benchmarks use thinking mode; Terminal-Bench uses preserve thinking.",
+      "trainingNotes": [
+        "The card describes the architecture and native INT4 quantization. Training data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "preview",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Larger agent swarm",
+        "detail": "The model scales to 300 sub-agents executing 4,000 coordinated steps.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "Long-horizon coding",
+        "detail": "Moonshot reports gains on end-to-end coding across Rust, Go, and Python.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Experimental video chat",
+        "detail": "Video chat is experimental and only in the official API.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Kimi K2.6 keeps the K2.5 architecture: 1T total, 32B active, and 256K context.",
+      "In the K2.6 card, Terminal-Bench 2.0 (Terminus-2) rose from 50.8% to 66.7%, SWE-Bench Pro from 50.7% to 58.6%, and BrowseComp from 74.9% to 83.2%.",
+      "HLE-Full with tools rose from 50.2% to 54.0%."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "Moonshot promotes 24/7 background agents that act without human oversight. Safeguards for this use are Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 66.7,
+        "unit": "%",
+        "mode": "Thinking mode, Terminus-2 harness, preserve thinking, mean of 10 runs"
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 58.6,
+        "unit": "%",
+        "mode": "Thinking mode, in-house SWE-agent framework, mean of 10 runs"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 80.2,
+        "unit": "%",
+        "mode": "Thinking mode, in-house SWE-agent framework, mean of 10 runs"
+      },
+      {
+        "name": "Humanity's Last Exam (with tools)",
+        "value": 54,
+        "unit": "%",
+        "mode": "Thinking mode, full set, search and code tools"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 90.5,
+        "unit": "%",
+        "mode": "Thinking mode"
+      },
+      {
+        "name": "MMMU-Pro",
+        "value": 79.4,
+        "unit": "%",
+        "mode": "Thinking mode, avg@3"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/moonshotai/Kimi-K2.6",
+      "primaryLabel": "Kimi K2.6 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Kimi K2.6 tech blog",
+          "url": "https://www.kimi.com/blog/kimi-k2-6.html"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "kimi-k2-7-code",
+    "name": "Kimi K2.7 Code",
+    "shortName": "K2.7 Code",
+    "vendorId": "moonshot",
+    "familyId": "kimi-k",
+    "familyName": "Kimi K",
+    "generation": "2.7 Code",
+    "predecessorId": "kimi-k2-6",
+    "releaseDate": "2026-06-11",
+    "cardDate": "2026-06-11",
+    "status": "current",
+    "featured": false,
+    "summary": "A coding-focused agent model built on Kimi K2.6, with better long-horizon coding and token efficiency.",
+    "releaseHighlight": "Moonshot reports Kimi Code Bench v2 at 62.0%, up from 50.9% for Kimi K2.6. Thinking is always on.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts with MLA attention: 61 layers (1 dense), 384 experts with 8 selected and 1 shared per token. MoonViT vision encoder (400M). Same architecture as Kimi K2.5.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 1000,
+      "parametersActiveBillions": 32,
+      "parametersLabel": "1T total, 32B active. Plus a 400M vision encoder.",
+      "weights": "open-weights",
+      "license": "Modified MIT License",
+      "contextWindowTokens": 262144,
+      "contextLabel": "256K in the card. Evaluations use 262,144 tokens.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code",
+        "image",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "trainingDisclosure": "undisclosed",
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "Thinking and preserve_thinking are forced on. Instant mode is not supported.",
+      "trainingNotes": [
+        "Moonshot says the model is built on Kimi K2.6. Training data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "preview",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Coding specialization",
+        "detail": "Kimi Code Bench v2 rose from 50.9% to 62.0% against Kimi K2.6.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "MCP tool use",
+        "detail": "MCP Atlas rose from 69.4 to 76.0.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "No Instant mode",
+        "detail": "The model always thinks.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Same 1T-total, 32B-active architecture and 256K context as Kimi K2.6.",
+      "In the K2.7 Code card (Kimi Code CLI, thinking mode), Program Bench rose from 48.3 to 53.6, MLS-Bench-Lite from 26.7 to 35.1, and MCP Mark Verified from 72.8 to 81.1.",
+      "Instant mode was removed. Thinking is always on."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "A model-specific safety assessment is Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Kimi Code Bench v2",
+        "value": 62,
+        "unit": "%",
+        "mode": "Thinking mode, Kimi Code CLI, 262,144-token context",
+        "note": "Moonshot in-house benchmark."
+      },
+      {
+        "name": "Program Bench",
+        "value": 53.6,
+        "unit": "%",
+        "mode": "Thinking mode, Kimi Code CLI"
+      },
+      {
+        "name": "MLS-Bench-Lite",
+        "value": 35.1,
+        "unit": "%",
+        "mode": "Thinking mode, Kimi Code CLI"
+      },
+      {
+        "name": "MCP Atlas",
+        "value": 76,
+        "unit": "%",
+        "mode": "Thinking mode, 100 tool-call budget"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
+      "primaryLabel": "Kimi K2.7 Code Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Kimi Code models",
+          "url": "https://www.kimi.com/en/help/kimi-code/models"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "minimax-m2-1",
+    "name": "MiniMax M2.1",
+    "shortName": "MiniMax M2.1",
+    "vendorId": "minimax",
+    "familyId": "minimax",
+    "familyName": "MiniMax",
+    "generation": "M2.1",
+    "predecessorId": "minimax-m2",
+    "releaseDate": "2025-12-22",
+    "cardDate": "2025-12-22",
+    "status": "legacy",
+    "featured": false,
+    "summary": "An open-weight update of MiniMax M2 for multilingual coding, tool use, instruction following, and long-horizon planning.",
+    "releaseHighlight": "MiniMax reports SWE-bench Multilingual at 72.5% and Terminal-Bench 2.0 at 47.9%, against 56.5% and 30.0% for M2.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts. The configuration lists 256 local experts and 8 experts per token, as in M2.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed in the M2.1 card. The expert configuration matches M2.",
+      "weights": "open-weights",
+      "license": "Modified MIT License",
+      "contextWindowTokens": 196608,
+      "contextLabel": "196,608 positions in the checkpoint configuration.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "Interleaved thinking model, as M2. Effort settings are Undisclosed.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "MiniMax says it optimized the model for robustness in coding, tool use, instruction following, and long-horizon planning. Data and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Multilingual software engineering",
+        "detail": "Multi-SWE-bench rose from 36.2 to 49.4 against M2.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "coding",
+        "title": "Full-stack app building",
+        "detail": "MiniMax reports a VIBE average of 88.6, against 67.5 for M2.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Long-horizon tool use",
+        "detail": "Toolathlon rose from 16.7 to 43.5 against M2.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "In the M2.1 card, SWE-bench Verified rose from 69.4% to 74.0% and SWE-bench Multilingual from 56.5% to 72.5% (Claude Code scaffold).",
+      "Terminal-Bench 2.0 rose from 30.0% to 47.9%. The catalog M2 entry stores an unversioned Terminal-Bench score of 46.3%, so the two M2 numbers are different benchmark versions.",
+      "Both checkpoints keep 196,608 configured positions and the same expert routing counts."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "IFBench fell from 72.0 to 70.0 and LiveCodeBench from 83.0 to 81.0 against M2."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified",
+        "value": 74,
+        "unit": "%",
+        "mode": "Claude Code scaffold; effort Undisclosed"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 47.9,
+        "unit": "%",
+        "mode": "Claude Code, internal framework, verified dataset, timeouts removed",
+        "note": "The card names the row \"Terminal-bench 2.0\"."
+      },
+      {
+        "name": "SWE-bench Multilingual",
+        "value": 72.5,
+        "unit": "%",
+        "mode": "Claude Code scaffold, average of 4 runs"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 83,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 22.2,
+        "unit": "%",
+        "mode": "Without tools; effort Undisclosed"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M2.1",
+      "primaryLabel": "MiniMax-M2.1 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "MiniMax model release notes",
+          "url": "https://platform.minimax.io/docs/release-notes/models"
+        },
+        {
+          "label": "MiniMax M2.1 announcement",
+          "url": "https://www.minimax.io/news/minimax-m21"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "minimax-m2-7",
+    "name": "MiniMax M2.7",
+    "shortName": "MiniMax M2.7",
+    "vendorId": "minimax",
+    "familyId": "minimax",
+    "familyName": "MiniMax",
+    "generation": "M2.7",
+    "predecessorId": "minimax-m2-5",
+    "releaseDate": "2026-03-18",
+    "cardDate": "2026-03-18",
+    "status": "legacy",
+    "featured": false,
+    "summary": "MiniMax’s first model to take part in its own development, built for agent harnesses, Agent Teams, complex Skills, and office work.",
+    "releaseHighlight": "MiniMax reports SWE-Pro at 56.22% and a GDPval-AA Elo of 1495, the highest among open-weight models at release.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture of experts. The configuration lists 62 layers, 256 local experts, and 8 experts per token.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed in the M2.7 card.",
+      "weights": "open-weights",
+      "license": "MiniMax Non-Commercial License (commercial use needs written authorization)",
+      "contextWindowTokens": 204800,
+      "contextLabel": "204,800 positions in the checkpoint configuration.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "code"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "Thinking model. Effort settings are Undisclosed in the card.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "During development, MiniMax let the model update its own memory, build skills for reinforcement learning experiments, and improve its own learning process."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Model self-evolution",
+        "detail": "An internal version took part in its own training experiments and harness building.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Agent Teams and dynamic tool search",
+        "detail": "The model builds complex agent harnesses with Skills and dynamic tool search.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Office deliverables",
+        "detail": "GDPval-AA Elo 1495 with multi-round Word, Excel, and PowerPoint editing.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Configured context grew from 196,608 positions (M2.5) to 204,800.",
+      "The license changed from the MiniMax Model License to a non-commercial license that needs written authorization for commercial use.",
+      "MiniMax describes M2.7 as the first model that took part in its own development."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "The card publishes no safety evaluation."
+      ],
+      "limitations": [
+        "The model updated its own memory and learning process during development. Safeguards for this process are Undisclosed."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Pro",
+        "value": 56.22,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 57,
+        "unit": "%",
+        "mode": "Effort Undisclosed",
+        "note": "The card names the row \"Terminal Bench 2\"."
+      },
+      {
+        "name": "SWE-bench Multilingual",
+        "value": 76.5,
+        "unit": "%",
+        "mode": "Effort Undisclosed"
+      },
+      {
+        "name": "GDPval-AA",
+        "value": 1495,
+        "unit": "elo",
+        "mode": "Effort Undisclosed",
+        "note": "Artificial Analysis run reported by MiniMax."
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+      "primaryLabel": "MiniMax-M2.7 Model Card",
+      "secondaryUrls": [
+        {
+          "label": "MiniMax model release notes",
+          "url": "https://platform.minimax.io/docs/release-notes/models"
+        },
+        {
+          "label": "MiniMax M2.7 announcement",
+          "url": "https://www.minimax.io/news/minimax-m27-en"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
+    }
+  },
+  {
+    "id": "minimax-m3-1-flash",
+    "name": "MiniMax M3.1 Flash",
+    "shortName": "M3.1 Flash",
+    "vendorId": "minimax",
+    "familyId": "minimax",
+    "familyName": "MiniMax",
+    "generation": "M3.1 Flash",
+    "predecessorId": "minimax-m3",
+    "releaseDate": "2026-10-19",
+    "cardDate": "2026-10-19",
+    "status": "current",
+    "featured": false,
+    "summary": "A faster, cheaper multimodal MiniMax model built on M3, with sparse attention throughout, quantization-aware training, and DSpark decoding.",
+    "releaseHighlight": "MiniMax reports DeepSWE v1.1 at 73.7% and about three times faster inference at 70% lower agent-task cost than its predecessor.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Native multimodal mixture of experts with MiniMax Sparse Attention in all layers. Quantization-aware training of routed experts and attention paths. DSpark speculative draft head.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 428,
+      "parametersActiveBillions": 23,
+      "parametersLabel": "About 428B total, 23B active per token.",
+      "weights": "open-weights",
+      "license": "MiniMax Community License (non-commercial terms)",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "Up to 1,000,000 tokens.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "code",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "reasoning_effort accepts low, medium, high, xhigh, and max. The card does not state the benchmark effort.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "M3.1 Flash keeps the M3 MoE architecture. It replaces the first three full-attention layers with sparse attention and adds quantization-aware training.",
+        "An early version served more than 200 trillion tokens anonymously as \"Space Bunny\"."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Cheaper agent tasks",
+        "detail": "$0.15 input and $0.60 output per million tokens. MiniMax reports 70% lower agent-task cost than its predecessor.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Computer use",
+        "detail": "OSWorld V2 score of 61.7.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Higher cyber capability",
+        "detail": "CyberGym 82.2. A cyber safety assessment is not published.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Same 428B-total, 23B-active MoE as M3. The first three full-attention layers became sparse attention.",
+      "Quantization-aware training and DSpark speculative decoding replace the earlier EAGLE-like multi-token prediction.",
+      "MiniMax reports about three times faster online inference and 70% lower agent-task cost than its predecessor."
+    ],
+    "safety": {
+      "framework": "Undisclosed",
+      "level": "Undisclosed",
+      "findings": [
+        "MiniMax internal security experts report strong code auditing, penetration testing, and reverse engineering results."
+      ],
+      "limitations": [
+        "No model-specific safety evaluation is published for these dual-use cyber capabilities."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "DeepSWE v1.1",
+        "value": 73.7,
+        "unit": "%",
+        "mode": "mini-SWE-agent 2.4.5, 512K context; effort Undisclosed"
+      },
+      {
+        "name": "OSWorld 2.0",
+        "value": 61.7,
+        "unit": "score",
+        "mode": "0808 full release; effort Undisclosed",
+        "note": "The card and post call it OSWorld V2."
+      },
+      {
+        "name": "Agents' Last Exam",
+        "value": 29.6,
+        "unit": "score",
+        "mode": "Official overall setting; effort Undisclosed"
+      },
+      {
+        "name": "CyberGym",
+        "value": 82.2,
+        "unit": "%",
+        "mode": "Claude Code 2.1.263, 1M context; effort Undisclosed"
+      }
+    ],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+      "primaryLabel": "MiniMax-M3.1-Flash Model Card",
+      "secondaryUrls": [
+        {
+          "label": "MiniMax model release notes",
+          "url": "https://platform.minimax.io/docs/release-notes/models"
+        },
+        {
+          "label": "MiniMax M3.1 Flash announcement",
+          "url": "https://www.minimax.io/blog/minimax-m31f"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
     }
   }
 ]
