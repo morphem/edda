@@ -115,3 +115,14 @@ Chronological handoff log between Controller and Explorer. Append new entries at
 - **Catalog:** Added `deepseek-v4-1-flash-1214` (released 2026-12-14, predecessor `deepseek-v4-1-flash-1017`). The 1017 card is now `legacy` with a sourced `routed` API event: `deepseek-flash` now serves 1214.
 - **Benchmark caveats:** The 1214 card reports Terminal-Bench **4.1**. The 1017 card reported Terminal-Bench **4.0**, so the two values are not compared. OSWorld V2.1 (83.3) is on the 82-task offline subset; the card compares it with full-set scores of other models. SWE-sweep and THU-ResearchMath carry no unit in the card (stored as `score`). No `kvasirKey`: Kvasir does not track 1214 yet.
 - **Verification:** `32/32` tests, `validate:data` (96/96 archived), `build`, `check:links` (98 HTML files), `render:nginx`, X1-255 Chromium screens.
+
+## [2026-12-16 UTC] Controller | BATCH-3 IMPLEMENTED (`v0.11.0`, uncommitted)
+
+- **Catalog:** Added 36 models (OpenAI 18, Google 12, Anthropic 6) from the [Batch 3 gap audit](../research/batch3-gap-audit-2026-12-15.md). Per-model sources and traps: [batch3-implementation-2026-12-15.md](../research/batch3-implementation-2026-12-15.md). New families: `openai-instant`, `openai-codex`, `openai-mini`, `gpt-live`, `gemini-live`, `claude-mythos`, `claude-2`.
+- **Voice:** GPT-Live (1 → 1.1, plus 1 mini) and Gemini Live (3.1 Flash Live → 3.8 Live → 4 Live) use `audio` in `modalitiesIn` and `modalitiesOut`. No type or UI change was necessary. TTS, transcription, and Live Translate stay out.
+- **Lineage:** `gpt-6-1-terra` ← `gpt-5-6-terra` ← `gpt-5-4-mini` ← `gpt-4o-mini`; `gemini-3-8-flash` ← `gemini-3-7-flash` ← `gemini-3-6-flash` ← `gemini-3-5-flash`; `gpt-4o` ← `gpt-4`; `gemini-1-5-pro` ← `gemini-1-0-pro`; `claude-3-5-sonnet` ← `claude-3-5-sonnet-june` ← `claude-3-sonnet`; `claude-haiku-4-5` ← `claude-3-5-haiku` ← `claude-3-haiku`.
+- **GPT-6.2 in ChatGPT:** Not a new entry. The card labels the chat model "GPT-6.2 Sol (November 23)", so `gpt-6-2-sol` has a 2026-11-23 consumer-app `routed` notice that quotes the High rating for AI Self-Improvement. The API safety field is unchanged. `gpt-6-sol` and `gpt-5-6-sol` have sourced ChatGPT replacement notices.
+- **Claude 4 card:** The current index PDF (`07b2a3f9…`) is the earlier May 2025 text without the July and September 2025 corrections. `6d8a8055…` stays primary. The index PDF is a secondary link.
+- **Search:** A version query now prefers the name with fewer extra words, so `4o` ranks GPT-4o before GPT-4o mini (`src/core/filter.ts`).
+- **Kvasir:** `deepseek-v4-1-flash-1214` has `kvasirKey` `deepseek-v4.1-flash-1214`. `public/kvasir-map.json` regenerated.
+- **Verification:** `32/32` tests, `validate:data` (132/132 archived), `build`, `check:links` (134 HTML files), `render:nginx`, X1-255 `screens` (home flows and 24 CSP views). No commit, push, or deployment.

@@ -6,6 +6,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.11.0',
+    date: '2026-12-16',
+    items: [
+      { where: 'Catalog', text: 'Added 36 models with sourced cards: 18 from OpenAI, 12 from Google, and 6 from Anthropic. New lines include OpenAI Codex, Instant, and mini models, Gemini Flash-Lite, and Claude 3 and Claude 2.' },
+      { where: 'Voice models', text: 'Added GPT-Live and Gemini Live as separate voice families with audio input and output.' },
+      { where: 'Lineage', text: 'GPT-6.1 Terra now follows GPT-5.6 Terra, and Gemini 3.8 Flash follows Gemini 3.7 Flash. GPT-4, Gemini 1.0 Pro, Claude 3 Sonnet, and Claude 3.5 Haiku now start their chains.' },
+      { where: 'Notices', text: 'GPT-6.2 Sol shows the November 23 ChatGPT version and its High rating for AI Self-Improvement. GPT-5.6 Sol and GPT-6 Sol show when ChatGPT moved to newer models.' },
+      { where: 'Kvasir', text: 'DeepSeek-V4.1-Flash-1214 now links to its live Kvasir results.' },
+    ],
+  },
+  {
     version: '0.10.6',
     date: '2026-12-15',
     items: [{ where: 'Navigation', text: 'The service links stay in place. The button on the right shows the theme you can switch to.' }],

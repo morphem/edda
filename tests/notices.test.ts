@@ -11,8 +11,8 @@ const argon = models.find((model) => model.id === 'gemini-4-argon')!;
 
 test('notices are divided at the given date and retain all source events', () => {
   const { upcoming, past } = splitNotices(models, '2026-12-13');
-  assert.equal(upcoming.length, 23);
-  assert.equal(past.length, 156);
+  assert.equal(upcoming.length, 25);
+  assert.equal(past.length, 178);
   assert.ok(upcoming.every((item) => item.event.date >= '2026-12-13'));
   assert.ok(past.every((item) => item.event.date < '2026-12-13'));
   assert.ok(upcoming.every((item, index) => index === 0 || upcoming[index - 1].event.date <= item.event.date));
@@ -33,7 +33,7 @@ test('the effective date is inclusive and the first same-day notice stays first'
 
 test('service and vendor filters combine without altering notices', () => {
   const { upcoming, past } = splitNotices(models, '2026-12-13', { vendorId: 'google', service: 'api' });
-  assert.equal(upcoming.length + past.length, 17);
+  assert.equal(upcoming.length + past.length, 20);
   assert.ok([...upcoming, ...past].every(({ model, event }) => model.vendorId === 'google' && event.surface === 'api'));
   assert.deepEqual(splitNotices(models, '2026-12-13', { vendorId: 'google', service: 'open-weights' }), {
     upcoming: [], past: [],

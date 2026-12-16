@@ -81,7 +81,11 @@ export function filterModels(models: readonly ModelCard[], filter: CatalogFilter
     if (!needle) return true;
     const match = nameMatch(model, needle);
     if (match) {
-      rank.set(model, MATCH_RANK[match]);
+      // For a version query, prefer the name with the fewest extra letter words ("4o" before "4o mini").
+      const letters = (list: string[]) => list.filter((word) => !/^\d/.test(word)).length;
+      const versioned = queryTokens.some((word) => /^\d/.test(word));
+      const extra = versioned ? Math.min(...[model.name, model.id, model.shortName].map((name) => letters(words(name)))) - letters(queryTokens) : 0;
+      rank.set(model, MATCH_RANK[match] * 100 + Math.max(0, extra));
       return true;
     }
     const haystack = [
@@ -106,7 +110,7 @@ export function filterModels(models: readonly ModelCard[], filter: CatalogFilter
   });
 
   return [...matched].sort((a, b) => {
-    const relevance = (rank.get(a) ?? 3) - (rank.get(b) ?? 3);
+    const relevance = (rank.get(a) ?? 300) - (rank.get(b) ?? 300);
     if (relevance) return relevance;
     if (filter.sort === 'oldest') {
       return a.releaseDate.localeCompare(b.releaseDate) || a.name.localeCompare(b.name);

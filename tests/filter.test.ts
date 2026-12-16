@@ -13,9 +13,9 @@ test('the default catalog includes every status and every editorial pick is reac
   assert.equal(filter({})[0].id, 'deepseek-v4-1-flash-1214');
   assert.equal(filter({ featured: true }).length, 7);
   assert.ok(filter({ featured: true }).some((model) => model.id === 'grok-4-7'));
-  assert.equal(filter({ status: 'current' }).length, 23);
-  assert.equal(filter({ status: 'legacy' }).length, 48);
-  assert.equal(filter({ status: 'deprecated' }).length, 25);
+  assert.equal(filter({ status: 'current' }).length, 29);
+  assert.equal(filter({ status: 'legacy' }).length, 61);
+  assert.equal(filter({ status: 'deprecated' }).length, 42);
 });
 
 test('family, status, lab and query narrow the same result set', () => {
@@ -28,12 +28,13 @@ test('family, status, lab and query narrow the same result set', () => {
 });
 
 test('notice coverage is independent of model status and uses an inclusive UTC date', () => {
-  assert.equal(filter({ notices: 'any' }).length, 52);
-  assert.equal(filter({ notices: 'upcoming' }).length, 18);
-  assert.equal(filter({ notices: 'upcoming', status: 'legacy' }).length, 11);
-  assert.equal(filter({ notices: 'upcoming' }, '2026-12-15').length, 17);
-  assert.equal(filter({ notices: 'upcoming' }, '2026-12-16').length, 16);
-  assert.deepEqual(filter({ notices: 'upcoming' }, '2027-05-24'), []);
+  assert.equal(filter({ notices: 'any' }).length, 66);
+  assert.equal(filter({ notices: 'upcoming' }).length, 20);
+  assert.equal(filter({ notices: 'upcoming', status: 'legacy' }).length, 12);
+  assert.equal(filter({ notices: 'upcoming' }, '2026-12-15').length, 19);
+  assert.equal(filter({ notices: 'upcoming' }, '2026-12-16').length, 18);
+  assert.deepEqual(filter({ notices: 'upcoming' }, '2027-05-24').map((m) => m.id), ['gpt-live-1']);
+  assert.deepEqual(filter({ notices: 'upcoming' }, '2027-06-02'), []);
 });
 
 test('official names, IDs and phone spellings put the requested model first', () => {
@@ -56,7 +57,7 @@ test('name search tolerates reordered words, keeps version order and retains tex
   ]) assert.equal(filter({ query })[0]?.id, id, query);
   for (const query of ['gpt 4', 'gpt-4', 'gpt4']) {
     assert.notEqual(filter({ query })[0]?.id, 'gpt-5-4-thinking', query);
-    assert.ok(['gpt-4-5', 'gpt-4-1', 'gpt-4o'].includes(filter({ query })[0]?.id ?? ''), query);
+    assert.ok(['gpt-4', 'gpt-4-5', 'gpt-4-1', 'gpt-4o'].includes(filter({ query })[0]?.id ?? ''), query);
   }
   assert.equal(filter({ query: 'gpt 4o' }).length, filter({ query: 'gpt-4o' }).length);
   assert.ok(!filter({ query: 'gpt 1.5' }).some((m) => m.id === 'gpt-5-1-thinking'));

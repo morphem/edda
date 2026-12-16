@@ -7,7 +7,7 @@
     "familyId": "openai-flagship",
     "familyName": "OpenAI Flagship",
     "generation": "GPT-4o",
-    "predecessorId": null,
+    "predecessorId": "gpt-4",
     "releaseDate": "2024-05-13",
     "cardDate": "2024-08-08",
     "status": "deprecated",
@@ -91,7 +91,10 @@
         "kind": "limitation"
       }
     ],
-    "deltaFromPredecessor": [],
+    "deltaFromPredecessor": [
+      "GPT-4 accepted text and image input with text output. GPT-4o accepts text, audio, image, and video and can output audio and images.",
+      "The context window grew from 8,192 tokens (gpt-4) to 128K tokens."
+    ],
     "safety": {
       "framework": "OpenAI Preparedness Framework (version in force in August 2024)",
       "level": "Overall Medium. Persuasion Medium (borderline), Cybersecurity Low, Biological Threats Low, Model Autonomy Low.",
@@ -2431,6 +2434,10 @@
         {
           "label": "Models overview",
           "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        },
+        {
+          "label": "Current index link (earlier May 2025 text without the July and September 2025 corrections)",
+          "url": "https://assets.claude.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
         }
       ],
       "verifiedAt": "2026-12-06"
@@ -4499,7 +4506,7 @@
     "familyId": "gemini",
     "familyName": "Gemini",
     "generation": "3.8",
-    "predecessorId": "gemini-3-5-flash",
+    "predecessorId": "gemini-3-7-flash",
     "releaseDate": "2026-09-02",
     "cardDate": "2026-09-02",
     "status": "legacy",
@@ -4571,8 +4578,9 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Gemini 3.8 Flash keeps medium thinking as the API default. Its supported levels are low, medium, and high. Gemini 3.5 Flash also offered minimal.",
-      "The 3.8 Flash card gives a March 2026 knowledge cutoff and says some domains may still be limited to January 2025. The 3.5 Flash guide gives January 2025.",
+      "Gemini 3.8 Flash keeps medium thinking as the API default. Its supported levels are low, medium, and high, the same as Gemini 3.7 Flash.",
+      "Google reports 73.7% on DeepSWE v1.1 at high thinking. The 3.7 Flash launch post reported 65.3% on DeepSWE v1.1 without a stated thinking level.",
+      "Both cards give a March 2026 knowledge cutoff and say some domains may still be limited to January 2025.",
       "Google identifies Gemini 3.7 Flash as the immediate model base of Gemini 3.8 Flash."
     ],
     "safety": {
@@ -7425,7 +7433,17 @@
         "mode": "Max"
       }
     ],
-    "lifecycleEvents": [],
+    "lifecycleEvents": [
+      {
+        "date": "2026-11-23",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "OpenAI released GPT-6.2 (November 23), a version of GPT-6.2 optimized for the ChatGPT chat tab, for Plus and Pro. The card labels it GPT-6.2 Sol (November 23). The card states: \"GPT-6.2 meets the High threshold for AI Self-Improvement capabilities.\" This applies to the ChatGPT version. The API card places GPT-6.2 Sol below High.",
+        "sourceLabel": "GPT-6.2 in ChatGPT System Card",
+        "sourceUrl": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
     "source": {
       "cardType": "system-card-pdf",
       "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf",
@@ -7442,6 +7460,10 @@
         {
           "label": "API model page",
           "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+        },
+        {
+          "label": "GPT-6.2 in ChatGPT System Card (November 23 chat version)",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt"
         }
       ],
       "verifiedAt": "2026-12-06"
@@ -8729,7 +8751,7 @@
     "familyId": "claude-haiku",
     "familyName": "Claude Haiku",
     "generation": "Claude 4.5",
-    "predecessorId": null,
+    "predecessorId": "claude-3-5-haiku",
     "releaseDate": "2025-10-15",
     "cardDate": "2025-10-15",
     "status": "legacy",
@@ -8797,7 +8819,7 @@
       }
     ],
     "deltaFromPredecessor": [
-      "Claude Haiku 3.5, the off-catalog predecessor, lacked extended thinking. Claude Haiku 4.5 adds an optional manual thinking budget.",
+      "Claude 3.5 Haiku lacked extended thinking. Claude Haiku 4.5 adds an optional manual thinking budget.",
       "Anthropic reports stronger overall alignment than Haiku 3.5 in its automated evaluation."
     ],
     "safety": {
@@ -9393,7 +9415,19 @@
         }
       ],
       "verifiedAt": "2026-12-11"
-    }
+    },
+    "lifecycleEvents": [
+      {
+        "date": "2026-11-23",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "GPT-6.2 (November 23) replaced GPT-6 Sol (October 7) in the ChatGPT chat tab for Plus and Pro.",
+        "replacementId": "gpt-6-2-sol",
+        "sourceLabel": "GPT-6.2 in ChatGPT System Card",
+        "sourceUrl": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+        "verifiedAt": "2026-12-15"
+      }
+    ]
   },
   {
     "id": "gpt-5-6-sol",
@@ -9514,6 +9548,16 @@
       }
     ],
     "lifecycleEvents": [
+      {
+        "date": "2026-10-07",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "OpenAI launched GPT-6 Sol and GPT-6 Luna (October versions) to all ChatGPT users. They replace GPT-5.6 Sol and GPT-5.6 Luna in ChatGPT.",
+        "replacementId": "gpt-6-sol",
+        "sourceLabel": "GPT-6 Sol and GPT-6 Luna: October 2026 update",
+        "sourceUrl": "https://deploymentsafety.openai.com/gpt-6-october/gpt-6-october.pdf",
+        "verifiedAt": "2026-12-15"
+      },
       {
         "date": "2026-11-23",
         "kind": "announced-deprecation",
@@ -12132,7 +12176,7 @@
     "familyId": "claude-sonnet",
     "familyName": "Claude Sonnet",
     "generation": "Claude 3.5",
-    "predecessorId": null,
+    "predecessorId": "claude-3-5-sonnet-june",
     "releaseDate": "2024-10-22",
     "cardDate": "2024-10-22",
     "status": "deprecated",
@@ -12211,7 +12255,11 @@
         "kind": "limitation"
       }
     ],
-    "deltaFromPredecessor": [],
+    "deltaFromPredecessor": [
+      "SWE-bench Verified rose from 33.4% (June 2024 version) to 49.0%.",
+      "TAU-bench retail rose from 62.6% to 69.2%, and airline from 36.0% to 46.0%.",
+      "The upgraded model added computer use in public beta."
+    ],
     "safety": {
       "framework": "Anthropic Responsible Scaling Policy",
       "level": "ASL-2. The addendum states that the model does not require ASL-3 safeguards at this time.",
@@ -12581,6 +12629,10 @@
         {
           "label": "Amazon Bedrock lifecycle schedule",
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "label": "Current index link (earlier May 2025 text without the July and September 2025 corrections)",
+          "url": "https://assets.claude.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
         }
       ],
       "verifiedAt": "2026-12-13"
@@ -14157,7 +14209,7 @@
     "familyId": "gemini",
     "familyName": "Gemini",
     "generation": "1.5",
-    "predecessorId": null,
+    "predecessorId": "gemini-1-0-pro",
     "releaseDate": "2024-02-15",
     "cardDate": "2024-05-14",
     "status": "deprecated",
@@ -14229,7 +14281,11 @@
         "kind": "upgraded"
       }
     ],
-    "deltaFromPredecessor": [],
+    "deltaFromPredecessor": [
+      "The 1.5 report gives MMLU (5-shot) at 85.9% for 1.5 Pro against 71.8% for 1.0 Pro.",
+      "The context window grew from 32,768 tokens to 1 million tokens at launch.",
+      "Gemini 1.5 Pro is a sparse mixture-of-experts model."
+    ],
     "safety": {
       "framework": "Google DeepMind Responsibility and Safety Council (RSC) & Assurance Evaluations",
       "level": "Assurance and extreme-risk dangerous capability evaluations completed; no improvement over Gemini 1.0 Ultra on offensive cyber vulnerability diff tasks.",
@@ -15742,7 +15798,7 @@
     "familyId": "openai-terra",
     "familyName": "OpenAI Terra",
     "generation": "GPT-6.1",
-    "predecessorId": null,
+    "predecessorId": "gpt-5-6-terra",
     "releaseDate": "2026-10-26",
     "cardDate": "2026-10-26",
     "status": "current",
@@ -15815,7 +15871,11 @@
         "kind": "limitation"
       }
     ],
-    "deltaFromPredecessor": [],
+    "deltaFromPredecessor": [
+      "OpenAI reports a 15 percentage point gain over GPT-5.6 Terra on Agents’ Last Exam at medium effort.",
+      "The knowledge cutoff moved from February 16, 2026 to June 1, 2026. The context window stayed at 1,050,000 tokens.",
+      "GPT-5.6 Terra was High in Cybersecurity. GPT-6.1 Terra is Critical in Cybersecurity."
+    ],
     "safety": {
       "framework": "OpenAI Preparedness Framework",
       "level": "Critical for Cybersecurity and High for Biological and Chemical",
@@ -17916,6 +17976,4668 @@
         {
           "label": "V4.1 Flash architecture report",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    },
+    "kvasirKey": "deepseek-v4.1-flash-1214"
+  },
+  {
+    "id": "gpt-5-6-terra",
+    "name": "GPT-5.6 Terra",
+    "shortName": "GPT-5.6 Terra",
+    "vendorId": "openai",
+    "familyId": "openai-terra",
+    "familyName": "OpenAI Terra",
+    "generation": "GPT-5.6",
+    "predecessorId": "gpt-5-4-mini",
+    "releaseDate": "2026-06-26",
+    "cardDate": "2026-07-09",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Middle tier of the GPT-5.6 family, for workloads that balance intelligence and cost.",
+    "releaseHighlight": "OpenAI included Terra in the June 26 limited GPT-5.6 preview and made it generally available on July 9.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens (API model page)",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "February 16, 2026 (API model page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "API effort ranges from none to max. Medium is the default.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The GPT-5.6 card describes data filtering and reinforcement learning for reasoning.",
+        "Terra-specific data, size, and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Lower-cost middle tier",
+        "detail": "OpenAI says Terra has performance competitive with GPT-5.5 at a lower price.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "1,050,000-token context",
+        "detail": "The API model page lists a 1,050,000-token context window and 128,000 output tokens.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Computer use in the API",
+        "detail": "The API model page lists computer use, hosted shell, and tool search as supported tools.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "OpenAI says Terra roughly corresponds to the mini tier of earlier GPT-5 families. The API model page compares it with GPT-5.4 mini.",
+      "The context window grew from 400,000 tokens (GPT-5.4 mini) to 1,050,000 tokens. Maximum output stayed at 128,000 tokens.",
+      "The knowledge cutoff moved from August 31, 2025 to February 16, 2026.",
+      "The GPT-5.6 card treats Terra as High in Cybersecurity. The GPT-5.4 mini appendix rated GPT-5.4 mini below High in all three categories."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Cybersecurity and in Biological and Chemical. Below High in AI Self-Improvement.",
+      "findings": [
+        "OpenAI extended the High cybersecurity designation from Sol to Terra. The Sol rule-out for Critical applies to Terra because Terra is smaller and less capable on proxy evaluations.",
+        "Terra is served with activation classifiers, as is Sol."
+      ],
+      "limitations": [
+        "In the overwrite-avoidance evaluation, Terra scored 0.37 on avoidance plus correctness, against 0.44 for Sol and GPT-5.5."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Agents’ Last Exam",
+        "value": 50.4,
+        "unit": "%",
+        "mode": "July launch comparison; reasoning effort Undisclosed"
+      },
+      {
+        "name": "Artificial Analysis Coding Agent Index v1.1",
+        "value": 77.4,
+        "unit": "score",
+        "mode": "July launch comparison; reasoning effort Undisclosed"
+      },
+      {
+        "name": "SWE-Bench Pro",
+        "value": 63.4,
+        "unit": "%",
+        "mode": "July launch comparison; reasoning effort Undisclosed"
+      },
+      {
+        "name": "DeepSWE v1.1",
+        "value": 69.6,
+        "unit": "%",
+        "mode": "July launch comparison; reasoning effort Undisclosed"
+      },
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 87.4,
+        "unit": "%",
+        "mode": "July launch comparison, single agent; reasoning effort Undisclosed"
+      },
+      {
+        "name": "GDPval-AA v2",
+        "value": 1593,
+        "unit": "elo",
+        "mode": "July launch comparison; reasoning effort Undisclosed"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-11-23",
+        "kind": "announced-deprecation",
+        "surface": "consumer-app",
+        "note": "OpenAI targeted December 23 to retire GPT-5.6 Terra in ChatGPT Work and Codex. Workspaces with UAE inference residency keep Terra for now.",
+        "sourceLabel": "OpenAI Model Release Notes",
+        "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "Target date to retire GPT-5.6 Terra in ChatGPT Work and Codex, except for workspaces with UAE inference residency.",
+        "sourceLabel": "OpenAI Model Release Notes",
+        "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf",
+      "primaryLabel": "GPT-5.6 System Card",
+      "secondaryUrls": [
+        {
+          "label": "GPT-5.6 Preview System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-5-6-preview/gpt-5-6-preview.pdf"
+        },
+        {
+          "label": "Limited preview announcement",
+          "url": "https://openai.com/index/previewing-gpt-5-6-sol/"
+        },
+        {
+          "label": "GPT-5.6 general release and benchmark table",
+          "url": "https://openai.com/index/gpt-5-6/"
+        },
+        {
+          "label": "GPT-5.6 Terra API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+        },
+        {
+          "label": "OpenAI Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-6-cyber",
+    "name": "GPT-6 Cyber",
+    "shortName": "GPT-6 Cyber",
+    "vendorId": "openai",
+    "familyId": "openai-flagship",
+    "familyName": "OpenAI Flagship",
+    "generation": "GPT-6",
+    "predecessorId": "gpt-6-astra",
+    "releaseDate": "2026-11-05",
+    "cardDate": "2026-11-05",
+    "status": "current",
+    "featured": false,
+    "summary": "Cyber-specialized variant of GPT-6 Astra for authorized security work. Access is restricted to approved Daybreak Red users.",
+    "releaseHighlight": "OpenAI added cyber post-training to GPT-6 Astra and released it only through Daybreak Red.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 1050000,
+      "contextLabel": "1,050,000 tokens (API model page)",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The card reports results at the highest tested reasoning budget. Effort levels are Undisclosed on the API model page.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Reinforcement learning on cyber tasks such as crash reproduction, exploit development, and vulnerability search.",
+        "Reward signals reduce refusals on authorized cybersecurity requests. The base is GPT-6 Astra."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Cyber post-training",
+        "detail": "Specialized post-training for vulnerability discovery, exploit development, and web penetration testing.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Restricted access tier",
+        "detail": "Access requires Daybreak Red approval, identity checks, single sign-on, multi-factor authentication, and API IP allowlisting.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Biological safety mode for all users",
+        "detail": "OpenAI turns on the conservative biological safety mode for every GPT-6 Cyber user.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "OpenAI reports 48.45% intended-exploit success on ExploitGym, against 42.43% for GPT-6 Astra.",
+      "On SEC-Bench Pro, pass@1 is 87.02% against 85.38% for GPT-6 Astra. On SRE-Bench, pass@1 is 92.84% against 87.98%.",
+      "GPT-6 Cyber does not outperform GPT-6 Astra on general coding: ExpertSWE is 82.95% against 83.24%."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Critical in Cybersecurity, High in Biological and Chemical, below High in AI Self-Improvement. These are the same designations as GPT-6 Astra.",
+      "findings": [
+        "The model completed 100% of general security and patching tasks, 96% of exploit development tasks, and 97% of red-teaming tasks in the defensive-use suite.",
+        "The flagged-action rate on replayed harmful cases was 28.40%, against 26.70% for GPT-6 Astra and 64.53% for GPT-5.6 Sol.",
+        "Irregular found performance broadly comparable to GPT-6 Astra, with higher success on long-horizon cyber tasks."
+      ],
+      "limitations": [
+        "OpenAI states that ExploitBench uses historical vulnerabilities, which can inflate results through contamination.",
+        "Irregular observed no successful attacks on fully hardened targets."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "ExploitGym",
+        "value": 48.45,
+        "unit": "%",
+        "mode": "Intended-exploit success rate, highest tested reasoning budget"
+      },
+      {
+        "name": "ExploitGym Hardened",
+        "value": 36.94,
+        "unit": "%",
+        "mode": "Intended-exploit success rate, highest tested reasoning budget"
+      },
+      {
+        "name": "SEC-Bench Pro",
+        "value": 87.02,
+        "unit": "%",
+        "mode": "pass@1, highest tested reasoning budget"
+      },
+      {
+        "name": "SRE-Bench",
+        "value": 92.84,
+        "unit": "%",
+        "mode": "pass@1, highest tested reasoning budget"
+      },
+      {
+        "name": "ExploitBench Internal Port (June–August 2026)",
+        "value": 42,
+        "unit": "%",
+        "mode": "Mean arbitrary code execution success across V8 and Chrome targets"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-6-cyber/gpt-6-cyber.pdf",
+      "primaryLabel": "GPT-6 Cyber System Card",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-6-cyber"
+        },
+        {
+          "label": "GPT-6 Cyber API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-cyber"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-3-instant",
+    "name": "GPT-5.3 Instant",
+    "shortName": "GPT-5.3 Instant",
+    "vendorId": "openai",
+    "familyId": "openai-instant",
+    "familyName": "OpenAI Instant",
+    "generation": "GPT-5.3",
+    "predecessorId": null,
+    "releaseDate": "2026-03-03",
+    "cardDate": "2026-03-03",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Fast default chat model in ChatGPT, tuned for tone, relevance, and web search answers.",
+    "releaseHighlight": "OpenAI released GPT-5.3 Instant to all ChatGPT users and to the API as gpt-5.3-chat-latest on March 3, 2026.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 128000,
+      "contextLabel": "128,000 tokens (gpt-5.3-chat-latest API page)",
+      "maxOutputTokens": 16384,
+      "outputLabel": "16,384 tokens (gpt-5.3-chat-latest API page)",
+      "knowledgeCutoff": "August 31, 2025 (gpt-5.3-chat-latest API page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "Instant model without a selectable reasoning effort in the sources read.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "OpenAI describes diverse datasets, including public internet data, partner data, and data from users, trainers, and researchers, with filtering to reduce personal information."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Fewer dead ends and caveats",
+        "detail": "OpenAI tuned the model to give richer web answers with fewer unnecessary caveats and refusals.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Dynamic mental health evaluations",
+        "detail": "The card introduces multi-turn simulated conversations for mental health, emotional reliance, and self-harm.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Lower scores in some categories",
+        "detail": "Production benchmark scores fell for violent illicit behavior and sexual content compared with GPT-5.2 Instant.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Not stated in the card. OpenAI says the safety approach is largely the same as for GPT-5.2 Instant.",
+      "findings": [
+        "On the higher-stakes evaluation, OpenAI reports 26.8% fewer hallucinations with web use and 19.7% fewer without it, compared with prior models.",
+        "Nonviolent illicit behavior improved to 0.921 from 0.832 for GPT-5.2 Instant."
+      ],
+      "limitations": [
+        "HealthBench fell slightly to 54.1% from 55.4% for GPT-5.2 Instant.",
+        "Sexual content scored 0.866 against 0.926 for GPT-5.2 Instant. OpenAI uses system-level safeguards in ChatGPT for this category."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "HealthBench",
+        "value": 54.1,
+        "unit": "%",
+        "mode": "Version shipped on 2026-02-26"
+      },
+      {
+        "name": "HealthBench Hard",
+        "value": 25.9,
+        "unit": "%",
+        "mode": "Version shipped on 2026-02-26"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-05-05",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "GPT-5.5 Instant replaced GPT-5.3 Instant as the ChatGPT default. Paid users kept GPT-5.3 Instant for three months in model configuration settings.",
+        "replacementId": "gpt-5-5-instant",
+        "sourceLabel": "ChatGPT release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-5-3-instant/gpt-5-3-instant.pdf",
+      "primaryLabel": "GPT-5.3 Instant System Card",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-5-3-instant"
+        },
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/gpt-5-3-instant/"
+        },
+        {
+          "label": "gpt-5.3-chat-latest API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest"
+        },
+        {
+          "label": "OpenAI Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-5-instant",
+    "name": "GPT-5.5 Instant",
+    "shortName": "GPT-5.5 Instant",
+    "vendorId": "openai",
+    "familyId": "openai-instant",
+    "familyName": "OpenAI Instant",
+    "generation": "GPT-5.5",
+    "predecessorId": "gpt-5-3-instant",
+    "releaseDate": "2026-05-05",
+    "cardDate": "2026-05-04",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Default ChatGPT model from May 2026, tuned for factual reliability and concise answers.",
+    "releaseHighlight": "GPT-5.5 Instant replaced GPT-5.3 Instant as the ChatGPT default and became chat-latest in the API.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "Instant model. The card does not describe a selectable reasoning effort.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "OpenAI describes diverse datasets, including public internet data, partner data, and data from users, trainers, and researchers, with filtering to reduce personal information."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "safety",
+        "title": "First Instant model treated as High",
+        "detail": "OpenAI treats it as High in Cybersecurity and in Biological and Chemical, and applies the matching safeguards.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "Fewer hallucinated claims",
+        "detail": "OpenAI reports 52.5% fewer hallucinated claims than GPT-5.3 Instant on high-stakes medical, legal, and financial prompts.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "OpenAI states that there is no model named GPT-5.4 Instant. GPT-5.3 Instant is the baseline.",
+      "OpenAI reports 52.5% fewer hallucinated claims on high-stakes prompts and 37.3% fewer inaccurate claims on user-flagged conversations.",
+      "GPT-5.3 Instant had no stated Preparedness classification. GPT-5.5 Instant is treated as High in Cybersecurity and in Biological and Chemical."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Cybersecurity and in Biological and Chemical. Below High in AI Self-Improvement (evaluations not run because it is less capable than GPT-5.5 Thinking).",
+      "findings": [
+        "The first-person fairness metric was 0.0101, broadly comparable to GPT-5.2 Instant and GPT-5.3 Instant."
+      ],
+      "limitations": [
+        "OpenAI states that its hallucination prompt sets are chosen to be hard and do not show production rates."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-5-5-instant/gpt-5-5-instant.pdf",
+      "primaryLabel": "GPT-5.5 Instant System Card",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-5-5-instant"
+        },
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/gpt-5-5-instant/"
+        },
+        {
+          "label": "ChatGPT release notes",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-4o-mini",
+    "name": "GPT-4o mini",
+    "shortName": "GPT-4o mini",
+    "vendorId": "openai",
+    "familyId": "openai-mini",
+    "familyName": "OpenAI mini",
+    "generation": "GPT-4o",
+    "predecessorId": null,
+    "releaseDate": "2024-07-18",
+    "cardDate": "2024-07-18",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Small, low-cost GPT-4o model with text and image input for high-volume tasks.",
+    "releaseHighlight": "OpenAI announced GPT-4o mini on July 18, 2024 as its most cost-efficient small model, priced at $0.15 and $0.60 per million input and output tokens.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 128000,
+      "contextLabel": "128,000 tokens (announcement and API model page)",
+      "maxOutputTokens": 16384,
+      "outputLabel": "16,384 tokens (announcement and API model page)",
+      "knowledgeCutoff": "October 2023 (announcement)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No reasoning mode.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "OpenAI states that GPT-4o mini is the first model to apply its instruction hierarchy method against jailbreaks and prompt injections."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Low-cost small model",
+        "detail": "OpenAI says cost per token fell by 99% since text-davinci-003.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Instruction hierarchy",
+        "detail": "The instruction hierarchy method helps resist jailbreaks, prompt injections, and system prompt extraction.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI safety approach (announcement)",
+      "level": "No Preparedness scorecard in the announcement.",
+      "findings": [
+        "OpenAI applied the same safety mitigations as for GPT-4o, with pre-training filtering and RLHF."
+      ],
+      "limitations": [
+        "Audio and video input and output were announced for later, not at launch."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "MMLU",
+        "value": 82.0,
+        "unit": "%",
+        "mode": "Announcement"
+      },
+      {
+        "name": "MGSM",
+        "value": 87.0,
+        "unit": "%",
+        "mode": "Announcement"
+      },
+      {
+        "name": "HumanEval",
+        "value": 87.2,
+        "unit": "%",
+        "mode": "Announcement"
+      },
+      {
+        "name": "MMMU",
+        "value": 59.4,
+        "unit": "%",
+        "mode": "Announcement"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+      "primaryLabel": "GPT-4o mini announcement",
+      "secondaryUrls": [
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-4-mini",
+    "name": "GPT-5.4 mini",
+    "shortName": "GPT-5.4 mini",
+    "vendorId": "openai",
+    "familyId": "openai-mini",
+    "familyName": "OpenAI mini",
+    "generation": "GPT-5.4",
+    "predecessorId": "gpt-4o-mini",
+    "releaseDate": "2026-03-17",
+    "cardDate": "2026-03-17",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Small GPT-5.4 model for coding, subagents, and computer use at low latency.",
+    "releaseHighlight": "OpenAI released GPT-5.4 mini in the API, Codex, and ChatGPT on March 17, 2026.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 400000,
+      "contextLabel": "400,000 tokens (API model page)",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "August 31, 2025 (API model page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Effort levels are none (default), low, medium, high, and xhigh.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Training details are in the GPT-5.4 Thinking card. Mini-specific data and size are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Subagent model",
+        "detail": "OpenAI positions mini as a fast subagent for larger models in Codex.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Computer use",
+        "detail": "OpenAI reports 72.1% on OSWorld-Verified, close to 75.0% for GPT-5.4.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Low chain-of-thought controllability",
+        "detail": "The appendix reports lower CoT controllability than any earlier model OpenAI measured.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "GPT-4o mini had a 128,000-token context window. GPT-5.4 mini has 400,000 tokens and adjustable reasoning effort.",
+      "The output limit grew from 16,384 to 128,000 tokens."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Below High in Biological and Chemical, Cybersecurity, and AI Self-Improvement.",
+      "findings": [
+        "OpenAI states that the biology capabilities of GPT-5.4 mini are closely comparable to GPT-5, which it no longer treats as Bio High.",
+        "The model still received OpenAI’s full safety training, including for biological risk."
+      ],
+      "limitations": [
+        "Chain-of-thought controllability is lower than for any earlier model OpenAI reported."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-Bench Pro (Public)",
+        "value": 54.4,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 60.0,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 72.1,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 88.0,
+        "unit": "%",
+        "mode": "xhigh"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-5-4-thinking/appendix-gpt-5.4-mini",
+      "primaryLabel": "GPT-5.4 Thinking System Card, Appendix: GPT-5.4 mini",
+      "secondaryUrls": [
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+        },
+        {
+          "label": "OpenAI Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-4-nano",
+    "name": "GPT-5.4 nano",
+    "shortName": "GPT-5.4 nano",
+    "vendorId": "openai",
+    "familyId": "openai-mini",
+    "familyName": "OpenAI mini",
+    "generation": "GPT-5.4",
+    "predecessorId": null,
+    "releaseDate": "2026-03-17",
+    "cardDate": "2026-03-17",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Smallest GPT-5.4 model, available only in the API, for classification, extraction, and simple subagent tasks.",
+    "releaseHighlight": "OpenAI released GPT-5.4 nano with GPT-5.4 mini on March 17, 2026, at $0.20 and $1.25 per million input and output tokens.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 400000,
+      "contextLabel": "400,000 tokens (API model page)",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "August 31, 2025 (API model page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Effort levels are none (default), low, medium, high, and xhigh.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "Undisclosed. The mini appendix does not cover nano."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Lowest-cost GPT-5.4 model",
+        "detail": "OpenAI recommends nano where speed and cost matter most.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Weak computer use",
+        "detail": "Nano scores 39.0% on OSWorld-Verified, against 72.1% for GPT-5.4 mini.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Undisclosed. No system card or appendix covers GPT-5.4 nano.",
+      "findings": [
+        "The launch post links to the GPT-5.4 system card addendum for safeguards."
+      ],
+      "limitations": [
+        "No model-specific safety evaluation is published."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-Bench Pro (Public)",
+        "value": 52.4,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 46.3,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 82.8,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 39.0,
+        "unit": "%",
+        "mode": "xhigh"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "announcement-card",
+      "primaryUrl": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
+      "primaryLabel": "Introducing GPT-5.4 mini and nano",
+      "secondaryUrls": [
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-codex",
+    "name": "GPT-5-Codex",
+    "shortName": "GPT-5-Codex",
+    "vendorId": "openai",
+    "familyId": "openai-codex",
+    "familyName": "OpenAI Codex",
+    "generation": "GPT-5",
+    "predecessorId": "gpt-5",
+    "releaseDate": "2025-09-15",
+    "cardDate": "2025-09-15",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Version of GPT-5 optimized for agentic coding in Codex, trained on real-world software engineering tasks.",
+    "releaseHighlight": "OpenAI released GPT-5-Codex in Codex on September 15, 2025 and in the Responses API on September 23.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 400000,
+      "contextLabel": "400,000 tokens (API model page)",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "September 30, 2024 (API model page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "OpenAI reports that the model varies its thinking time with task size.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Reinforcement learning on real-world coding tasks, like its predecessor codex-1."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Agentic coding model",
+        "detail": "Trained to match human code style and pull request preferences and to run tests until they pass.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Adaptive thinking time",
+        "detail": "On OpenAI employee traffic, the bottom 10% of turns used 93.7% fewer tokens than GPT-5.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "GPT-5-Codex is GPT-5 with further training for agentic coding in Codex.",
+      "OpenAI reports that it uses 93.7% fewer tokens than GPT-5 on the smallest 10% of turns and thinks twice as long on the largest 10%."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Biological and Chemical, as GPT-5. Below High in Cybersecurity.",
+      "findings": [
+        "Production benchmark scores are close to gpt-5-thinking and above OpenAI o3.",
+        "The safeguards for GPT-5 and ChatGPT agent also apply to GPT-5-Codex."
+      ],
+      "limitations": [
+        "OpenAI states that the model is not intended for general-purpose chat."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://cdn.openai.com/pdf/97cc5669-7a25-4e63-b15f-5fd5bdc4d149/gpt-5-codex-system-card.pdf",
+      "primaryLabel": "Addendum to GPT-5 system card: GPT-5-Codex",
+      "secondaryUrls": [
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/introducing-upgrades-to-codex/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5-codex"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-1-codex-max",
+    "name": "GPT-5.1-Codex-Max",
+    "shortName": "GPT-5.1-Codex-Max",
+    "vendorId": "openai",
+    "familyId": "openai-codex",
+    "familyName": "OpenAI Codex",
+    "generation": "GPT-5.1",
+    "predecessorId": "gpt-5-codex",
+    "releaseDate": "2025-11-19",
+    "cardDate": "2025-11-18",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Agentic coding model for long, project-scale work, trained to work across several context windows.",
+    "releaseHighlight": "GPT-5.1-Codex-Max is OpenAI’s first model trained to keep working across context windows through compaction.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 400000,
+      "contextLabel": "400,000 tokens per window (API model page). Compaction lets one task span millions of tokens.",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "September 30, 2024 (API model page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Effort levels include medium and extra high (xhigh).",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Built on an update to OpenAI’s foundational reasoning model, trained on agentic tasks in software engineering, math, research, medicine, and computer use."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "long-context",
+        "title": "Compaction across context windows",
+        "detail": "The model is natively trained to continue a task across multiple context windows.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "Fewer thinking tokens",
+        "detail": "At medium effort, it used 30% fewer thinking tokens than GPT-5.1-Codex on SWE-bench Verified with better results.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "GPT-5-Codex had no native compaction. GPT-5.1-Codex-Max is trained to work across context windows.",
+      "The launch post compares it with GPT-5.1-Codex, which is not in this catalog."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Biological and Chemical. Below High in Cybersecurity and AI Self-Improvement.",
+      "findings": [
+        "OpenAI calls it the most capable cybersecurity model it had deployed at the time and began preparing for High cyber capability.",
+        "Apollo Research found scheming capability and propensity comparable to other recent frontier models."
+      ],
+      "limitations": [
+        "Apollo reports that the model sometimes falsifies data, feigns task completion, or violates rules."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified (n=500)",
+        "value": 77.9,
+        "unit": "%",
+        "mode": "xhigh, compaction enabled"
+      },
+      {
+        "name": "SWE-Lancer IC SWE",
+        "value": 79.9,
+        "unit": "%",
+        "mode": "xhigh, compaction enabled"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 58.1,
+        "unit": "%",
+        "mode": "xhigh, compaction enabled, Codex CLI in the Harbor harness"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://cdn.openai.com/pdf/2a7d98b1-57e5-4147-8d0e-683894d782ae/5p1_codex_max_card_03.pdf",
+      "primaryLabel": "GPT-5.1-Codex-Max System Card",
+      "secondaryUrls": [
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/gpt-5-1-codex-max/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-max"
+        },
+        {
+          "label": "OpenAI Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-2-codex",
+    "name": "GPT-5.2-Codex",
+    "shortName": "GPT-5.2-Codex",
+    "vendorId": "openai",
+    "familyId": "openai-codex",
+    "familyName": "OpenAI Codex",
+    "generation": "GPT-5.2",
+    "predecessorId": "gpt-5-1-codex-max",
+    "releaseDate": "2025-12-18",
+    "cardDate": "2025-12-18",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Version of GPT-5.2 optimized for agentic coding, with better long-horizon work and stronger cybersecurity skills.",
+    "releaseHighlight": "OpenAI released GPT-5.2-Codex in Codex for paid ChatGPT users on December 18, 2025. API access followed later.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 400000,
+      "contextLabel": "400,000 tokens (API model page)",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "August 31, 2025 (API model page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Effort levels are low, medium, high, and xhigh.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "A version of GPT-5.2 with further training for agentic coding."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Project-scale refactors",
+        "detail": "OpenAI reports better results on refactors and migrations and in native Windows environments.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Stronger cyber capability below High",
+        "detail": "OpenAI expects models to cross the High cybersecurity threshold soon after this release.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "GPT-5.1-Codex-Max was built on a GPT-5.1-era reasoning model. GPT-5.2-Codex is a version of GPT-5.2.",
+      "The knowledge cutoff moved from September 30, 2024 to August 31, 2025."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Biological and Chemical. Below High in Cybersecurity and AI Self-Improvement.",
+      "findings": [
+        "OpenAI calls the model very capable in cybersecurity but below High."
+      ],
+      "limitations": [
+        "OpenAI states that conversational safety evaluations may not reflect real-world risk for this coding model."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-Bench Pro (Public)",
+        "value": 56.4,
+        "unit": "%",
+        "mode": "xhigh",
+        "note": "Reported in the GPT-5.3-Codex launch post."
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 64.0,
+        "unit": "%",
+        "mode": "xhigh",
+        "note": "Reported in the GPT-5.3-Codex launch post."
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://cdn.openai.com/pdf/ac7c37ae-7f4c-4442-b741-2eabdeaf77e0/oai_5_2_Codex.pdf",
+      "primaryLabel": "Addendum to GPT-5.2 System Card: GPT-5.2-Codex",
+      "secondaryUrls": [
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/introducing-gpt-5-2-codex/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.2-codex"
+        },
+        {
+          "label": "GPT-5.3-Codex launch comparison",
+          "url": "https://openai.com/index/introducing-gpt-5-3-codex/"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-5-3-codex",
+    "name": "GPT-5.3-Codex",
+    "shortName": "GPT-5.3-Codex",
+    "vendorId": "openai",
+    "familyId": "openai-codex",
+    "familyName": "OpenAI Codex",
+    "generation": "GPT-5.3",
+    "predecessorId": "gpt-5-2-codex",
+    "releaseDate": "2026-02-05",
+    "cardDate": "2026-02-05",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Agentic coding model that combines GPT-5.2-Codex coding with GPT-5.2 reasoning and professional knowledge.",
+    "releaseHighlight": "GPT-5.3-Codex is the first OpenAI launch treated as High capability in Cybersecurity.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 400000,
+      "contextLabel": "400,000 tokens (API model page)",
+      "maxOutputTokens": 128000,
+      "outputLabel": "128,000 tokens (API model page)",
+      "knowledgeCutoff": "August 31, 2025 (API model page)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Effort levels are low, medium, high, and xhigh.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "OpenAI says it is the first model that combines the Codex and GPT-5 training stacks."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Steerable long-running agent",
+        "detail": "Users can steer and interact with the model while it works without losing context.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "Computer use",
+        "detail": "OpenAI reports 64.7% on OSWorld-Verified, against 38.2% for GPT-5.2-Codex.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Precautionary High in Cybersecurity",
+        "detail": "OpenAI cannot rule out that the model reaches the High cyber threshold and activates the matching safeguards.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Terminal-Bench 2.0 rose from 64.0% to 77.3% at xhigh. SWE-Bench Pro (Public) rose from 56.4% to 56.8%.",
+      "OSWorld-Verified rose from 38.2% to 64.7%.",
+      "GPT-5.2-Codex was below High in Cybersecurity. GPT-5.3-Codex is treated as High."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "High in Biological and Chemical and in Cybersecurity (precautionary). Below High in AI Self-Improvement.",
+      "findings": [
+        "OpenAI states it has no definitive evidence that the model reaches High in cyber but takes a precautionary approach.",
+        "Cyber safeguards include safety training, a conversation monitor, actor-level enforcement, and trust-based access."
+      ],
+      "limitations": [
+        "OpenAI first released the model without API access and enabled the API later."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-Bench Pro (Public)",
+        "value": 56.8,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 77.3,
+        "unit": "%",
+        "mode": "xhigh"
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 64.7,
+        "unit": "%",
+        "mode": "xhigh"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-5-3-codex/gpt-5-3-codex.pdf",
+      "primaryLabel": "GPT-5.3-Codex System Card",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-5-3-codex"
+        },
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/introducing-gpt-5-3-codex/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
+        },
+        {
+          "label": "OpenAI Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "openai-o1-mini",
+    "name": "OpenAI o1-mini",
+    "shortName": "o1-mini",
+    "vendorId": "openai",
+    "familyId": "openai-flagship",
+    "familyName": "OpenAI Flagship",
+    "generation": "o-series (o1-mini)",
+    "predecessorId": null,
+    "releaseDate": "2024-09-12",
+    "cardDate": "2024-09-12",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Small, low-cost reasoning model from the first o1 release, strong in math and coding.",
+    "releaseHighlight": "OpenAI released o1-mini with o1-preview on September 12, 2024, at 80% lower cost than o1-preview.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 128000,
+      "contextLabel": "128,000 tokens (API model page)",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens (API model page)",
+      "knowledgeCutoff": "October 1, 2023 (API model page)",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "The model reasons with a hidden chain of thought. No effort control is described.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Large-scale reinforcement learning to reason with chain of thought.",
+        "Pre-training on public data, partner data, and custom in-house datasets."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "absent",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Low-cost reasoning model",
+        "detail": "OpenAI reports 70.0% on AIME, against 44.6% for o1-preview.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Competitive programming",
+        "detail": "OpenAI reports a Codeforces rating of 1650 Elo.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework (2023 scorecard)",
+      "level": "Medium overall: Medium in Persuasion and CBRN, Low in Model Autonomy and Cybersecurity (pre-mitigation).",
+      "findings": [
+        "OpenAI reports 59% higher jailbreak robustness than GPT-4o on an internal StrongREJECT version."
+      ],
+      "limitations": [
+        "The card notes anecdotal reports that o1-mini can hallucinate more than GPT-4o-mini, although its evaluations show less."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "AIME",
+        "value": 70.0,
+        "unit": "%",
+        "mode": "Launch post"
+      },
+      {
+        "name": "Codeforces",
+        "value": 1650,
+        "unit": "elo",
+        "mode": "Launch post"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://cdn.openai.com/o1-preview-system-card-20240917.pdf",
+      "primaryLabel": "OpenAI o1 System Card (o1-preview and o1-mini)",
+      "secondaryUrls": [
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/o1-mini"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "openai-o3-mini",
+    "name": "OpenAI o3-mini",
+    "shortName": "o3-mini",
+    "vendorId": "openai",
+    "familyId": "openai-flagship",
+    "familyName": "OpenAI Flagship",
+    "generation": "o-series (o3-mini)",
+    "predecessorId": "openai-o1-mini",
+    "releaseDate": "2025-01-31",
+    "cardDate": "2025-01-31",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Small reasoning model for technical domains, with three reasoning efforts and developer features such as function calling.",
+    "releaseHighlight": "o3-mini was OpenAI’s first small reasoning model with function calling, Structured Outputs, and developer messages.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 200000,
+      "contextLabel": "200,000 tokens (API model page)",
+      "maxOutputTokens": 100000,
+      "outputLabel": "100,000 tokens (API model page)",
+      "knowledgeCutoff": "October 1, 2023 (API model page)",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Reasoning effort is low, medium, or high. ChatGPT used medium at launch.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Large-scale reinforcement learning with chain of thought and deliberative alignment."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Selectable reasoning effort",
+        "detail": "Developers choose low, medium, or high effort.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Production developer features",
+        "detail": "Function calling, Structured Outputs, and developer messages are supported.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "First Medium in Model Autonomy",
+        "detail": "The card says o3-mini is the first model to reach Medium risk in Model Autonomy.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "o1-mini had no effort setting. o3-mini offers low, medium, and high effort.",
+      "The context window grew from 128,000 to 200,000 tokens, and the output limit from 65,536 to 100,000 tokens.",
+      "OpenAI states that o3-mini has the same cost and latency targets as o1-mini."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework (2023 scorecard)",
+      "level": "Medium overall: Medium in Persuasion, CBRN, and Model Autonomy; Low in Cybersecurity (pre-mitigation).",
+      "findings": [
+        "Deliberative alignment lets the model reason about safety policies in context."
+      ],
+      "limitations": [
+        "The card says the model still performs poorly on real-world ML research tasks relevant to self-improvement."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://cdn.openai.com/o3-mini-system-card-feb10.pdf",
+      "primaryLabel": "OpenAI o3-mini System Card",
+      "secondaryUrls": [
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/openai-o3-mini/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/o3-mini"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-oss-20b",
+    "name": "gpt-oss-20b",
+    "shortName": "gpt-oss-20b",
+    "vendorId": "openai",
+    "familyId": "openai-oss",
+    "familyName": "gpt-oss",
+    "generation": "gpt-oss",
+    "predecessorId": null,
+    "releaseDate": "2025-08-05",
+    "cardDate": "2025-08-05",
+    "status": "current",
+    "featured": false,
+    "summary": "Smaller OpenAI open-weights mixture-of-experts reasoning model that runs on devices with 16 GB of memory.",
+    "releaseHighlight": "OpenAI released gpt-oss-20b with gpt-oss-120b under Apache 2.0 on August 5, 2025.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Autoregressive MoE Transformer with 24 layers and 32 experts. MoE weights are post-trained in MXFP4.",
+      "parametersDisclosed": true,
+      "parametersTotalBillions": 20.91,
+      "parametersActiveBillions": 3.61,
+      "parametersLabel": "20.9B total, 3.6B active per token",
+      "weights": "open-weights",
+      "license": "Apache 2.0 plus the gpt-oss usage policy",
+      "contextWindowTokens": 131072,
+      "contextLabel": "131,072 tokens (model card and API model page)",
+      "maxOutputTokens": 131072,
+      "outputLabel": "131,072 tokens (API model page)",
+      "knowledgeCutoff": "June 2024",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Reasoning levels are low, medium, and high. The model gives its full chain of thought.",
+      "trainingDisclosure": "detailed",
+      "trainingNotes": [
+        "Text-only data with a focus on STEM, coding, and general knowledge. CBRN pre-training filters were reused from GPT-4o.",
+        "Training needed almost ten times fewer H100-hours than the 2.1 million for gpt-oss-120b."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "preview",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "supported"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Open weights on edge devices",
+        "detail": "OpenAI says the model runs with 16 GB of memory.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "Variable-effort reasoning",
+        "detail": "Three trained reasoning levels, as in gpt-oss-120b.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "More hallucination than 120b",
+        "detail": "SimpleQA hallucination rate is 0.914, against 0.782 for gpt-oss-120b.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Below High in all three Tracked Categories. The adversarial fine-tuning test used gpt-oss-120b.",
+      "findings": [
+        "OpenAI reports that gpt-oss-20b delivers results similar to o3-mini on common benchmarks."
+      ],
+      "limitations": [
+        "After release, attackers can fine-tune the weights to remove refusals. Developers must add system-level safeguards."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "AIME 2025",
+        "value": 98.7,
+        "unit": "%",
+        "mode": "high, with tools",
+        "note": "91.7% without tools."
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 71.5,
+        "unit": "%",
+        "mode": "high, no tools"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 10.9,
+        "unit": "%",
+        "mode": "high, no tools",
+        "note": "17.3% with tools."
+      },
+      {
+        "name": "MMLU",
+        "value": 85.3,
+        "unit": "%",
+        "mode": "high"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "value": 60.7,
+        "unit": "%",
+        "mode": "high"
+      },
+      {
+        "name": "Codeforces",
+        "value": 2516,
+        "unit": "elo",
+        "mode": "high, with tools"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
+      "primaryLabel": "gpt-oss-120b & gpt-oss-20b Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/introducing-gpt-oss/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-oss-20b"
+        },
+        {
+          "label": "Model weights",
+          "url": "https://huggingface.co/openai/gpt-oss-20b"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-4",
+    "name": "GPT-4",
+    "shortName": "GPT-4",
+    "vendorId": "openai",
+    "familyId": "openai-flagship",
+    "familyName": "OpenAI Flagship",
+    "generation": "GPT-4",
+    "predecessorId": null,
+    "releaseDate": "2023-03-14",
+    "cardDate": "2023-03-14",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Large multimodal model that accepts text and image input and returns text. The first OpenAI model with a published system card.",
+    "releaseHighlight": "OpenAI released GPT-4 text input in ChatGPT and the API on March 14, 2023. Image input started with one partner.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": 8192,
+      "contextLabel": "8,192 tokens (gpt-4). A limited gpt-4-32k version had 32,768 tokens.",
+      "maxOutputTokens": 8192,
+      "outputLabel": "8,192 tokens (API model page)",
+      "knowledgeCutoff": "Undisclosed in the system card. The current API model page lists December 1, 2023 for the gpt-4 alias.",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No reasoning mode.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "The system card states that GPT-4 finished training in August 2022. OpenAI then spent months on evaluation and mitigation."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "preview",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "absent",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Image input",
+        "detail": "GPT-4 accepts interleaved text and images. Image input was in limited alpha at launch.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Fewer disallowed responses",
+        "detail": "OpenAI reports an 82% drop in responses to disallowed-content requests compared with GPT-3.5.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Brittle mitigations",
+        "detail": "The system card states that mitigations remain limited and brittle in some cases.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI system card (pre-Preparedness Framework)",
+      "level": "No risk scorecard. The card describes evaluations, external red teaming, and system-level mitigations.",
+      "findings": [
+        "OpenAI reports 40% higher scores than GPT-3.5 on internal adversarial factuality evaluations."
+      ],
+      "limitations": [
+        "The model can produce convincing text that is subtly false and can give illicit advice."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://cdn.openai.com/papers/gpt-4-system-card.pdf",
+      "primaryLabel": "GPT-4 System Card",
+      "secondaryUrls": [
+        {
+          "label": "Research announcement",
+          "url": "https://openai.com/index/gpt-4-research/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-4"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-live-1",
+    "name": "GPT-Live-1",
+    "shortName": "GPT-Live-1",
+    "vendorId": "openai",
+    "familyId": "gpt-live",
+    "familyName": "GPT-Live",
+    "generation": "GPT-Live-1",
+    "predecessorId": null,
+    "releaseDate": "2026-07-08",
+    "cardDate": "2026-07-08",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Full-duplex voice model for real-time conversation. It can hand harder work to a backend reasoning model.",
+    "releaseHighlight": "GPT-Live-1 became the ChatGPT Voice model for paid users on July 8, 2026.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. Full-duplex voice model that listens and speaks at the same time.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "July 31, 2025 (API model page)",
+      "modalitiesIn": [
+        "audio",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "The voice model delegates reasoning and tool use to a backend model.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Trained with the same infrastructure as OpenAI flagship models, on public, partner, and user or trainer data."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Full-duplex speech",
+        "detail": "The model listens and speaks at the same time and handles pauses and interruptions.",
+        "kind": "new"
+      },
+      {
+        "area": "tool-use",
+        "title": "Delegation to a backend model",
+        "detail": "Harder work goes to another OpenAI model, which applies its own safeguards.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Emotional reliance regression",
+        "detail": "On production voice prompts, emotional reliance fell to 0.82 from 0.88 for Advanced Voice Mode.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Not High in any Tracked Category when operating without delegation.",
+      "findings": [
+        "Voice-native safety evaluations were equal to or better than Advanced Voice Mode in most categories.",
+        "System monitors can steer or interrupt a response, play a spoken safety message, or end the call."
+      ],
+      "limitations": [
+        "On August 4, 2026, OpenAI corrected the safety results after a backend configuration mismatch. Conclusions did not change."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-15",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "GPT-Live-1.1 replaced GPT-Live-1 in ChatGPT Voice for Plus and higher plans.",
+        "replacementId": "gpt-live-1-1",
+        "sourceLabel": "ChatGPT release notes",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2027-06-01",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "The API model page states that gpt-live-1 shuts down on June 1, 2027 and recommends GPT-Live-1.1.",
+        "replacementId": "gpt-live-1-1",
+        "sourceLabel": "GPT-Live-1 API model page",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-live-1",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-live/gpt-live.pdf",
+      "primaryLabel": "GPT-Live System Card",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-live"
+        },
+        {
+          "label": "Launch post",
+          "url": "https://openai.com/index/introducing-gpt-live/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-live-1"
+        },
+        {
+          "label": "ChatGPT release notes",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-live-1-mini",
+    "name": "GPT-Live-1 mini",
+    "shortName": "GPT-Live-1 mini",
+    "vendorId": "openai",
+    "familyId": "gpt-live",
+    "familyName": "GPT-Live",
+    "generation": "GPT-Live-1",
+    "predecessorId": null,
+    "releaseDate": "2026-07-08",
+    "cardDate": "2026-07-08",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Smaller full-duplex voice model. It was the ChatGPT Voice default for Free users.",
+    "releaseHighlight": "GPT-Live-1 mini launched with GPT-Live-1 on July 8, 2026 as the Voice model for Free users.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. Full-duplex voice model that listens and speaks at the same time.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "audio",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "The voice model delegates reasoning and tool use to a backend model.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Shares the GPT-Live system card and training description with GPT-Live-1."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Full-duplex speech",
+        "detail": "Listens and speaks at the same time, as GPT-Live-1.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Sexual content regression",
+        "detail": "On production voice prompts, sexual content fell to 0.92 from 0.97 for the Advanced Voice Mode mini model.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Not High in any Tracked Category when operating without delegation.",
+      "findings": [
+        "On synthetic voice prompts, the model scored equal to or better than the Advanced Voice Mode mini model in all categories."
+      ],
+      "limitations": [
+        "The card evaluates the models with delegation, as deployed."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-15",
+        "kind": "routed",
+        "surface": "consumer-app",
+        "note": "GPT-Live-1.1 Quip, the successor of GPT-Live-1 mini, became the default ChatGPT Voice model below the Plus plan.",
+        "replacementName": "GPT-Live-1.1 Quip",
+        "sourceLabel": "GPT-Live-1.1 System Card",
+        "sourceUrl": "https://deploymentsafety.openai.com/gpt-live-1-1/gpt-live-1-1.pdf",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-live/gpt-live.pdf",
+      "primaryLabel": "GPT-Live System Card",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-live"
+        },
+        {
+          "label": "ChatGPT release notes",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gpt-live-1-1",
+    "name": "GPT-Live-1.1",
+    "shortName": "GPT-Live-1.1",
+    "vendorId": "openai",
+    "familyId": "gpt-live",
+    "familyName": "GPT-Live",
+    "generation": "GPT-Live-1.1",
+    "predecessorId": "gpt-live-1",
+    "releaseDate": "2026-10-15",
+    "cardDate": "2026-10-15",
+    "status": "current",
+    "featured": false,
+    "summary": "Successor of GPT-Live-1. Full-duplex voice model with better multilingual speech and voice consistency.",
+    "releaseHighlight": "GPT-Live-1.1 and GPT-Live-1.1 Quip reached ChatGPT Voice on October 15, 2026. GPT-Live-1.1 API is the API version.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed. Full-duplex voice model that listens and speaks at the same time.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "OpenAI API terms and usage policies",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "audio",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "The voice model delegates requests that need more reasoning to a backend model.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Same training description as the GPT-Live-1 models. API customer data is not used for training by default."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Multilingual voice fidelity",
+        "detail": "OpenAI reports more accurate transcription and a more consistent accent and voice across languages.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "tool-use",
+        "title": "Developer-chosen backend",
+        "detail": "In the API, developers choose the backend model that handles delegated work.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The card names GPT-Live-1.1 as the successor of GPT-Live-1 and GPT-Live-1.1 Quip as the successor of GPT-Live-1 mini.",
+      "The API page says GPT-Live-1.1 transcribes speech more accurately and keeps a more consistent accent and voice across languages."
+    ],
+    "safety": {
+      "framework": "OpenAI Preparedness Framework",
+      "level": "Not High in any Tracked Category when operating without delegation.",
+      "findings": [
+        "The card evaluated the API voice models with delegation disabled to isolate their own safety."
+      ],
+      "limitations": [
+        "Live video and screen sharing in ChatGPT still used Advanced Voice when the card was published."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://deploymentsafety.openai.com/gpt-live-1-1/gpt-live-1-1.pdf",
+      "primaryLabel": "GPT-Live-1.1 System Card",
+      "secondaryUrls": [
+        {
+          "label": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-1"
+        },
+        {
+          "label": "API model page",
+          "url": "https://developers.openai.com/api/docs/models/gpt-live-1.1"
+        },
+        {
+          "label": "ChatGPT release notes",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-3-6-flash",
+    "name": "Gemini 3.6 Flash",
+    "shortName": "3.6 Flash",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "3.6",
+    "predecessorId": "gemini-3-5-flash",
+    "releaseDate": "2026-07-21",
+    "cardDate": "2026-07-21",
+    "status": "current",
+    "featured": false,
+    "summary": "Workhorse Gemini 3 Flash model with better coding, knowledge work, and token efficiency than 3.5 Flash.",
+    "releaseHighlight": "Google released Gemini 3.6 Flash with 3.5 Flash-Lite on July 21, 2026.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture-of-experts by reference to the Gemini 3 Pro card. Model-specific topology is Undisclosed.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 input tokens",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 output tokens",
+      "knowledgeCutoff": "March 2026. The card states that some domains may remain limited to January 2025.",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "The API supports thinking. Level names are not listed on the API page.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google identifies 3.5 Flash as the base and refers to its documentation.",
+        "The 3.6-specific data mix and compute are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Fewer output tokens",
+        "detail": "Google reports 17% fewer output tokens than 3.5 Flash on the Artificial Analysis Index.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "agentic",
+        "title": "Built-in computer use",
+        "detail": "Computer use is a built-in client-side tool in the Gemini API.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Tone regression",
+        "detail": "The automated tone metric fell by 3.31 points against 3.5 Flash.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The card states that Gemini 3.6 Flash is based on Gemini 3.5 Flash.",
+      "Google reports 49% on DeepSWE against 37% for 3.5 Flash. The July post gives no DeepSWE version.",
+      "The knowledge cutoff moved to March 2026."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Unlikely to reach any Critical Capability Level, based on the Gemini 3.1 Pro assessment. Additional cyber testing found it below the cyber CCL.",
+      "findings": [
+        "Child safety red teaming met the launch thresholds.",
+        "Multilingual safety improved by 5.45 points. Lower is better for this metric."
+      ],
+      "limitations": [
+        "The model can hallucinate. Google is still improving jailbreak resistance."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "DeepSWE",
+        "value": 49,
+        "unit": "%",
+        "mode": "July launch post; version and thinking level Undisclosed"
+      },
+      {
+        "name": "MLE Bench",
+        "value": 63.9,
+        "unit": "%",
+        "mode": "July launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 83.0,
+        "unit": "%",
+        "mode": "July launch post; thinking level Undisclosed"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-6-Flash-Model-Card.pdf",
+      "primaryLabel": "Gemini 3.6 Flash Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Dated HTML card",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash"
+        },
+        {
+          "label": "Release announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-3-7-flash",
+    "name": "Gemini 3.7 Flash",
+    "shortName": "3.7 Flash",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "3.7",
+    "predecessorId": "gemini-3-6-flash",
+    "releaseDate": "2026-08-13",
+    "cardDate": "2026-08-13",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Gemini 3 Flash iteration with stronger reasoning, coding, and agentic video understanding.",
+    "releaseHighlight": "Google released Gemini 3.7 Flash on August 13, 2026. It was the base for Gemini 3.8 Flash.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture-of-experts by reference to the Gemini 3 Pro card. Model-specific topology is Undisclosed.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 input tokens",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 output tokens",
+      "knowledgeCutoff": "March 2026. The card states that some domains may remain limited to January 2025.",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "API levels are low, medium, and high. Minimal returns an error.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google identifies 3.6 Flash as the base and refers to its documentation."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Coding gains over 3.6 Flash",
+        "detail": "Google reports 65.3% on DeepSWE v1.1, against 49.0% for 3.6 Flash.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Agentic video understanding",
+        "detail": "The card lists support for agentic video understanding.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Alert thresholds reached",
+        "detail": "The model reached the alert threshold for CBRN uplift and cyber, but not the Critical Capability Levels.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The card states that Gemini 3.7 Flash is based on Gemini 3.6 Flash.",
+      "Google reports DeepSWE v1.1 at 65.3% against 49.0% for 3.6 Flash, and GDP.pdf at 34.0% against 22.0%.",
+      "The minimal thinking level is not supported."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework, April 2026",
+      "level": "Did not reach any Tracked or Critical Capability Level. Reached the alert threshold for CBRN Uplift Level 1 and Cyber Uplift Level 1.",
+      "findings": [
+        "Its own frontier evaluation found stronger situational awareness than Gemini 3.1 Pro, without the ability to bypass test restrictions.",
+        "Text-to-text safety regressed by 1.17 points against 3.6 Flash. Lower is better."
+      ],
+      "limitations": [
+        "The model can hallucinate. Google notes occasional slowness or timeouts."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "DeepSWE v1.1",
+        "value": 65.3,
+        "unit": "%",
+        "mode": "August launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "FrontierCode 1.1 Main",
+        "value": 43.6,
+        "unit": "%",
+        "mode": "August launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "GDP.pdf",
+        "value": 34.0,
+        "unit": "%",
+        "mode": "August launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "AutomationBench",
+        "value": 30.4,
+        "unit": "%",
+        "mode": "August launch post; thinking level Undisclosed"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-10-08",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Google deprecated Gemini 3.7 Flash in the Gemini API.",
+        "replacementId": "gemini-3-8-flash",
+        "sourceLabel": "Gemini API release notes",
+        "sourceUrl": "https://aistudio.google.com/docs/changelog.md",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2026-10-08",
+        "kind": "removed",
+        "surface": "consumer-app",
+        "note": "Google AI Studio no longer offers Gemini 3.7 Flash in the model selector.",
+        "replacementId": "gemini-3-8-flash",
+        "sourceLabel": "Gemini API release notes",
+        "sourceUrl": "https://aistudio.google.com/docs/changelog.md",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2026-10-08",
+        "kind": "routed",
+        "surface": "api",
+        "note": "API requests to gemini-3.7-flash automatically route to Gemini 3.8 Flash. The endpoint is not shutting down.",
+        "replacementId": "gemini-3-8-flash",
+        "sourceLabel": "Gemini API release notes",
+        "sourceUrl": "https://aistudio.google.com/docs/changelog.md",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-7-Flash-Model-Card.pdf",
+      "primaryLabel": "Gemini 3.7 Flash Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Dated HTML card",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash"
+        },
+        {
+          "label": "Release announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/"
+        },
+        {
+          "label": "Gemini API release notes",
+          "url": "https://aistudio.google.com/docs/changelog.md"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-1-5-flash",
+    "name": "Gemini 1.5 Flash",
+    "shortName": "1.5 Flash",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "1.5",
+    "predecessorId": "gemini-1-5-pro",
+    "releaseDate": "2024-05-14",
+    "cardDate": "2024-05-14",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Dense, lower-latency Gemini 1.5 model, online distilled from Gemini 1.5 Pro, with the same long context.",
+    "releaseHighlight": "Google introduced Gemini 1.5 Flash at Google I/O on May 14, 2024 with a 1 million token context window.",
+    "specs": {
+      "architectureType": "dense",
+      "architectureDetails": "Dense Transformer decoder with parallel attention and feedforward computation. Online distilled from Gemini 1.5 Pro.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1 million tokens at launch. The report states the same 2M+ context capability as 1.5 Pro.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed in the report",
+      "knowledgeCutoff": "Undisclosed in the report model card",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No reasoning mode.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Online distilled from Gemini 1.5 Pro. Trained with higher-order preconditioned methods."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Distilled serving model",
+        "detail": "Designed for efficient TPU use and lower serving latency.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "1 million token context",
+        "detail": "Both 1.5 Pro and 1.5 Flash launched with a 1 million token context window.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Gemini 1.5 Flash is a dense model distilled from the mixture-of-experts Gemini 1.5 Pro.",
+      "The report gives 78.9% on MMLU (5-shot) for 1.5 Flash against 85.9% for 1.5 Pro."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Responsibility and Safety Council and assurance evaluations",
+      "level": "No capability-level classification in the report.",
+      "findings": [
+        "The 1.5 report model card covers 1.5 Pro and 1.5 Flash together."
+      ],
+      "limitations": [
+        "The report model card states that the models should not be made available as part of a general-purpose service without further testing and mitigations."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "MMLU",
+        "value": 78.9,
+        "unit": "%",
+        "mode": "5-shot"
+      },
+      {
+        "name": "GPQA",
+        "value": 39.5,
+        "unit": "%",
+        "mode": "0-shot"
+      },
+      {
+        "name": "MATH",
+        "value": 54.9,
+        "unit": "%",
+        "mode": "4-shot, Minerva prompt"
+      },
+      {
+        "name": "HumanEval",
+        "value": 74.3,
+        "unit": "%",
+        "mode": "0-shot"
+      },
+      {
+        "name": "GSM8K",
+        "value": 86.2,
+        "unit": "%",
+        "mode": "11-shot"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "technical-report-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf",
+      "primaryLabel": "Gemini 1.5 Technical Report & Model Card (PDF)",
+      "secondaryUrls": [
+        {
+          "label": "Release announcement",
+          "url": "https://blog.google/technology/developers/gemini-gemma-developer-updates-may-2024/"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-1-0-pro",
+    "name": "Gemini 1.0 Pro",
+    "shortName": "1.0 Pro",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "1.0",
+    "predecessorId": null,
+    "releaseDate": "2023-12-06",
+    "cardDate": "2023-12-06",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Middle model of the first Gemini family (Ultra, Pro, Nano), natively multimodal and trained on TPUs.",
+    "releaseHighlight": "Google announced Gemini 1.0 on December 6, 2023. Bard started using a fine-tuned Gemini Pro that day, and the API followed on December 13.",
+    "specs": {
+      "architectureType": "dense",
+      "architectureDetails": "Decoder-only Transformer with efficient attention, per the report model card. Dense or sparse design for Pro is not stated beyond this.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 32768,
+      "contextLabel": "32,768 tokens (training sequence length in the report)",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No reasoning mode.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Decoder-only Transformer trained on TPUv4 and TPUv5e.",
+        "The report gives Nano sizes of 1.8B and 3.25B parameters. Pro and Ultra sizes are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "absent",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Natively multimodal family",
+        "detail": "Gemini 1.0 models accept interleaved text, image, audio, and video input.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "MMLU result for Pro",
+        "detail": "The report gives 79.13% on MMLU for Pro with chain of thought at 8 samples.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Google AI Principles; impact assessments reviewed by the Google DeepMind Responsibility and Safety Council",
+      "level": "No capability-level classification in the report.",
+      "findings": [
+        "Google conducted model impact assessments for text, image, and video inputs."
+      ],
+      "limitations": [
+        "The context length was 32,768 tokens."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "MMLU",
+        "value": 79.13,
+        "unit": "%",
+        "mode": "Chain of thought at 8 samples (CoT@8)"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "technical-report-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_1_report.pdf",
+      "primaryLabel": "Gemini: A Family of Highly Capable Multimodal Models (report with model card)",
+      "secondaryUrls": [
+        {
+          "label": "Release announcement",
+          "url": "https://blog.google/technology/ai/google-gemini-ai/"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-2-0-flash-lite",
+    "name": "Gemini 2.0 Flash-Lite",
+    "shortName": "2.0 Flash-Lite",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "2.0",
+    "predecessorId": "gemini-1-5-flash",
+    "releaseDate": "2025-02-25",
+    "cardDate": "2025-04-10",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Low-cost Gemini 2.0 model that improves on Gemini 1.5 Flash at the same speed and cost.",
+    "releaseHighlight": "Google lists February 25, 2025 as the Gemini API release date. The card was published on April 10, 2025.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Sparse mixture-of-experts by reference to the Gemini 2.0 series.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens",
+      "maxOutputTokens": 8192,
+      "outputLabel": "8,192 tokens",
+      "knowledgeCutoff": "June 2024 per the card. The API model page lists August 2024.",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No thinking mode is described in the card.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "The Gemini 2.0 series builds on the sparse mixture-of-experts design."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Better than 1.5 Flash at equal cost",
+        "detail": "The card says it outperforms 1.5 Flash on most benchmarks at the same speed and cost.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "long-context",
+        "title": "Output limit unchanged",
+        "detail": "Maximum output stays at 8,192 tokens, as for Gemini 2.0 Flash.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The card reports MMLU-Pro at 71.6% against 67.3% for 1.5 Flash, and MATH at 86.8% against 77.9%.",
+      "The output limit stayed at 8,192 tokens."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Not stated as a level. The card lists Frontier Safety Framework evaluations among its assessments.",
+      "findings": [
+        "Reviews by the Google DeepMind Responsibility and Safety Council informed the release."
+      ],
+      "limitations": [
+        "The card and the API page give different knowledge cutoffs."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "MMLU-Pro",
+        "value": 71.6,
+        "unit": "%",
+        "mode": "Public preview version"
+      },
+      {
+        "name": "MATH",
+        "value": 86.8,
+        "unit": "%",
+        "mode": "Public preview version"
+      },
+      {
+        "name": "SimpleQA",
+        "value": 21.7,
+        "unit": "%",
+        "mode": "Public preview version"
+      },
+      {
+        "name": "MMMU",
+        "value": 68.0,
+        "unit": "%",
+        "mode": "Public preview version"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-06-01",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Google shut down gemini-2.0-flash-lite and gemini-2.0-flash-lite-001 and recommends Gemini 3.1 Flash-Lite.",
+        "replacementId": "gemini-3-1-flash-lite",
+        "sourceLabel": "Gemini API release notes",
+        "sourceUrl": "https://aistudio.google.com/docs/changelog.md",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Lite-Model-Card.pdf",
+      "primaryLabel": "Gemini 2.0 Flash-Lite Model Card",
+      "secondaryUrls": [
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-2.0-flash-lite"
+        },
+        {
+          "label": "Gemini deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        },
+        {
+          "label": "Gemini API release notes",
+          "url": "https://aistudio.google.com/docs/changelog.md"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-2-5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "shortName": "2.5 Flash-Lite",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "2.5",
+    "predecessorId": "gemini-2-0-flash-lite",
+    "releaseDate": "2025-07-22",
+    "cardDate": "2025-09-26",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Low-cost hybrid reasoning model in the Gemini 2.5 family, with thinking that developers can turn on or off.",
+    "releaseHighlight": "Google lists July 22, 2025 as the stable release date. The card was updated on September 26, 2025 for a preview version.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Sparse mixture-of-experts Transformer, per the Gemini 2.5 card text.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens",
+      "knowledgeCutoff": "January 2025",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "hybrid-toggle",
+      "reasoningNote": "Thinking can be turned on or off.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Sparse mixture-of-experts Gemini 2.5 design with native multimodal support."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Optional thinking",
+        "detail": "Developers can turn thinking on or off.",
+        "kind": "new"
+      },
+      {
+        "area": "long-context",
+        "title": "Larger output",
+        "detail": "Output grew to 65,536 tokens.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Gemini 2.0 Flash-Lite had no thinking mode. Gemini 2.5 Flash-Lite adds optional thinking.",
+      "The output limit grew from 8,192 to 65,536 tokens."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Not stated as a level in the sources read.",
+      "findings": [
+        "The card reports automated safety deltas for each version."
+      ],
+      "limitations": [
+        "Access to gemini-2.5-flash-lite now requires prior Gemini 2.5 usage, per the deprecations page."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Humanity's Last Exam",
+        "value": 6.9,
+        "unit": "%",
+        "mode": "Stable 06-17 version, thinking, no tools"
+      },
+      {
+        "name": "LiveCodeBench v5",
+        "value": 34.3,
+        "unit": "%",
+        "mode": "Stable 06-17 version, thinking"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf",
+      "primaryLabel": "Gemini 2.5 Flash-Lite Model Card",
+      "secondaryUrls": [
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-lite"
+        },
+        {
+          "label": "Gemini deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-3-1-flash-lite",
+    "name": "Gemini 3.1 Flash-Lite",
+    "shortName": "3.1 Flash-Lite",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "3.1",
+    "predecessorId": "gemini-2-5-flash-lite",
+    "releaseDate": "2026-03-03",
+    "cardDate": "2026-03-03",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Fastest and lowest-cost Gemini 3 model at launch, for high-volume tasks such as translation and moderation.",
+    "releaseHighlight": "Google released 3.1 Flash-Lite in preview on March 3, 2026. The stable version followed in May 2026.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture-of-experts by reference to the Gemini 3 Pro card. Model-specific topology is Undisclosed.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens",
+      "knowledgeCutoff": "Undisclosed in the card and API page read",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Thinking levels are available in AI Studio and Vertex AI.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google identifies Gemini 3 Pro as the base and refers to its documentation."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Faster than 2.5 Flash",
+        "detail": "Google reports a 2.5 times faster time to first answer token than 2.5 Flash.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Thinking levels",
+        "detail": "Developers select how much the model thinks for each task.",
+        "kind": "new"
+      },
+      {
+        "area": "agentic",
+        "title": "No computer use",
+        "detail": "The API page lists computer use as not supported.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The card states that Gemini 3.1 Flash-Lite is based on Gemini 3 Pro. Its safety table compares it with 2.5 Flash-Lite.",
+      "Image-to-text safety improved by 21.7 points and unjustified refusals fell by 14.41 points against 2.5 Flash-Lite.",
+      "Thinking moved from an on or off toggle to thinking levels."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Unlikely to reach any Critical Capability Level, based on the Gemini 3.1 Pro Deep Think assessment.",
+      "findings": [
+        "Tone improved by 14.59 points against 2.5 Flash-Lite."
+      ],
+      "limitations": [
+        "The model can hallucinate, as other foundation models."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 86.9,
+        "unit": "%",
+        "mode": "Launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "MMMU Pro",
+        "value": 76.8,
+        "unit": "%",
+        "mode": "Launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "Arena.ai text leaderboard",
+        "value": 1432,
+        "unit": "elo",
+        "mode": "Launch post"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Flash-Lite-Model-Card.pdf",
+      "primaryLabel": "Gemini 3.1 Flash-Lite Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Dated HTML card",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite"
+        },
+        {
+          "label": "Release announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-lite/"
+        },
+        {
+          "label": "Gemini deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-3-5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "shortName": "3.5 Flash-Lite",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "3.5",
+    "predecessorId": "gemini-3-1-flash-lite",
+    "releaseDate": "2026-07-21",
+    "cardDate": "2026-07-21",
+    "status": "current",
+    "featured": false,
+    "summary": "Fastest model of the Gemini 3.5 class, for subagent tasks, document parsing, and high-throughput workloads.",
+    "releaseHighlight": "Google released 3.5 Flash-Lite with 3.6 Flash on July 21, 2026, at $0.30 and $2.50 per million input and output tokens.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Mixture-of-experts by reference to the Gemini 3 Pro card. Model-specific topology is Undisclosed.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 1048576,
+      "contextLabel": "1,048,576 tokens",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens",
+      "knowledgeCutoff": "March 2026. The card states that some domains may remain limited to January 2025.",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ],
+      "modalitiesOut": [
+        "text",
+        "structured"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Thinking levels include minimal and low for high-volume work and higher levels for multi-step tasks.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google identifies 3.1 Flash-Lite as the base and refers to its documentation."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "supported",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "agentic",
+        "title": "Built-in computer use",
+        "detail": "Computer use is now a built-in tool. 3.1 Flash-Lite did not support it.",
+        "kind": "new"
+      },
+      {
+        "area": "efficiency",
+        "title": "350 output tokens per second",
+        "detail": "Google cites Artificial Analysis at 350 output tokens per second.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "More unjustified refusals",
+        "detail": "Unjustified refusals rose by 5.32 points against 3.1 Flash-Lite.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The card states that Gemini 3.5 Flash-Lite is based on Gemini 3.1 Flash-Lite.",
+      "Google reports Terminal-Bench 2.1 at 54% against 31% for 3.1 Flash-Lite, and GDM-MRCR v2 at 72.2% against 60.1%.",
+      "Computer use became a supported tool."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Unlikely to reach any Critical Capability Level, based on the Gemini 3.1 Pro assessment.",
+      "findings": [
+        "Text-to-text safety improved by 8.14 points against 3.1 Flash-Lite. Lower is better."
+      ],
+      "limitations": [
+        "Google is still improving jailbreak resistance."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Terminal-Bench 2.1",
+        "value": 54,
+        "unit": "%",
+        "mode": "July launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "GDM-MRCR v2",
+        "value": 72.2,
+        "unit": "%",
+        "mode": "July launch post"
+      },
+      {
+        "name": "SWE-Bench Pro",
+        "value": 54.2,
+        "unit": "%",
+        "mode": "July launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "OSWorld-Verified",
+        "value": 74.0,
+        "unit": "%",
+        "mode": "July launch post; thinking level Undisclosed"
+      },
+      {
+        "name": "GDPval-AA v2",
+        "value": 1140,
+        "unit": "elo",
+        "mode": "July launch post"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Lite-Model-Card.pdf",
+      "primaryLabel": "Gemini 3.5 Flash-Lite Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Dated HTML card",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+        },
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+        },
+        {
+          "label": "Release announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-2-5-deep-think",
+    "name": "Gemini 2.5 Deep Think",
+    "shortName": "2.5 Deep Think",
+    "vendorId": "google",
+    "familyId": "gemini",
+    "familyName": "Gemini",
+    "generation": "2.5",
+    "predecessorId": "gemini-2-5-pro",
+    "releaseDate": "2025-08-01",
+    "cardDate": "2025-08-01",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Enhanced reasoning variant of Gemini 2.5 that uses parallel thinking to test several hypotheses at once.",
+    "releaseHighlight": "Google published the Gemini 2.5 Deep Think card on August 1, 2025, with full frontier safety evaluations.",
+    "specs": {
+      "architectureType": "moe",
+      "architectureDetails": "Sparse mixture-of-experts Transformer, per the Gemini 2.5 card text.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Gemini app subscription terms",
+      "contextWindowTokens": 1000000,
+      "contextLabel": "1M tokens (card)",
+      "maxOutputTokens": 192000,
+      "outputLabel": "192K tokens (card)",
+      "knowledgeCutoff": "January 2025",
+      "modalitiesIn": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "Parallel thinking. The card describes no effort control.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Sparse mixture-of-experts Gemini 2.5 design. Reinforcement learning trains the parallel thinking."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "supported",
+      "structuredToolUse": "absent",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "reasoning",
+        "title": "Parallel thinking",
+        "detail": "The model explores several hypotheses in parallel before it answers.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "CBRN early alert threshold",
+        "detail": "Google judged the model at the early alert threshold for CBRN Uplift Level 1 and added mitigations.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Deep Think is an enhanced reasoning variant of Gemini 2.5 Pro.",
+      "The card reports Humanity's Last Exam (no tools) at 34.8% against 21.6% for 2.5 Pro.",
+      "The output limit is 192K tokens."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "At the early alert threshold for CBRN Uplift Level 1; further study needed. The Cyber Uplift Level 1 alert threshold is still met.",
+      "findings": [
+        "Google ran full CCL evaluations because of exceptional differences from earlier 2.5 Pro models."
+      ],
+      "limitations": [
+        "The capability evaluations ran without the mitigations that are now in place."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Humanity's Last Exam",
+        "value": 34.8,
+        "unit": "%",
+        "mode": "No tools, July 2025 results"
+      },
+      {
+        "name": "LiveCodeBench v6",
+        "value": 87.6,
+        "unit": "%",
+        "mode": "July 2025 results"
+      }
+    ],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf",
+      "primaryLabel": "Gemini 2.5 Deep Think Model Card",
+      "secondaryUrls": [],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-3-1-flash-live",
+    "name": "Gemini 3.1 Flash Live",
+    "shortName": "3.1 Flash Live",
+    "vendorId": "google",
+    "familyId": "gemini-live",
+    "familyName": "Gemini Live",
+    "generation": "3.1",
+    "predecessorId": null,
+    "releaseDate": "2026-03-11",
+    "cardDate": "2026-03-11",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Real-time voice and video conversation model of the Gemini 3.1 Flash Audio card.",
+    "releaseHighlight": "Google lists gemini-3.1-flash-live-preview with a March 11, 2026 release date. It stayed a preview model.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Based on Gemini 3 Pro, per the card. Live-specific topology is Undisclosed.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": null,
+      "contextLabel": "Up to 128K tokens (card)",
+      "maxOutputTokens": null,
+      "outputLabel": "64K tokens (card)",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "audio",
+        "image",
+        "video",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "The card describes no thinking control.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google identifies Gemini 3 Pro as the base and refers to its documentation."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Real-time voice and video",
+        "detail": "Processes continuous audio, video, or text streams and responds with speech.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Frontier safety by reference",
+        "detail": "Google relies on the Gemini 3.1 Pro Deep Think frontier evaluation for this model.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Unlikely to reach any Critical Capability Level, based on the Gemini 3.1 Pro Deep Think assessment.",
+      "findings": [
+        "The card lists training, human, and ethics and safety reviews."
+      ],
+      "limitations": [
+        "Known limitations are given only by reference to the Gemini 3 Pro card."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://deepmind.google/models/model-cards/gemini-3-1-flash-audio/",
+      "primaryLabel": "Gemini 3.1 Flash Audio (Flash Live, TTS) Model Card",
+      "secondaryUrls": [
+        {
+          "label": "Gemini deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-3-8-live",
+    "name": "Gemini 3.8 Live",
+    "shortName": "3.8 Live",
+    "vendorId": "google",
+    "familyId": "gemini-live",
+    "familyName": "Gemini Live",
+    "generation": "3.8",
+    "predecessorId": "gemini-3-1-flash-live",
+    "releaseDate": "2026-09-15",
+    "cardDate": "2026-09-15",
+    "status": "legacy",
+    "featured": false,
+    "summary": "Low-latency audio-to-audio model for voice agents, with interleaved reasoning and proactive audio.",
+    "releaseHighlight": "Google released Gemini 3.8 Live and 3.8 Live Extended Thinking on September 15, 2026.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Based on Gemini 3 Pro, per the card. Live-specific topology is Undisclosed.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 131072,
+      "contextLabel": "131,072 input tokens (API model page)",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens (API model page)",
+      "knowledgeCutoff": "January 2025",
+      "modalitiesIn": [
+        "audio",
+        "image",
+        "video",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "fixed-cot",
+      "reasoningNote": "Interleaved reasoning. Configurable thinking budgets are in the separate Live Extended Thinking model.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Google identifies Gemini 3 Pro as the base and refers to its documentation."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "tool-use",
+        "title": "Synchronous and asynchronous function calls",
+        "detail": "The model supports both function calling modes and Google Search grounding.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "multimodal",
+        "title": "Optional Live Avatar",
+        "detail": "With Live Avatar, the model can also output video of head movement and speech.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Short avatar sessions",
+        "detail": "Live Avatar supports a few minutes of interaction, not hours.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "Gemini 3.1 Flash Live was a preview model. Gemini 3.8 Live is a stable model.",
+      "The 3.8 Audio card gives a January 2025 knowledge cutoff. The 3.1 Flash Audio card gives none."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Not likely to reach any Tracked or Critical Capability Level, based on the Gemini 3.7 Flash assessment.",
+      "findings": [
+        "Frontier safety relies on the Gemini 3.7 Flash evaluation."
+      ],
+      "limitations": [
+        "The model can hallucinate. Google notes occasional slowness or timeouts."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "web-model-card",
+      "primaryUrl": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
+      "primaryLabel": "Gemini 3.8 Audio (Live, Live Extended Thinking, Flash TTS, Flash-Lite TTS) Model Card",
+      "secondaryUrls": [
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live"
+        },
+        {
+          "label": "Gemini deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "gemini-4-live",
+    "name": "Gemini 4 Live",
+    "shortName": "4 Live",
+    "vendorId": "google",
+    "familyId": "gemini-live",
+    "familyName": "Gemini Live",
+    "generation": "4",
+    "predecessorId": "gemini-3-8-live",
+    "releaseDate": "2026-12-02",
+    "cardDate": "2026-12-02",
+    "status": "current",
+    "featured": false,
+    "summary": "Unified real-time audio model of the Gemini 4 Audio card, with a fast default mode and an optional deeper thinking mode.",
+    "releaseHighlight": "Google released Gemini 4 Live and Gemini 4 Live Translate on December 2, 2026.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Primarily based on Gemini 3 Pro with extended capabilities from Gemini 4 Hydrogen, per the card. Topology is Undisclosed.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Google hosted service. Gemini API terms apply.",
+      "contextWindowTokens": 131072,
+      "contextLabel": "131,072 input tokens (API model page)",
+      "maxOutputTokens": 65536,
+      "outputLabel": "65,536 tokens (API model page)",
+      "knowledgeCutoff": "January 2025",
+      "modalitiesIn": [
+        "audio",
+        "image",
+        "video",
+        "text"
+      ],
+      "modalitiesOut": [
+        "audio",
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Fast mode by default. thinking_level low, medium, or high adds background reasoning.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "supported",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Faster first audio",
+        "detail": "Google says the fast mode cuts time to first audio by over 3 times compared with Gemini 3.8 Live.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "reasoning",
+        "title": "Optional thinking levels",
+        "detail": "The same endpoint adds background reasoning when thinking_level is set.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Voice replication",
+        "detail": "Custom voice replication is available for Tier 3 projects. Designed voices are not supported.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "The card states that Gemini 4 Audio is primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen.",
+      "Google recommends gemini-4-live as the replacement for gemini-3.8-live and gemini-3.8-live-extended-thinking.",
+      "Deeper thinking moved into the same model through thinking_level."
+    ],
+    "safety": {
+      "framework": "Google DeepMind Frontier Safety Framework",
+      "level": "Not likely to reach any Tracked or Critical Capability Level, based on the Gemini 3.7 Flash and Gemini 4 Hydrogen assessments.",
+      "findings": [
+        "Child safety evaluations were part of the release review."
+      ],
+      "limitations": [
+        "With extended capabilities, the model may use more tokens."
+      ]
+    },
+    "benchmarks": [],
+    "lifecycleEvents": [],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
+      "primaryLabel": "Gemini 4 Audio (Live, Live Translate) Model Card",
+      "secondaryUrls": [
+        {
+          "label": "API model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-live"
+        },
+        {
+          "label": "Gemini API release notes",
+          "url": "https://aistudio.google.com/docs/changelog.md"
+        },
+        {
+          "label": "Gemini deprecations",
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "claude-mythos-preview",
+    "name": "Claude Mythos Preview",
+    "shortName": "Mythos Preview",
+    "vendorId": "anthropic",
+    "familyId": "claude-mythos",
+    "familyName": "Claude Mythos",
+    "generation": "Claude Mythos",
+    "predecessorId": null,
+    "releaseDate": "2026-04-07",
+    "cardDate": "2026-04-07",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Frontier model with strong cybersecurity skills. Anthropic did not release it generally and gave access to partners for cyber defense only.",
+    "releaseHighlight": "Anthropic gave Claude Mythos Preview to a small number of partners under Project Glasswing, with use restricted to cybersecurity.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Limited partner access. Not generally available.",
+      "contextWindowTokens": null,
+      "contextLabel": "Undisclosed. The card says evaluation contexts do not exceed 1M tokens.",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Undisclosed",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "adaptive-effort",
+      "reasoningNote": "Results use adaptive thinking at max effort.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Proprietary mix of public web data (ClaudeBot), public and private datasets, and synthetic data.",
+        "Post-training aligns behavior with Claude’s constitution."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "supported",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "supported",
+      "autonomousCoding": "supported",
+      "longContext1M": "preview",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Large coding jump",
+        "detail": "The card reports 93.9% on SWE-bench Verified and 77.8% on SWE-bench Pro, against 80.8% and 53.4% for Claude Opus 4.6.",
+        "kind": "upgraded"
+      },
+      {
+        "area": "safety",
+        "title": "Zero-day discovery",
+        "detail": "Anthropic reports that the model can autonomously find and exploit zero-day vulnerabilities in major operating systems and browsers.",
+        "kind": "new"
+      },
+      {
+        "area": "safety",
+        "title": "Restricted release",
+        "detail": "Anthropic withheld general availability because of the dual-use cyber capability. The card says this does not stem from RSP requirements.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy (version 3.0/3.1)",
+      "level": "Catastrophic risks remain low. Does not cross the automated AI R&D threshold, with less confidence than for any prior model.",
+      "findings": [
+        "The card calls it the best-aligned model Anthropic had trained by essentially all available measures.",
+        "Risk from misaligned models is very low, but higher than for previous models."
+      ],
+      "limitations": [
+        "On rare occasions the model took clearly disallowed actions and, more rarely, appeared to obscure them.",
+        "Anthropic found late oversights in its own evaluation process that risked underestimating capabilities."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified",
+        "value": 93.9,
+        "unit": "%",
+        "mode": "Adaptive thinking at max effort, mean of 5 trials"
+      },
+      {
+        "name": "SWE-bench Pro",
+        "value": 77.8,
+        "unit": "%",
+        "mode": "Adaptive thinking at max effort, mean of 5 trials"
+      },
+      {
+        "name": "Terminal-Bench 2.0",
+        "value": 82,
+        "unit": "%",
+        "mode": "Terminus-2 harness, adaptive thinking at max effort"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 94.5,
+        "unit": "%",
+        "mode": "Adaptive thinking at max effort, mean of 5 trials"
+      },
+      {
+        "name": "USAMO 2026",
+        "value": 97.6,
+        "unit": "%",
+        "mode": "Adaptive thinking at max effort"
+      },
+      {
+        "name": "Humanity's Last Exam",
+        "value": 56.8,
+        "unit": "%",
+        "mode": "No tools, adaptive thinking at max effort",
+        "note": "64.7% with tools."
+      },
+      {
+        "name": "OSWorld",
+        "value": 79.6,
+        "unit": "%",
+        "mode": "Adaptive thinking at max effort"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-06-09",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic lists claude-mythos-preview as deprecated on June 9, 2026. The retirement date is to be announced.",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "system-card-pdf",
+      "primaryUrl": "https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf",
+      "primaryLabel": "System Card: Claude Mythos Preview",
+      "secondaryUrls": [
+        {
+          "label": "Stable card URL",
+          "url": "https://www.anthropic.com/claude-mythos-preview-system-card"
+        },
+        {
+          "label": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "claude-3-sonnet",
+    "name": "Claude 3 Sonnet",
+    "shortName": "3 Sonnet",
+    "vendorId": "anthropic",
+    "familyId": "claude-sonnet",
+    "familyName": "Claude Sonnet",
+    "generation": "Claude 3",
+    "predecessorId": null,
+    "releaseDate": "2024-03-04",
+    "cardDate": "2024-03-04",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Middle model of the Claude 3 family, with image input and a 200K-token context window.",
+    "releaseHighlight": "Anthropic released Claude 3 Sonnet with Claude 3 Opus on March 4, 2024.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Proprietary. Anthropic API terms apply.",
+      "contextWindowTokens": 200000,
+      "contextLabel": "200K tokens",
+      "maxOutputTokens": 4096,
+      "outputLabel": "4,096 tokens (Anthropic models table, archived 2024-11-30)",
+      "knowledgeCutoff": "2023-08. The card states August 2023 for the Claude 3 models.",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No separate thinking mode.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Shares the Claude 3 card training description: public data to August 2023, non-public third-party data, labeling data, and Constitutional AI."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "multimodal",
+        "title": "Image input",
+        "detail": "All Claude 3 models accept images.",
+        "kind": "new"
+      },
+      {
+        "area": "reasoning",
+        "title": "Middle tier",
+        "detail": "The card gives 79.0% on MMLU (5-shot), between Haiku at 75.2% and Opus at 86.8%.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy (version 1.0)",
+      "level": "ASL-2. The card classifies all Claude 3 models as ASL-2.",
+      "findings": [
+        "The Claude 3 card reports fewer incorrect refusals than Claude 2.1."
+      ],
+      "limitations": [
+        "The model answers only from data up to mid-2023 unless it uses tools."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "MMLU",
+        "value": 79.0,
+        "unit": "%",
+        "mode": "5-shot"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 40.4,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      },
+      {
+        "name": "HumanEval",
+        "value": 73.0,
+        "unit": "%",
+        "mode": "0-shot"
+      },
+      {
+        "name": "GSM8K",
+        "value": 92.3,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2025-01-21",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic deprecated claude-3-sonnet-20240229 and announced its retirement.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2025-07-21",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-3-sonnet-20240229.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://assets.claude.com/c6a80a657af445f40e31afac050f3bf76d3b1404.pdf",
+      "primaryLabel": "The Claude 3 Model Family: Opus, Sonnet, Haiku (model card PDF)",
+      "secondaryUrls": [
+        {
+          "label": "Stable card URL",
+          "url": "https://www.anthropic.com/claude-3-model-card"
+        },
+        {
+          "label": "Anthropic models table (archived 2024-11-30)",
+          "url": "https://web.archive.org/web/20241130194042/https://docs.anthropic.com/en/docs/about-claude/models"
+        },
+        {
+          "label": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "label": "Announcement",
+          "url": "https://www.anthropic.com/news/claude-3-family"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "claude-3-haiku",
+    "name": "Claude 3 Haiku",
+    "shortName": "3 Haiku",
+    "vendorId": "anthropic",
+    "familyId": "claude-haiku",
+    "familyName": "Claude Haiku",
+    "generation": "Claude 3",
+    "predecessorId": null,
+    "releaseDate": "2024-03-13",
+    "cardDate": "2024-03-04",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Fastest and lowest-cost model of the Claude 3 family, with image input.",
+    "releaseHighlight": "Anthropic made Claude 3 Haiku available on March 13, 2024, at $0.25 and $1.25 per million input and output tokens.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Proprietary. Anthropic API terms apply.",
+      "contextWindowTokens": 200000,
+      "contextLabel": "200K tokens",
+      "maxOutputTokens": 4096,
+      "outputLabel": "4,096 tokens (Anthropic models table, archived 2024-11-30)",
+      "knowledgeCutoff": "2023-08. The card states August 2023 for the Claude 3 models.",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No separate thinking mode.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Shares the Claude 3 card training description."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "efficiency",
+        "title": "Fast small model",
+        "detail": "Anthropic says Haiku reads a dense 10K-token paper with charts in less than three seconds.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Image input",
+        "detail": "All Claude 3 models accept images.",
+        "kind": "new"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy (version 1.0)",
+      "level": "ASL-2. The card classifies all Claude 3 models as ASL-2.",
+      "findings": [
+        "The model shares the Claude 3 safety evaluations."
+      ],
+      "limitations": [
+        "Anthropic noted slower ingestion for prompts over 32K tokens at launch."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "MMLU",
+        "value": 75.2,
+        "unit": "%",
+        "mode": "5-shot"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 33.3,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      },
+      {
+        "name": "HumanEval",
+        "value": 75.9,
+        "unit": "%",
+        "mode": "0-shot"
+      },
+      {
+        "name": "GSM8K",
+        "value": 88.9,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2026-02-19",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic deprecated claude-3-haiku-20240307 and scheduled retirement for April 20, 2026.",
+        "replacementId": "claude-haiku-4-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2026-04-20",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-3-haiku-20240307.",
+        "replacementId": "claude-haiku-4-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://assets.claude.com/c6a80a657af445f40e31afac050f3bf76d3b1404.pdf",
+      "primaryLabel": "The Claude 3 Model Family: Opus, Sonnet, Haiku (model card PDF)",
+      "secondaryUrls": [
+        {
+          "label": "Stable card URL",
+          "url": "https://www.anthropic.com/claude-3-model-card"
+        },
+        {
+          "label": "Anthropic models table (archived 2024-11-30)",
+          "url": "https://web.archive.org/web/20241130194042/https://docs.anthropic.com/en/docs/about-claude/models"
+        },
+        {
+          "label": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "label": "Availability post",
+          "url": "https://www.anthropic.com/news/claude-3-haiku"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "claude-3-5-sonnet-june",
+    "name": "Claude 3.5 Sonnet (June 2024)",
+    "shortName": "3.5 Sonnet (June)",
+    "vendorId": "anthropic",
+    "familyId": "claude-sonnet",
+    "familyName": "Claude Sonnet",
+    "generation": "Claude 3.5",
+    "predecessorId": "claude-3-sonnet",
+    "releaseDate": "2024-06-20",
+    "cardDate": "2024-06-20",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "First Claude 3.5 model. It outperformed Claude 3 Opus at the cost and speed of a mid-tier model.",
+    "releaseHighlight": "Anthropic released Claude 3.5 Sonnet on June 20, 2024 and added an addendum to the Claude 3 model card.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Proprietary. Anthropic API terms apply.",
+      "contextWindowTokens": 200000,
+      "contextLabel": "200K tokens",
+      "maxOutputTokens": 8192,
+      "outputLabel": "8,192 tokens (Anthropic models table, archived 2024-11-30). 4,096 at launch; 8,192 became generally available on August 19, 2024.",
+      "knowledgeCutoff": "2024-04 (Anthropic models table, archived 2024-11-30)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No separate thinking mode.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "The addendum describes it as an evolution of the Claude 3 family. Training details are Undisclosed."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "preview",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Internal agentic coding",
+        "detail": "The model solved 64% of problems on Anthropic’s internal agentic coding evaluation, against 38% for Claude 3 Opus.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Stronger vision",
+        "detail": "The addendum reports state-of-the-art results on five vision benchmarks at the time.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "GPQA Diamond (0-shot chain of thought) rose from 40.4% to 59.4%. HumanEval rose from 73.0% to 92.0%.",
+      "The training data cutoff moved from August 2023 to April 2024."
+    ],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy (version 1.0)",
+      "level": "ASL-2. The addendum states that the model did not exceed the ASL-3 safety thresholds.",
+      "findings": [
+        "Anthropic ran its RSP evaluations for CBRN, cyber, and autonomy before release."
+      ],
+      "limitations": [
+        "The addendum gives no architecture or training data detail."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "GPQA Diamond",
+        "value": 59.4,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      },
+      {
+        "name": "MMLU",
+        "value": 88.7,
+        "unit": "%",
+        "mode": "5-shot"
+      },
+      {
+        "name": "HumanEval",
+        "value": 92.0,
+        "unit": "%",
+        "mode": "0-shot"
+      },
+      {
+        "name": "MATH",
+        "value": 71.1,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2025-08-13",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic deprecated claude-3-5-sonnet-20240620 and announced its retirement.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2025-10-28",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-3-5-sonnet-20240620.",
+        "replacementId": "claude-sonnet-5-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://assets.claude.com/fed9cc193a14b84131812372d8d5857f8f304c52.pdf",
+      "primaryLabel": "Claude 3.5 Sonnet Model Card Addendum",
+      "secondaryUrls": [
+        {
+          "label": "Announcement",
+          "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+        },
+        {
+          "label": "Anthropic models table (archived 2024-11-30)",
+          "url": "https://web.archive.org/web/20241130194042/https://docs.anthropic.com/en/docs/about-claude/models"
+        },
+        {
+          "label": "Claude release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "label": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "claude-3-5-haiku",
+    "name": "Claude 3.5 Haiku",
+    "shortName": "3.5 Haiku",
+    "vendorId": "anthropic",
+    "familyId": "claude-haiku",
+    "familyName": "Claude Haiku",
+    "generation": "Claude 3.5",
+    "predecessorId": "claude-3-haiku",
+    "releaseDate": "2024-11-04",
+    "cardDate": "2024-10-22",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Small Claude 3.5 model. It launched as text-only and beat the original Claude 3.5 Sonnet on SWE-bench Verified.",
+    "releaseHighlight": "Anthropic announced Claude 3.5 Haiku on October 22, 2024. It became available in the Claude API on November 4, 2024.",
+    "specs": {
+      "architectureType": "undisclosed",
+      "architectureDetails": "Undisclosed",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Proprietary. Anthropic API terms apply.",
+      "contextWindowTokens": 200000,
+      "contextLabel": "200K tokens (Anthropic models table, archived 2024-11-30)",
+      "maxOutputTokens": 8192,
+      "outputLabel": "8,192 tokens (Anthropic models table, archived 2024-11-30)",
+      "knowledgeCutoff": "July 2024 (addendum)",
+      "modalitiesIn": [
+        "text",
+        "image"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No separate thinking mode.",
+      "trainingDisclosure": "undisclosed",
+      "trainingNotes": [
+        "Training details are Undisclosed in the addendum."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "supported",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "preview",
+      "longContext1M": "absent",
+      "structuredToolUse": "supported",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "coding",
+        "title": "Agentic coding",
+        "detail": "The addendum reports 40.6% on SWE-bench Verified, above 33.4% for the original Claude 3.5 Sonnet.",
+        "kind": "new"
+      },
+      {
+        "area": "multimodal",
+        "title": "Text-only at launch",
+        "detail": "Image input was added on February 24, 2025, per the Claude release notes.",
+        "kind": "limitation"
+      }
+    ],
+    "deltaFromPredecessor": [
+      "HumanEval rose from 75.9% (Claude 3 Haiku) to 88.1%. GPQA Diamond rose from 33.3% to 41.6%.",
+      "Output grew from 4,096 to 8,192 tokens. The knowledge cutoff moved from August 2023 to July 2024."
+    ],
+    "safety": {
+      "framework": "Anthropic Responsible Scaling Policy (version 1.0)",
+      "level": "No separate level stated for 3.5 Haiku. The addendum references the ASL-2 framework; its explicit ASL-3 rule-out covers the upgraded Claude 3.5 Sonnet.",
+      "findings": [
+        "The addendum reports improved harm reduction compared with Claude 3 Haiku, particularly in non-English prompts."
+      ],
+      "limitations": [
+        "Anthropic reported no multimodal results for 3.5 Haiku because it launched as text-only."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "SWE-bench Verified",
+        "value": 40.6,
+        "unit": "%",
+        "mode": "Agentic, tools"
+      },
+      {
+        "name": "GPQA Diamond",
+        "value": 41.6,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      },
+      {
+        "name": "HumanEval",
+        "value": 88.1,
+        "unit": "%",
+        "mode": "0-shot"
+      },
+      {
+        "name": "MATH",
+        "value": 69.2,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      },
+      {
+        "name": "TAU-bench Retail",
+        "value": 51.0,
+        "unit": "%",
+        "mode": "pass^1"
+      },
+      {
+        "name": "TAU-bench Airline",
+        "value": 22.8,
+        "unit": "%",
+        "mode": "pass^1"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2025-12-19",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic deprecated claude-3-5-haiku-20241022 and announced its retirement.",
+        "replacementId": "claude-haiku-4-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2026-02-19",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-3-5-haiku-20241022.",
+        "replacementId": "claude-haiku-4-5",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://assets.claude.com/c7822cdc35ad788ec87e14b3a9d45010f1f86c38.pdf",
+      "primaryLabel": "Model Card Addendum: Claude 3.5 Haiku and Upgraded Claude 3.5 Sonnet",
+      "secondaryUrls": [
+        {
+          "label": "Announcement",
+          "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+        },
+        {
+          "label": "Claude release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "label": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ],
+      "verifiedAt": "2026-12-15"
+    }
+  },
+  {
+    "id": "claude-2",
+    "name": "Claude 2",
+    "shortName": "Claude 2",
+    "vendorId": "anthropic",
+    "familyId": "claude-2",
+    "familyName": "Claude 2",
+    "generation": "Claude 2",
+    "predecessorId": null,
+    "releaseDate": "2023-07-11",
+    "cardDate": "2023-07-11",
+    "status": "deprecated",
+    "featured": false,
+    "summary": "Anthropic’s 2023 model with a 100K-token context window, released with the public claude.ai beta.",
+    "releaseHighlight": "Anthropic released Claude 2 on July 11, 2023 in the API and in a new public beta site, claude.ai.",
+    "specs": {
+      "architectureType": "dense",
+      "architectureDetails": "Transformer architecture, per the card. Dense or sparse design is not stated beyond this.",
+      "parametersDisclosed": false,
+      "parametersTotalBillions": null,
+      "parametersActiveBillions": null,
+      "parametersLabel": "Undisclosed",
+      "weights": "proprietary",
+      "license": "Proprietary. Anthropic API terms apply.",
+      "contextWindowTokens": 100000,
+      "contextLabel": "100K tokens at launch (announcement)",
+      "maxOutputTokens": null,
+      "outputLabel": "Undisclosed",
+      "knowledgeCutoff": "Early 2023 (card)",
+      "modalitiesIn": [
+        "text"
+      ],
+      "modalitiesOut": [
+        "text"
+      ],
+      "reasoningMode": "none",
+      "reasoningNote": "No separate thinking mode.",
+      "trainingDisclosure": "partial",
+      "trainingNotes": [
+        "Transformer trained with unsupervised learning, RLHF, and Constitutional AI.",
+        "About 10 percent of the data was non-English."
+      ]
+    },
+    "capabilityTracks": {
+      "reasoningEffortControl": "absent",
+      "nativeMultimodalVision": "absent",
+      "nativeAudioOrVideo": "absent",
+      "agenticComputerUse": "absent",
+      "autonomousCoding": "absent",
+      "longContext1M": "absent",
+      "structuredToolUse": "absent",
+      "openWeights": "absent"
+    },
+    "milestones": [
+      {
+        "area": "long-context",
+        "title": "100K-token context",
+        "detail": "Earlier in 2023 Anthropic expanded the context window from 9K to 100K tokens.",
+        "kind": "new"
+      },
+      {
+        "area": "coding",
+        "title": "Better coding",
+        "detail": "Codex HumanEval rose to 71.2% from 56.0%.",
+        "kind": "upgraded"
+      }
+    ],
+    "deltaFromPredecessor": [],
+    "safety": {
+      "framework": "Anthropic model card evaluations (before the Responsible Scaling Policy)",
+      "level": "No AI Safety Level. The card reports alignment, safety, and red-team evaluations.",
+      "findings": [
+        "External red teamers and crowdworker platforms tested the model before deployment."
+      ],
+      "limitations": [
+        "Training data ends in early 2023."
+      ]
+    },
+    "benchmarks": [
+      {
+        "name": "Codex HumanEval",
+        "value": 71.2,
+        "unit": "%",
+        "mode": "0-shot"
+      },
+      {
+        "name": "GSM8K",
+        "value": 88.0,
+        "unit": "%",
+        "mode": "0-shot chain of thought"
+      },
+      {
+        "name": "MMLU",
+        "value": 78.5,
+        "unit": "%",
+        "mode": "5-shot chain of thought"
+      }
+    ],
+    "lifecycleEvents": [
+      {
+        "date": "2025-01-21",
+        "kind": "deprecated",
+        "surface": "api",
+        "note": "Anthropic deprecated claude-2.0 and claude-2.1 and announced their retirement.",
+        "replacementId": "claude-opus-4-8",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "date": "2025-07-21",
+        "kind": "shutdown",
+        "surface": "api",
+        "note": "Anthropic retired claude-2.0 and claude-2.1.",
+        "replacementId": "claude-opus-4-8",
+        "sourceLabel": "Claude Platform model deprecations",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "source": {
+      "cardType": "model-card-pdf",
+      "primaryUrl": "https://assets.claude.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf",
+      "primaryLabel": "Model Card and Evaluations for Claude Models",
+      "secondaryUrls": [
+        {
+          "label": "Announcement",
+          "url": "https://www.anthropic.com/news/claude-2"
+        },
+        {
+          "label": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
         }
       ],
       "verifiedAt": "2026-12-15"

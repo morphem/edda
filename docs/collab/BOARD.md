@@ -6,9 +6,10 @@ Mode: **Mode A** (`docs/collab/` committed blackboard). Worker delegation: **Cla
 
 UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fill key historical lineage gaps (**Batch 2a**, starting with the highest-impact historical anchors across major labs) using verified primary sources and SHA-256 local archiving.
 
-## Baseline (`v0.10.4`, 2026-12-15)
+## Baseline (`v0.11.0`, 2026-12-16, working tree, not yet committed or deployed)
 
-- **Live:** `https://edda.blinkneuron.eu/` · 96 models across 10 labs and 19 families · 96/96 archived with SHA-256 · 179 lifecycle notices across 52 models · 27 Kvasir links.
+- **Catalog:** 132 models across 10 labs and 26 families · 132/132 archived with SHA-256 · 203 lifecycle notices across 66 models · 28 Kvasir links.
+- **Previous baseline (`v0.10.4`, live at `https://edda.blinkneuron.eu/`):** 96 models across 10 labs and 19 families · 96/96 archived · 179 lifecycle notices across 52 models · 27 Kvasir links.
 - **Search and counts (`v0.10.2`–`v0.10.3`):** crawlable static model directory, `sitemap.xml` (home + all model pages), `robots.txt`, Google site verification, day-level SWAG document counts, and opt-in product counts (`src/usage.js` release `0.10.3` matches the `deploy/` allowlist).
 - **Shipped UI Series:**
   - **EXP-01 (`v0.5.0`):** Generation Diff with sourced changes, limitations, 47 direct pairs, and mode-preserving benchmark groups.
@@ -34,6 +35,7 @@ UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fil
 | EXP-04 | Discovery and comparison at 95 models | Explorer | APPROVED (`v0.10.0`) | [exp-04-discovery.md](exp-04-discovery.md) |
 | BATCH-2A | Highest-priority historical model cards (15 cards, 80/80 archived) | Controller | **DONE (`v0.8.0`)** | `docs/research/batch2a-*.md` |
 | BATCH-2B | Remaining multi-generation historical gaps (15 cards, 95/95 archived) | Controller | **DONE (`v0.9.0`)** | `docs/research/batch2b-*.md` |
+| BATCH-3 | Gap-audit additions: 36 cards (OpenAI 18, Google 12, Anthropic 6), voice families, lineage fixes, GPT-6.2 ChatGPT notice (132/132 archived) | Controller | **DONE, awaiting review (`v0.11.0`, uncommitted)** | `docs/research/batch3-*.md` |
 | WATCHLIST | Automated 10-lab vendor release & deprecation scanner (1-week GitHub Issues trial) | Controller | **ACTIVE (trial)** | `scripts/watch-sources.mjs` |
 
 ## Owner Decisions (Locked)
