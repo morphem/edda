@@ -10569,7 +10569,7 @@
     "familyId": "meta-muse",
     "familyName": "Muse",
     "generation": "1.0",
-    "predecessorId": "muse-spark-1-3",
+    "predecessorId": null,
     "releaseDate": "2026-10-12",
     "cardDate": "2026-10-12",
     "status": "current",
@@ -10638,10 +10638,7 @@
         "kind": "new"
       }
     ],
-    "deltaFromPredecessor": [
-      "Meta says Muse Wonder and Muse Wonder Full build on larger, stronger base models than Muse Spark 1.3, trained at the Prometheus data center.",
-      "In the launch post, Muse Wonder Full does better on unfamiliar tasks than the Muse Spark 1.3 test-time scaling trend predicts."
-    ],
+    "deltaFromPredecessor": [],
     "safety": {
       "framework": "Meta Superintelligence Scaling Framework",
       "level": "Meta reports moderate or lower residual risk across evaluated domains.",
