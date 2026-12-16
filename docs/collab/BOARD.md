@@ -36,6 +36,8 @@ UI overhaul (**EXP-01..03**) is complete and shipped (`v0.7.0`). Next phase: fil
 | BATCH-2A | Highest-priority historical model cards (15 cards, 80/80 archived) | Controller | **DONE (`v0.8.0`)** | `docs/research/batch2a-*.md` |
 | BATCH-2B | Remaining multi-generation historical gaps (15 cards, 95/95 archived) | Controller | **DONE (`v0.9.0`)** | `docs/research/batch2b-*.md` |
 | BATCH-3 | Gap-audit additions: 36 cards (OpenAI 18, Google 12, Anthropic 6), voice families, lineage fixes, GPT-6.2 ChatGPT notice (132/132 archived) | Controller | **DONE, awaiting review (`v0.11.0`, uncommitted)** | `docs/research/batch3-*.md` |
+| PARKED-DECISION | Decision models (Gemini Decision 1 and 2, Decisions API): separate step, owner wants to try them first | Owner | **PARKED** | watchlist issue #1 |
+| BATCH-4 | Gap audit of DeepSeek, Qwen, Meta, xAI, Zhipu, Moonshot, MiniMax | Controller | **AUDIT** | `docs/research/batch4-gap-audit-2026-12-16.md` |
 | WATCHLIST | Automated 10-lab vendor release & deprecation scanner (1-week GitHub Issues trial) | Controller | **ACTIVE (trial)** | `scripts/watch-sources.mjs` |
 
 ## Owner Decisions (Locked)
